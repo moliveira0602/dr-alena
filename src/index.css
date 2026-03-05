@@ -1,0 +1,139 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap');
+
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Nova Paleta de Cores Refinada (HSL) */
+    --color1: 210 40% 18%;   /* Azul Escuro Profundo (quase preto) */
+    --color2: 208 75% 29%;  /* Azul marca (#134E83) */
+    --color3: 140 40% 45%;  /* Verde Suave para Sucesso */
+    --color4: 200 60% 70%; /* Azul Claro para Informação */
+    --color5: 0 0% 98%;  /* Branco Suave (quase branco puro) */
+    --color6: 210 10% 25%; /* Cinzento Escuro para Muted */
+    --color7: 30 90% 55%; /* Laranja Dourado para Aviso */
+    --color8: 0 70% 50%; /* Vermelho para Destrutivo */
+
+
+    --background: var(--color5); /* Branco Suave */
+    --foreground: var(--color1); /* Azul Escuro Profundo */
+    --card: 0 0% 100%; /* Branco Puro para Cartões */
+    --card-foreground: var(--color1);
+    --popover: 0 0% 100%;
+    --popover-foreground: var(--color1);
+    --primary: var(--color2); /* Azul Teal Elegante */
+    --primary-foreground: 0 0% 100%; /* Branco */
+    --secondary: 210 20% 95%; /* Cinzento muito claro, ligeiramente azulado */
+    --secondary-foreground: var(--color1);
+    --muted: var(--color6); /* Cinzento Escuro para Muted */
+    --muted-foreground: 210 10% 40%; /* Cinzento mais claro para Muted Foreground */
+    --accent: 210 20% 90%; /* Cinzento claro para hover */
+    --accent-foreground: var(--color1);
+    --destructive: var(--color8); /* Vermelho */
+    --destructive-foreground: 0 0% 100%;
+    --border: 210 20% 88%; /* Cinzento muito claro para bordas */
+    --input: 210 20% 95%; /* Cinzento muito claro para input */
+    --ring: var(--color2);
+    --success: var(--color3); /* Verde Suave */
+    --success-foreground: 0 0% 100%;
+    --warning: var(--color7); /* Laranja Dourado */
+    --warning-foreground: 0 0% 100%; /* Branco */
+    --info: var(--color4); /* Azul Claro */
+    --info-foreground: 0 0% 100%;
+  }
+
+  .dark {
+    --background: 210 10% 12%; /* Cinzento escuro */
+    --foreground: var(--color5); /* Branco Suave */
+    --card: 210 10% 16%; /* Cinzento mais escuro */
+    --card-foreground: var(--color5);
+    --popover: 210 10% 16%;
+    --popover-foreground: var(--color5);
+    --primary: var(--color2); /* Azul marca (#134E83) */
+    --primary-foreground: 0 0% 100%; /* Branco */
+    --secondary: 210 10% 20%; /* Cinzento escuro, ligeiramente azulado */
+    --secondary-foreground: var(--color5);
+    --muted: 210 10% 30%;
+    --muted-foreground: 210 10% 50%;
+    --accent: 210 10% 22%; /* Cinzento mais escuro para hover */
+    --accent-foreground: var(--color5);
+    --destructive: var(--color8); /* Vermelho */
+    --destructive-foreground: 0 0% 97%;
+    --border: 210 10% 28%; /* Cinzento médio escuro para bordas */
+    --input: 210 10% 20%; /* Cinzento escuro para input */
+    --ring: var(--color2);
+    --success: var(--color3); /* Verde Suave */
+    --success-foreground: 0 0% 100%;
+    --warning: var(--color7); /* Laranja Dourado */
+    --warning-foreground: 0 0% 100%;
+    --info: var(--color4); /* Azul Claro */
+    --info-foreground: 0 0% 100%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.gradient-text {
+  @apply text-foreground font-bold;
+  font-family: 'Montserrat', sans-serif;
+  background: linear-gradient(to right, hsl(var(--color1)), hsl(var(--color2)));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: transparent; /* Fallback for browsers that don't support text-fill-color */
+}
+
+.card-hover {
+  @apply transition-all duration-300 ease-in-out;
+}
+
+.card-hover:hover {
+  @apply transform -translate-y-1 shadow-lg shadow-primary/10; /* Sombra mais elegante */
+}
+
+.sidebar-gradient {
+  @apply bg-card; /* Changed to use card background for consistency */
+}
+
+.metric-card {
+  @apply bg-card border rounded-2xl shadow-sm; /* Adicionado shadow-sm por padrão */
+}
+
+.notification-dot {
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.sidebar-logo-text {
+  font-family: 'Playfair Display', serif;
+  color: var(--foreground); /* Use foreground for text color */
+}
