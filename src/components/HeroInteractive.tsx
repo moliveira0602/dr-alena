@@ -501,7 +501,7 @@ const HeroInteractive: React.FC = () => {
               >
                 <span className="sm:hidden">Gestão inteligente para{' '}</span>
                 <span className="hidden sm:inline">Gestão inteligente<br />para{' '}</span>
-                <span className="inline-block align-middle text-primary">
+                <span className="inline-block align-middle text-primary mt-[1px]">
                     <RotatingText
                         texts={['a medicina.', 'a clínica.', 'os pacientes.', 'a equipe.', 'o tempo.']}
                         mainClassName="mx-0 sm:mx-1"
