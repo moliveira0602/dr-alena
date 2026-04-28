@@ -34,7 +34,27 @@ const Login: React.FC<LoginProps> = ({ onLogin, users }) => {
     if (error) {
       setError('Credenciais inválidas ou erro de sistema.');
       toast({ title: '❌ Erro no Login', description: error.message, variant: 'destructive' });
-    } else {
+    } else if (data.user) {
+      // Fetch user profile
+      const { data: profile } = await supabase
+        .from('profiles')
+        .select('*')
+        .eq('id', data.user.id)
+        .single();
+      
+      const loggedInUser: User = {
+        id: data.user.id,
+        email: data.user.email || '',
+        name: profile?.name || 'Utilizador',
+        role: profile?.role || 'user',
+        organization_id: profile?.organization_id || '',
+        avatar: profile?.avatar || '',
+        specialty: profile?.specialty || '',
+        phone: profile?.phone || '',
+        bio: profile?.bio || '',
+      };
+      
+      onLogin(loggedInUser);
       toast({ title: `✅ Bem-vindo(a) de volta!` });
       navigate('/dashboard');
     }
