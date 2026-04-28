@@ -6,7 +6,9 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
 import Footer from '@/components/Footer';
-import { Phone, Mail, CalendarDays, CheckCircle } from 'lucide-react';
+import { Phone, Mail, CalendarDays, CheckCircle, Loader2 } from 'lucide-react';
+import { supabase } from '@/lib/supabase';
+import { useToast } from '@/components/ui/use-toast';
 
 function Contact() {
   const sections = [
@@ -31,35 +33,71 @@ function Contact() {
   const [form, setForm] = useState({
     name: '',
     email: '',
-    phone: '',
     subject: '',
     message: '',
-    preferredDate: '',
     accept: false,
   });
   const [status, setStatus] = useState({ success: false, error: '' });
+  const [isLoading, setIsLoading] = useState(false);
+  const { toast } = useToast();
 
   const handleChange = (e) => {
     const { name, value, type, checked } = e.target;
     setForm((prev) => ({ ...prev, [name]: type === 'checkbox' ? checked : value }));
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    setIsLoading(true);
     setStatus({ success: false, error: '' });
+
     if (!form.name || !form.email || !form.message) {
       setStatus({ success: false, error: 'Por favor, preencha nome, email e mensagem.' });
+      setIsLoading(false);
       return;
     }
     if (!form.accept) {
       setStatus({ success: false, error: 'É necessário aceitar a política de privacidade.' });
+      setIsLoading(false);
       return;
     }
-    // Simular envio
-    setTimeout(() => {
+
+    try {
+      const { error: insertError } = await supabase
+        .from('contact_messages')
+        .insert([{
+          name: form.name,
+          email: form.email,
+          subject: form.subject,
+          message: form.message
+        }]);
+
+      if (insertError) throw insertError;
+
+      // Enviar email via PHP (opcional/adicional)
+      try {
+        await fetch('/send_email.php', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(form)
+        });
+      } catch (phpErr) {
+        console.warn('Erro ao disparar email via PHP, mas os dados foram guardados no Supabase:', phpErr);
+      }
+
       setStatus({ success: true, error: '' });
-      setForm({ name: '', email: '', phone: '', subject: '', message: '', preferredDate: '', accept: false });
-    }, 600);
+      setForm({ name: '', email: '', subject: '', message: '', accept: false });
+      
+      toast({
+        title: "✅ Mensagem Enviada",
+        description: "Agradecemos o seu contacto. Responderemos em breve.",
+      });
+    } catch (err: any) {
+      console.error('Erro ao enviar mensagem:', err);
+      setStatus({ success: false, error: 'Ocorreu um erro ao enviar a sua mensagem. Por favor, tente novamente.' });
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   return (
@@ -70,7 +108,7 @@ function Contact() {
       </Helmet>
 
       {/* Header (igual ao da LP) */}
-      <header className="max-w-7xl mx-auto px-4 sm:px-6 md:px-8 py-5 flex items-center justify-between">
+      <header className="max-w-[1440px] mx-auto px-4 sm:px-6 md:px-8 py-5 flex items-center justify-between">
         <div className="flex items-center gap-3">
           <a href="/#inicio" aria-label="Ir ao início">
             <img src="/dr.alena.png" alt="Dr. Alena" className="h-10 w-auto object-contain" />
@@ -95,7 +133,7 @@ function Contact() {
       {/* Menu sticky (idêntico à LP) */}
       {showScrollMenu && (
         <div className="fixed top-4 left-0 right-0 z-40">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-8">
+          <div className="max-w-[1440px] mx-auto px-4 sm:px-6 md:px-8">
             <div className="metric-card rounded-full px-3 py-2 border backdrop-blur bg-background/80">
               <div className="flex items-center justify-between">
                 {/* Logo */}
@@ -149,7 +187,7 @@ function Contact() {
 
       {/* Hero sem imagem */}
       <section className="bg-primary/5 border-b border-border">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-8 py-14 md:py-20">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 md:px-8 py-14 md:py-20">
           <div className="grid gap-8 items-center">
             <div className="text-center">
               <h1 className="text-3xl md:text-5xl font-extrabold gradient-text">Fale connosco</h1>
@@ -157,14 +195,10 @@ function Contact() {
                 Estamos aqui para ajudar. Envie-nos uma mensagem para dúvidas,
                 informações sobre planos ou para agendar uma consulta.
               </p>
-              <div className="mt-6 flex flex-wrap gap-3 justify-center">
+              <div className="mt-6 flex justify-center">
                 <div className="flex items-center gap-2 text-sm text-muted-foreground">
                   <Mail className="w-4 h-4 text-primary" />
-                  <span>contacto@dra-alena.com</span>
-                </div>
-                <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                  <Phone className="w-4 h-4 text-primary" />
-                  <span>+351 900 000 000</span>
+                  <span>contacto@dralena.online</span>
                 </div>
               </div>
             </div>
@@ -186,17 +220,6 @@ function Contact() {
               <div>
                 <Label htmlFor="email">Email</Label>
                 <Input id="email" name="email" type="email" value={form.email} onChange={handleChange} placeholder="Ex.: ana@exemplo.com" />
-              </div>
-              <div>
-                <Label htmlFor="phone">Telefone</Label>
-                <Input id="phone" name="phone" value={form.phone} onChange={handleChange} placeholder="Ex.: +351 900 000 000" />
-              </div>
-              <div>
-                <Label htmlFor="preferredDate">Data Preferida</Label>
-                <div className="relative">
-                  <Input id="preferredDate" name="preferredDate" type="date" value={form.preferredDate} onChange={handleChange} />
-                  <CalendarDays className="w-4 h-4 text-muted-foreground absolute right-3 top-3" />
-                </div>
               </div>
             </div>
             <div>
@@ -225,8 +248,17 @@ function Contact() {
             )}
 
             <div className="flex items-center gap-3 pt-2">
-              <Button type="submit">Enviar mensagem</Button>
-              <Button type="button" variant="outline" onClick={() => setForm({ name: '', email: '', phone: '', subject: '', message: '', preferredDate: '', accept: false })}>
+              <Button type="submit" disabled={isLoading} className="min-w-[160px]">
+                {isLoading ? (
+                  <>
+                    <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                    A enviar...
+                  </>
+                ) : (
+                  'Enviar mensagem'
+                )}
+              </Button>
+              <Button type="button" variant="outline" onClick={() => setForm({ name: '', email: '', subject: '', message: '', accept: false })}>
                 Limpar
               </Button>
             </div>

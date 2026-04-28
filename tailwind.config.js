@@ -2,17 +2,17 @@
 module.exports = {
 	darkMode: ['class'],
 	content: [
-		'./pages/**/*.{js,jsx}',
-		'./components/**/*.{js,jsx}',
-		'./app/**/*.{js,jsx}',
-		'./src/**/*.{js,jsx}',
+		'./pages/**/*.{js,jsx,ts,tsx}',
+		'./components/**/*.{js,jsx,ts,tsx}',
+		'./app/**/*.{js,jsx,ts,tsx}',
+		'./src/**/*.{js,jsx,ts,tsx}',
 	],
 	theme: {
 		container: {
 			center: true,
 			padding: '2rem',
 			screens: {
-				'2xl': '1400px',
+				'2xl': '1440px',
 			},
 		},
 		extend: {
@@ -92,6 +92,13 @@ module.exports = {
 				'3xl': '0 35px 60px -15px rgba(0, 0, 0, 0.3)',
 				inner: 'inset 0 2px 4px 0 rgba(0, 0, 0, 0.06)',
 				none: 'none',
+			},
+			transitionDuration: {
+				'400': '400ms',
+				'600': '600ms',
+			},
+			transitionTimingFunction: {
+				'framer': 'cubic-bezier(0.23, 1, 0.32, 1)',
 			},
 		},
 	},

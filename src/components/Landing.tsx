@@ -11,7 +11,13 @@ import Footer from './Footer';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
-const FeatureCard = ({ icon: Icon, title, description }) => (
+interface FeatureCardProps {
+  icon: any;
+  title: string;
+  description: string;
+}
+
+const FeatureCard: React.FC<FeatureCardProps> = ({ icon: Icon, title, description }) => (
   <motion.div
     initial={{ opacity: 0, y: 12 }}
     whileInView={{ opacity: 1, y: 0 }}
@@ -32,19 +38,19 @@ const FeatureCard = ({ icon: Icon, title, description }) => (
 export default function Landing() {
   const testimonials = [
     {
-      name: 'Clínica Saúde da Família',
+      name: 'Clínica HealthCare Prime',
       quote:
-        'A plataforma simplificou por completo a nossa rotina: marcações, histórico e faturação no mesmo sítio.',
+        'A Dr. Alena redefiniu a nossa eficiência operacional. A integração entre agenda clínica e faturação é impecável.',
     },
     {
-      name: 'Dr. Pereira',
+      name: 'Dr. Ricardo Silva',
       quote:
-        'Relatórios claros e agenda inteligente. Reduzimos faltas e melhoramos o acompanhamento dos pacientes.',
+        'A clareza dos relatórios e a inteligência do fluxo de trabalho permitiram-nos focar 100% no acompanhamento do paciente.',
     },
     {
-      name: 'Centro Médico Familiar',
+      name: 'Centro Clínico Integrado',
       quote:
-        'Experiência leve e moderna para equipa e pacientes. Adoção foi imediata.',
+        'Uma interface de alta fidelidade que combina robustez técnica com uma experiência de utilizador sem precedentes.',
     },
   ];
 
@@ -169,7 +175,7 @@ export default function Landing() {
   return (
     <div className="min-h-screen bg-background">
       {/* Header */}
-      <header className="max-w-7xl mx-auto px-4 sm:px-6 md:px-8 py-5 flex items-center justify-between">
+      <header className="max-w-[1440px] mx-auto px-4 sm:px-6 md:px-8 py-5 flex items-center justify-between">
         <div className="flex items-center gap-3">
           <a href="#inicio" aria-label="Ir ao início">
             <img src="/dr.alena.png" alt="Dr. Alena" className="h-10 w-auto object-contain" />
@@ -185,35 +191,36 @@ export default function Landing() {
           <Link to="/contact#top" className="hover:text-foreground">Contacto</Link>
         </nav>
         <div className="flex items-center gap-3">
-          <Button asChild variant="default">
+          <Button asChild variant="ghost" className="hidden sm:flex">
             <Link to="/login">Login</Link>
+          </Button>
+          <Button asChild variant="default">
+            <Link to="/signup">Registar Clínica</Link>
           </Button>
         </div>
       </header>
 
       {/* Scroll Menu (aparece ao descer) */}
       {showScrollMenu && (
-        <div className="fixed top-4 left-0 right-0 z-40">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-8">
-            <div className="metric-card rounded-full px-3 py-2 border backdrop-blur bg-background/80">
+        <div className="fixed top-6 left-0 right-0 z-40 px-4">
+          <div className="max-w-4xl mx-auto">
+            <div className="bg-background/70 backdrop-blur-xl rounded-full px-6 py-2 border border-white/10 shadow-2xl shadow-primary/10 ring-1 ring-primary/5">
               <div className="flex items-center justify-between">
-                {/* Logo */}
                 <div className="flex items-center gap-3">
                   <a href="#inicio" aria-label="Ir ao início">
                     <img src="/dr.alena.png" alt="Dr. Alena" className="h-8 w-auto object-contain shrink-0" />
                   </a>
                 </div>
 
-                {/* Menu (mesma linha do menu estático) */}
-                <nav aria-label="Navegação por secções" className="hidden md:flex items-center gap-5 text-sm">
+                <nav aria-label="Navegação por secções" className="hidden md:flex items-center gap-1 text-sm">
                   {sections.map((s) => (
                     <button
                       key={s.id}
                       type="button"
                       onClick={() => handleNavigate(s.id)}
-                      className={`px-3 py-1.5 rounded-full transition-colors ${
+                      className={`px-4 py-2 rounded-full transition-all duration-300 font-medium ${
                         activeSection === s.id
-                          ? 'bg-primary/10 text-primary'
+                          ? 'bg-primary text-primary-foreground shadow-lg shadow-primary/20'
                           : 'text-muted-foreground hover:text-foreground'
                       }`}
                       aria-current={activeSection === s.id ? 'page' : undefined}
@@ -221,41 +228,14 @@ export default function Landing() {
                       {s.label}
                     </button>
                   ))}
-                  {/* Contacto no mesmo grupo do menu */}
-                  <Link to="/contact#top" className="px-3 py-1.5 rounded-full text-muted-foreground hover:text-foreground">
-                    Contacto
-                  </Link>
                 </nav>
 
-                {/* Ações (Login) */}
                 <div className="flex items-center gap-3">
-                  <Button asChild size="sm">
+                  <Button asChild size="sm" className="rounded-full px-5">
                     <Link to="/login">Login</Link>
                   </Button>
                 </div>
               </div>
-
-              {/* Menu mobile scrollável */}
-              <nav aria-label="Navegação por secções" className="md:hidden mt-2">
-                <ul className="flex items-center gap-2 overflow-x-auto">
-                  {sections.map((s) => (
-                    <li key={s.id} className="shrink-0">
-                      <button
-                        type="button"
-                        onClick={() => handleNavigate(s.id)}
-                        className={`px-3 py-1.5 text-sm rounded-full transition-colors ${
-                          activeSection === s.id
-                            ? 'bg-primary/10 text-primary'
-                            : 'text-muted-foreground hover:text-foreground'
-                        }`}
-                        aria-current={activeSection === s.id ? 'page' : undefined}
-                      >
-                        {s.label}
-                      </button>
-                    </li>
-                  ))}
-                </ul>
-              </nav>
             </div>
           </div>
         </div>
@@ -266,7 +246,7 @@ export default function Landing() {
         <div className="absolute inset-0 -z-10 opacity-40" aria-hidden>
           <div className="bg-gradient-to-br from-primary/20 via-transparent to-primary/10 w-full h-full" />
         </div>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-8 py-12 md:py-20 grid grid-cols-1 gap-10 items-center">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 md:px-8 py-12 md:py-20 grid grid-cols-1 gap-10 items-center">
           <motion.div
             initial={{ opacity: 0, x: -40 }}
             animate={{ opacity: 1, x: 0 }}
@@ -275,20 +255,20 @@ export default function Landing() {
           >
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-sm mb-4 mx-auto">
               <Stethoscope className="w-4 h-4" />
-              Plataforma para clínica geral e de família
+              A excelência operacional que a sua clínica merece
             </div>
-            <h1 className="text-4xl md:text-5xl font-extrabold gradient-text leading-tight">
-              Gestão moderna para a sua prática clínica.
+            <h1 className="text-5xl md:text-7xl font-extrabold tracking-[-0.06em] leading-[0.9] text-foreground mb-6">
+              Gestão inteligente para a <br className="hidden md:block" /> medicina de família.
             </h1>
-            <p className="mt-4 text-lg text-muted-foreground max-w-xl mx-auto">
-              Agenda, pacientes, faturação e relatórios — tudo num só lugar, com uma experiência leve e eficiente.
+            <p className="mt-8 text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed">
+              Uma plataforma de alta fidelidade que integra cada detalhe da sua prática — da agenda inteligente à faturação automatizada — permitindo-lhe focar-se no que realmente importa: o paciente.
             </p>
-            <div className="mt-8 flex flex-wrap gap-3 justify-center">
-              <Button asChild>
-                <Link to="/login">Entrar</Link>
+            <div className="mt-12 flex flex-wrap gap-4 justify-center">
+              <Button asChild size="lg" className="rounded-full px-10 h-14 text-lg shadow-xl shadow-primary/20">
+                <Link to="/signup">Criar conta grátis</Link>
               </Button>
-              <Button variant="outline" asChild>
-                <Link to="#features">Ver funcionalidades</Link>
+              <Button variant="outline" asChild size="lg" className="rounded-full px-10 h-14 text-lg bg-card/50">
+                <Link to="/login">Aceder à conta</Link>
               </Button>
             </div>
             <div className="mt-6 flex items-center gap-4 text-muted-foreground justify-center">
@@ -313,7 +293,7 @@ export default function Landing() {
       {/* Telas da Plataforma — removido conforme solicitação */}
 
       {/* Imagem abaixo da hero */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 md:px-8 py-6">
+      <section className="max-w-[1440px] mx-auto px-4 sm:px-6 md:px-8 py-6">
         <div className="rounded-2xl overflow-hidden border border-border shadow-sm">
           <img src="/tela-lp.png" alt="Mock da landing page" className="w-full h-auto object-cover" />
         </div>
@@ -321,7 +301,7 @@ export default function Landing() {
       
       
       {/* Sobre */}
-      <section id="sobre" className="max-w-7xl mx-auto px-4 sm:px-6 md:px-8 py-12 md:py-16">
+      <section id="sobre" className="max-w-[1440px] mx-auto px-4 sm:px-6 md:px-8 py-12 md:py-16">
         <div className="metric-card rounded-2xl p-8 relative overflow-hidden">
           <div className="absolute inset-0 -z-10 opacity-40" aria-hidden>
             <div className="bg-gradient-to-br from-primary/10 via-transparent to-primary/10 w-full h-full" />
@@ -330,13 +310,11 @@ export default function Landing() {
             <div>
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-sm mb-4">
                 <Stethoscope className="w-4 h-4" />
-                Feito para clínicas de família
+                Experiência centrada no médico
               </div>
-              <h2 className="text-3xl md:text-4xl font-bold gradient-text">Sobre a plataforma</h2>
+              <h2 className="text-3xl md:text-4xl font-bold gradient-text">Redefina o fluxo da sua clínica</h2>
               <p className="text-muted-foreground mt-3">
-                Criada para clínicas de medicina geral e familiar, a plataforma integra agenda, gestão de pacientes,
-                documentos e faturação com uma experiência moderna, segura e eficiente. Facilita o dia a dia da equipa,
-                reduz faltas e melhora o acompanhamento dos pacientes com relatórios claros.
+                Desenvolvida especificamente para a medicina geral e familiar, a Dr. Alena elimina a fricção administrativa através de uma interface intuitiva e robusta. Transforme dados em decisões e marcações em relações de confiança através de um ecossistema digital seguro e eficiente.
               </p>
               <ul className="mt-4 space-y-2">
                 <li className="flex items-center gap-2 text-foreground">
@@ -373,14 +351,14 @@ export default function Landing() {
       </section>
 
       {/* Sua saúde, nossa promessa */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 md:px-8 py-12 md:py-20">
+      <section className="max-w-[1440px] mx-auto px-4 sm:px-6 md:px-8 py-12 md:py-20">
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 mb-10">
           <h2 className="text-3xl md:text-4xl font-bold leading-tight">
-            A sua saúde <br />
-            <span className="gradient-text">Nossa promessa</span>
+            O cuidado do paciente <br />
+            <span className="gradient-text">Elevado ao próximo nível</span>
           </h2>
           <div className="md:text-right">
-            <p className="text-muted-foreground max-w-sm mb-4">Médicos experientes, acesso fácil e cuidado que coloca você em primeiro lugar.</p>
+            <p className="text-muted-foreground max-w-sm mb-4">Combinamos rigor clínico com tecnologia de ponta para criar um ambiente onde a eficiência e a humanização coexistem.</p>
             <Link to="/contact#top">
               <Button className="rounded-full">Comece hoje</Button>
             </Link>
@@ -427,22 +405,22 @@ export default function Landing() {
       </section>
 
       {/* Features */}
-      <section id="features" className="max-w-7xl mx-auto px-4 sm:px-6 md:px-8 py-12 md:py-16">
+      <section id="features" className="max-w-[1440px] mx-auto px-4 sm:px-6 md:px-8 py-12 md:py-16">
         <div className="mb-8">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-sm">
             <ClipboardList className="w-4 h-4" />
             Funcionalidades-chave
           </div>
-          <h2 className="text-3xl md:text-4xl font-bold gradient-text mt-3">Funcionalidades</h2>
-          <div className="h-1 w-16 bg-primary rounded-full mt-3" />
-          <p className="text-muted-foreground mt-2">Tudo o que precisa para gerir a sua clínica com excelência.</p>
+          <h2 className="text-4xl md:text-6xl font-bold tracking-tight mt-3">Funcionalidades</h2>
+          <div className="h-1.5 w-20 bg-primary rounded-full mt-6" />
+          <p className="text-xl text-muted-foreground mt-4">Tudo o que precisa para gerir a sua clínica com excelência.</p>
         </div>
         <div className="rounded-2xl border border-border p-6">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <FeatureCard icon={CalendarDays} title="Agenda Inteligente" description="Marque, reagende e organize consultas com facilidade e notificações." />
-            <FeatureCard icon={Users} title="Gestão de Pacientes" description="Histórico clínico, contactos e registos centralizados, de forma segura." />
-            <FeatureCard icon={FileText} title="Documentos e Formulários" description="Modelos personalizáveis para consentimentos, pedidos e relatórios." />
-            <FeatureCard icon={BarChart3} title="Financeiro e Relatórios" description="Faturação clara e métricas úteis para decisões informadas." />
+            <FeatureCard icon={CalendarDays} title="Fluxo de Trabalho Inteligente" description="Otimização algorítmica de horários e lembretes automatizados para reduzir drasticamente as faltas." />
+            <FeatureCard icon={Users} title="Ecossistema do Paciente" description="Histórico clínico digital unificado com visualização cronológica e acesso rápido a dados vitais." />
+            <FeatureCard icon={FileText} title="Inteligência Documental" description="Automatização de formulários e consentimentos com modelos dinâmicos adaptados à sua especialidade." />
+            <FeatureCard icon={BarChart3} title="Performance Operacional" description="Análise preditiva de faturação e métricas de desempenho em tempo real para uma gestão baseada em dados." />
           </div>
         </div>
       </section>
@@ -450,7 +428,7 @@ export default function Landing() {
       
 
       {/* Recursos */}
-      <section id="recursos" className="max-w-7xl mx-auto px-4 sm:px-6 md:px-8 py-12 md:py-16">
+      <section id="recursos" className="max-w-[1440px] mx-auto px-4 sm:px-6 md:px-8 py-12 md:py-16">
         <div className="text-center mb-8">
           <h2 className="text-3xl md:text-4xl font-bold gradient-text">Recursos</h2>
           <p className="text-muted-foreground mt-2">Capacidades que sustentam uma operação clínica moderna.</p>
@@ -462,8 +440,8 @@ export default function Landing() {
                 <ShieldCheck aria-hidden="true" className="w-6 h-6" />
               </div>
               <div>
-                <h3 className="text-lg font-bold">Segurança e Privacidade</h3>
-                <p className="text-muted-foreground mt-1">Controlo de acesso por perfil e armazenamento seguro de informação clínica.</p>
+                <h3 className="text-lg font-bold">Soberania de Dados</h3>
+                <p className="text-muted-foreground mt-1">Encriptação de nível militar e protocolos rigorosos de privacidade e conformidade clínica.</p>
               </div>
             </div>
             <div className="rounded-2xl bg-card border border-border p-6 flex items-center gap-4 group">
@@ -471,8 +449,8 @@ export default function Landing() {
                 <BarChart3 aria-hidden="true" className="w-6 h-6" />
               </div>
               <div>
-                <h3 className="text-lg font-bold">Relatórios e Métricas</h3>
-                <p className="text-muted-foreground mt-1">Indicadores essenciais para decisões, acompanhamento e performance da clínica.</p>
+                <h3 className="text-lg font-bold">Métricas de Valor</h3>
+                <p className="text-muted-foreground mt-1">Transforme a complexidade operacional em indicadores claros de performance e saúde financeira.</p>
               </div>
             </div>
             <div className="rounded-2xl bg-card border border-border p-6 flex items-center gap-4 group">
@@ -480,8 +458,8 @@ export default function Landing() {
                 <Stethoscope aria-hidden="true" className="w-6 h-6" />
               </div>
               <div>
-                <h3 className="text-lg font-bold">Portal do Paciente</h3>
-                <p className="text-muted-foreground mt-1">Acesso simplificado a marcações, documentos e comunicação com a clínica.</p>
+                <h3 className="text-lg font-bold">Conectividade de Cuidado</h3>
+                <p className="text-muted-foreground mt-1">Portal integrado para pacientes, facilitando a autonomia e a comunicação contínua com a clínica.</p>
               </div>
             </div>
           </div>
@@ -493,7 +471,7 @@ export default function Landing() {
       
 
       {/* Pacientes reais. Histórias reais. */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 md:px-8 py-12">
+      <section className="max-w-[1440px] mx-auto px-4 sm:px-6 md:px-8 py-12">
         <div className="text-center mb-8">
           <h2 className="text-3xl md:text-4xl font-bold gradient-text">Pacientes reais. Histórias reais.</h2>
           <p className="text-muted-foreground mt-2">Depoimentos que refletem a experiência de quem confia em nós.</p>
@@ -517,102 +495,93 @@ export default function Landing() {
 
       
 
-      {/* Subscrições */}
-      <section id="subscricoes" className="max-w-7xl mx-auto px-4 sm:px-6 md:px-8 py-12 md:py-16">
-        <div className="text-center mb-8">
-          <h2 className="text-3xl md:text-4xl font-bold gradient-text">Subscrições</h2>
-          <p className="text-muted-foreground mt-2">Escolha o plano que se adapta à sua clínica.</p>
+      {/* Subscrições / Soluções */}
+      <section id="subscricoes" className="max-w-[1440px] mx-auto px-4 sm:px-6 md:px-8 py-12 md:py-16">
+        <div className="text-center mb-12">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-sm mb-4">
+            <ShieldCheck className="w-4 h-4" />
+            Planos Adaptados à Sua Escala
+          </div>
+          <h2 className="text-3xl md:text-5xl font-bold tracking-tight">Soluções por Medida</h2>
+          <p className="text-muted-foreground mt-4 max-w-2xl mx-auto text-lg">
+            A Dr. Alena não é um software de prateleira. É uma infraestrutura personalizada para a sua prática médica. Contacte-nos para uma proposta exclusiva.
+          </p>
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {/* Essencial */}
-          <div className="group metric-card rounded-2xl p-6 hover:shadow-lg transition-shadow">
-            <div className="flex items-center justify-between">
-              <h3 className="text-xl font-bold">Essencial</h3>
-              <span className="text-xs px-2 py-1 rounded-full bg-primary/10 text-primary">Início</span>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+          {/* Essential */}
+          <div className="group metric-card rounded-3xl p-8 hover:shadow-2xl transition-all duration-500 border border-border flex flex-col">
+            <div className="mb-6">
+              <h3 className="text-2xl font-bold">Essential</h3>
+              <p className="text-muted-foreground text-sm mt-2">Para consultórios e médicos independentes.</p>
             </div>
-            <p className="text-muted-foreground mt-2">Agenda e gestão básica de pacientes.</p>
-            <div className="mt-3">
-              <div className="flex items-baseline gap-2">
-                <span className="text-3xl font-bold tracking-tight">€19</span>
-                <span className="text-sm text-muted-foreground">/ mês</span>
-              </div>
-              <p className="text-xs text-muted-foreground">Para clínicas a iniciar operações.</p>
+            <div className="mb-8 flex items-baseline gap-2">
+              <span className="text-2xl font-bold text-foreground">Sob Consulta</span>
             </div>
-            <ul className="mt-4 space-y-2 text-sm">
-              <li className="flex items-center gap-2 text-foreground">
-                <CheckCircle className="w-4 h-4 text-emerald-600" /> Agenda inteligente
-              </li>
-              <li className="flex items-center gap-2 text-foreground">
-                <CheckCircle className="w-4 h-4 text-emerald-600" /> Registo de pacientes
-              </li>
-              <li className="flex items-center gap-2 text-foreground">
-                <CheckCircle className="w-4 h-4 text-emerald-600" /> Documentos básicos
-              </li>
+            <ul className="space-y-4 mb-8 flex-grow">
+              {['Agenda Inteligente', 'Fichas Clínicas Digitais', 'Faturação Certificada', 'Suporte Via Email'].map((item) => (
+                <li key={item} className="flex items-center gap-3 text-sm">
+                  <CheckCircle className="w-5 h-5 text-primary" />
+                  <span>{item}</span>
+                </li>
+              ))}
             </ul>
-            <Button variant="outline" className="w-full mt-6" aria-label="Saber mais sobre o plano Essencial">Saber mais</Button>
+            <Button asChild variant="outline" className="w-full py-6 rounded-xl group-hover:bg-primary group-hover:text-primary-foreground transition-all">
+              <Link to="/contact#top">Solicitar Proposta</Link>
+            </Button>
           </div>
 
-          {/* Profissional - recomendado */}
-          <div className="group metric-card rounded-2xl p-6 border-2 border-primary bg-primary/5 shadow-sm relative hover:shadow-lg transition-shadow">
-            <span className="absolute -top-3 right-4 px-3 py-1 rounded-full bg-primary text-primary-foreground text-xs">Popular</span>
-            <div className="flex items-center justify-between">
-              <h3 className="text-xl font-bold">Profissional</h3>
-              <span className="text-xs px-2 py-1 rounded-full bg-primary/10 text-primary">Recomendado</span>
+          {/* Premium - Destaque */}
+          <div className="group metric-card rounded-3xl p-8 border-2 border-primary bg-primary/[0.03] shadow-xl relative flex flex-col transform md:scale-105 transition-all duration-500">
+            <div className="absolute -top-4 left-1/2 -translate-x-1/2 px-4 py-1 bg-primary text-primary-foreground text-xs font-bold rounded-full tracking-widest uppercase">
+              Recomendado
             </div>
-            <p className="text-muted-foreground mt-2">Relatórios, formulários e financeiro.</p>
-            <div className="mt-3">
-              <div className="flex items-baseline gap-2">
-                <span className="text-3xl font-bold tracking-tight">€39</span>
-                <span className="text-sm text-muted-foreground">/ mês</span>
-              </div>
-              <p className="text-xs text-muted-foreground">Equilíbrio entre ferramentas e custo.</p>
+            <div className="mb-6">
+              <h3 className="text-2xl font-bold text-primary">Premium</h3>
+              <p className="text-muted-foreground text-sm mt-2">Personalização total para clínicas em expansão.</p>
             </div>
-            <ul className="mt-4 space-y-2 text-sm">
-              <li className="flex items-center gap-2 text-foreground">
-                <CheckCircle className="w-4 h-4 text-primary" /> Tudo do Essencial
-              </li>
-              <li className="flex items-center gap-2 text-foreground">
-                <CheckCircle className="w-4 h-4 text-primary" /> Modelos de formulários
-              </li>
-              <li className="flex items-center gap-2 text-foreground">
-                <CheckCircle className="w-4 h-4 text-primary" /> Relatórios e faturação
-              </li>
+            <div className="mb-8 flex items-baseline gap-2">
+              <span className="text-2xl font-bold text-foreground">Customizado</span>
+            </div>
+            <ul className="space-y-4 mb-8 flex-grow text-sm">
+              {['Tudo no Essential', 'Portal do Paciente Dedicado', 'Módulo de Teleconsulta', 'Gestão Financeira Avançada', 'Suporte Prioritário 24/7'].map((item) => (
+                <li key={item} className="flex items-center gap-3">
+                  <CheckCircle className="w-5 h-5 text-primary" />
+                  <span>{item}</span>
+                </li>
+              ))}
             </ul>
-            <Button className="w-full mt-6" aria-label="Subscrever plano Profissional">Subscrever</Button>
+            <Button asChild className="w-full py-6 rounded-xl shadow-lg shadow-primary/20">
+              <Link to="/contact#top">Consultar Especialista</Link>
+            </Button>
           </div>
 
-          {/* Clínica */}
-          <div className="group metric-card rounded-2xl p-6 hover:shadow-lg transition-shadow">
-            <div className="flex items-center justify-between">
-              <h3 className="text-xl font-bold">Clínica</h3>
-              <span className="text-xs px-2 py-1 rounded-full bg-primary/10 text-primary">Avançado</span>
+          {/* Enterprise */}
+          <div className="group metric-card rounded-3xl p-8 hover:shadow-2xl transition-all duration-500 border border-border flex flex-col">
+            <div className="mb-6">
+              <h3 className="text-2xl font-bold">Hospitalar</h3>
+              <p className="text-muted-foreground text-sm mt-2">Infraestrutura robusta para grupos médicos.</p>
             </div>
-            <p className="text-muted-foreground mt-2">Portal do paciente e suporte dedicado.</p>
-            <div className="mt-3">
-              <div className="flex items-baseline gap-2">
-                <span className="text-3xl font-bold tracking-tight">€79</span>
-                <span className="text-sm text-muted-foreground">/ mês</span>
-              </div>
-              <p className="text-xs text-muted-foreground">Para clínicas com maior volume.</p>
+            <div className="mb-8 flex items-baseline gap-2">
+              <span className="text-2xl font-bold text-foreground">Enterprise</span>
             </div>
-            <ul className="mt-4 space-y-2 text-sm">
-              <li className="flex items-center gap-2 text-foreground">
-                <CheckCircle className="w-4 h-4 text-emerald-600" /> Tudo do Profissional
-              </li>
-              <li className="flex items-center gap-2 text-foreground">
-                <CheckCircle className="w-4 h-4 text-emerald-600" /> Portal do paciente
-              </li>
-              <li className="flex items-center gap-2 text-foreground">
-                <CheckCircle className="w-4 h-4 text-emerald-600" /> Suporte prioritário
-              </li>
+            <ul className="space-y-4 mb-8 flex-grow text-sm">
+              {['Infraestrutura Dedicada', 'Integração de APIs / HL7', 'Formação On-site da Equipa', 'Gestor de Conta Exclusivo', 'SLA Garantido'].map((item) => (
+                <li key={item} className="flex items-center gap-3">
+                  <CheckCircle className="w-5 h-5 text-primary" />
+                  <span>{item}</span>
+                </li>
+              ))}
             </ul>
-            <Button variant="outline" className="w-full mt-6" aria-label="Contactar sobre o plano Clínica">Contactar</Button>
+            <Button asChild variant="outline" className="w-full py-6 rounded-xl group-hover:bg-primary group-hover:text-primary-foreground transition-all">
+              <Link to="/contact#top">Falar com Vendas</Link>
+            </Button>
           </div>
         </div>
       </section>
 
       {/* Testimonials Carousel (movido para antes do FAQ) */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 md:px-8 py-8">
+      <section className="max-w-[1440px] mx-auto px-4 sm:px-6 md:px-8 py-8">
         <div className="text-center mb-8">
           <h2 className="text-3xl md:text-4xl font-bold gradient-text">Depoimentos</h2>
           <p className="text-muted-foreground mt-2">O que profissionais e clínicas dizem.</p>
@@ -640,7 +609,16 @@ export default function Landing() {
   );
 }
 
-function TestimonialsCarousel({ items }) {
+interface TestimonialItem {
+  name: string;
+  quote: string;
+}
+
+interface TestimonialsCarouselProps {
+  items: TestimonialItem[];
+}
+
+function TestimonialsCarousel({ items }: TestimonialsCarouselProps) {
   const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true, align: 'start' });
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [scrollSnaps, setScrollSnaps] = useState([]);
@@ -707,16 +685,16 @@ function TestimonialsCarousel({ items }) {
 function FAQ() {
   const faqs = [
     {
-      q: 'Para quem é a plataforma?',
-      a: 'Clínicas de medicina geral e familiar que precisam de uma gestão moderna, unificando agenda, pacientes e faturação.',
+      q: 'Para quem é indicada a plataforma Dr. Alena?',
+      a: 'A Dr. Alena foi desenhada para médicos e clínicas de medicina geral e familiar que exigem uma gestão de alta performance, unificando fluxos clínicos, administrativos e financeiros num ecossistema digital coeso.',
     },
     {
-      q: 'Como funciona a segurança dos dados?',
-      a: 'Seguimos boas práticas de segurança e privacidade, com permissões por perfil e armazenamento seguro de informação clínica.',
+      q: 'Como é garantida a segurança e integridade dos dados?',
+      a: 'Implementamos protocolos rigorosos de encriptação e soberania de dados, assegurando conformidade total com as normas de privacidade clínica e controlo granular de acessos por perfil profissional.',
     },
     {
-      q: 'Consigo personalizar modelos de documentos?',
-      a: 'Sim. Pode criar e ajustar consentimentos, pedidos e relatórios conforme o seu fluxo de trabalho.',
+      q: 'É possível personalizar os fluxos documentais?',
+      a: 'Sim. A plataforma oferece inteligência documental avançada, permitindo a criação e ajuste dinâmico de modelos de consentimentos, relatórios e fichas clínicas para se adaptarem perfeitamente à sua prática.',
     },
   ];
 

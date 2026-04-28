@@ -1,5 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Montserrat:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700&display=swap');
 
 
 @tailwind base;
@@ -47,30 +46,30 @@
   }
 
   .dark {
-    --background: 210 10% 12%; /* Cinzento escuro */
+    --background: 210 10% 8%; /* Fundo mais escuro para canvas premium */
     --foreground: var(--color5); /* Branco Suave */
-    --card: 210 10% 16%; /* Cinzento mais escuro */
+    --card: 210 10% 12%; /* Cartões ligeiramente mais claros */
     --card-foreground: var(--color5);
-    --popover: 210 10% 16%;
+    --popover: 210 10% 12%;
     --popover-foreground: var(--color5);
-    --primary: var(--color2); /* Azul marca (#134E83) */
+    --primary: 208 75% 55%; /* Azul marca vibrante no modo escuro */
     --primary-foreground: 0 0% 100%; /* Branco */
-    --secondary: 210 10% 20%; /* Cinzento escuro, ligeiramente azulado */
+    --secondary: 210 10% 16%; 
     --secondary-foreground: var(--color5);
-    --muted: 210 10% 30%;
-    --muted-foreground: 210 10% 50%;
-    --accent: 210 10% 22%; /* Cinzento mais escuro para hover */
+    --muted: 210 10% 25%;
+    --muted-foreground: 210 10% 60%;
+    --accent: 210 10% 18%; 
     --accent-foreground: var(--color5);
-    --destructive: var(--color8); /* Vermelho */
-    --destructive-foreground: 0 0% 97%;
-    --border: 210 10% 28%; /* Cinzento médio escuro para bordas */
-    --input: 210 10% 20%; /* Cinzento escuro para input */
-    --ring: var(--color2);
-    --success: var(--color3); /* Verde Suave */
+    --destructive: 0 84% 60%; 
+    --destructive-foreground: 0 0% 100%;
+    --border: 210 10% 22%; 
+    --input: 210 10% 14%; 
+    --ring: 208 75% 55%;
+    --success: 140 40% 50%;
     --success-foreground: 0 0% 100%;
-    --warning: var(--color7); /* Laranja Dourado */
+    --warning: 30 90% 60%;
     --warning-foreground: 0 0% 100%;
-    --info: var(--color4); /* Azul Claro */
+    --info: 200 60% 75%;
     --info-foreground: 0 0% 100%;
   }
 }
@@ -80,44 +79,67 @@
     @apply border-border;
   }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', sans-serif;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Montserrat', sans-serif;
+    @apply tracking-[-0.05em] leading-[1.1];
   }
   html {
     scroll-behavior: smooth;
   }
 }
 
-body {
-  font-family: 'Poppins', sans-serif;
-  min-height: 100vh;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+@layer utilities {
+  .ease-framer {
+    transition-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  
+  .glass-card {
+    @apply bg-card/40 backdrop-blur-xl border border-border/40 ring-1 ring-primary/5;
+  }
+  
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+  }
+  
+  .custom-scrollbar::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+  
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    @apply bg-white/10 rounded-full hover:bg-white/20 transition-colors;
+  }
 }
 
 .gradient-text {
-  @apply text-foreground font-bold;
+  @apply font-bold tracking-[-0.05em];
   font-family: 'Montserrat', sans-serif;
-  background: linear-gradient(to right, hsl(var(--color1)), hsl(var(--color2)));
+  background: linear-gradient(to right, hsl(var(--primary)), #60a5fa);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
-  color: transparent; /* Fallback for browsers that don't support text-fill-color */
 }
 
 .card-hover {
-  @apply transition-all duration-300 ease-in-out;
+  @apply transition-all duration-500 ease-framer;
 }
 
 .card-hover:hover {
-  @apply transform -translate-y-1 shadow-lg shadow-primary/10; /* Sombra mais elegante */
-}
-
-.sidebar-gradient {
-  @apply bg-card; /* Changed to use card background for consistency */
+  @apply transform -translate-y-1.5 shadow-[0_20px_40px_rgba(0,0,0,0.3)] border-primary/30 ring-1 ring-primary/20;
 }
 
 .metric-card {
-  @apply bg-card border rounded-2xl shadow-sm; /* Adicionado shadow-sm por padrão */
+  @apply bg-card border border-border/50 rounded-[2.5rem] shadow-sm ring-1 ring-primary/5;
+}
+
+.frosted-glass {
+  @apply bg-background/70 backdrop-blur-xl border border-white/10;
+}
+
+.pill-button {
+  @apply rounded-full px-8 py-3 font-bold text-xs uppercase tracking-widest transition-all active:scale-95;
 }
 
 .notification-dot {
@@ -125,15 +147,11 @@ body {
 }
 
 @keyframes pulse {
-  0%, 100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.5;
-  }
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.9); }
 }
 
 .sidebar-logo-text {
   font-family: 'Playfair Display', serif;
-  color: var(--foreground); /* Use foreground for text color */
+  @apply text-foreground;
 }

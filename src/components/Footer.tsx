@@ -9,14 +9,16 @@ const Footer = () => {
   return (
     <footer className="bg-background border-t mt-0">
       {/* CTA acima do footer */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-8">
-        <div className="my-8 md:my-12 rounded-2xl border border-border bg-primary/10">
-          <div className="px-6 md:px-10 py-10 md:py-12 text-center">
-        <h3 className="text-xl md:text-2xl font-bold text-foreground">Marque já a sua consulta.</h3>
-        <p className="text-muted-foreground mt-2">Rápido e simples, com horários flexíveis pensados para si.</p>
-            <div className="mt-6">
-              <Button asChild>
-                <Link to="/contact#top">Fale connosco</Link>
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 md:px-8">
+        <div className="my-12 md:my-20 rounded-[2rem] border border-primary/10 bg-primary/5 shadow-2xl shadow-primary/5 ring-1 ring-primary/5 overflow-hidden">
+          <div className="px-6 md:px-10 py-16 md:py-20 text-center">
+            <h3 className="text-3xl md:text-5xl font-bold tracking-tight text-foreground mb-4">
+              Comece a transformar <br className="hidden md:block" /> a sua clínica hoje.
+            </h3>
+            <p className="text-lg text-muted-foreground mt-4 max-w-2xl mx-auto leading-relaxed">Gestão moderna, humana e eficiente. Tudo o que a sua prática clínica precisa para crescer.</p>
+            <div className="mt-10">
+              <Button asChild size="lg" className="rounded-full px-10 h-14 text-lg shadow-xl shadow-primary/20">
+                <Link to="/contact#top">Falar com um especialista</Link>
               </Button>
             </div>
           </div>
@@ -24,7 +26,7 @@ const Footer = () => {
       </div>
 
       {/* Footer principal */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-8 py-8 md:py-12">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 md:px-8 py-8 md:py-12">
         <div className="grid md:grid-cols-3 gap-8">
           {/* Coluna 1: Marca e social */}
           <div>
@@ -64,8 +66,7 @@ const Footer = () => {
             <h4 className="font-semibold">Contactos</h4>
             <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
               <li className="flex items-center gap-2"><MapPin className="w-4 h-4 text-primary" /> Lisboa, Portugal</li>
-              <li className="flex items-center gap-2"><Phone className="w-4 h-4 text-primary" /> +351 900 000 000</li>
-              <li className="flex items-center gap-2"><Mail className="w-4 h-4 text-primary" /> contacto@dra-alena.com</li>
+              <li className="flex items-center gap-2"><Mail className="w-4 h-4 text-primary" /> contacto@dralena.online</li>
             </ul>
           </div>
         </div>

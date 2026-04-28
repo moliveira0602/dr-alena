@@ -7,6 +7,7 @@ import { Label } from '@/components/ui/label';
 import { FileText, Download, LogOut, Search } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import jsPDF from 'jspdf';
+import { supabase } from '@/lib/supabase';
 
 const ClientPortal = () => {
   const [examCode, setExamCode] = useState('');
@@ -15,14 +16,25 @@ const ClientPortal = () => {
   const { toast } = useToast();
   const navigate = useNavigate();
 
-  const handleSearch = (e) => {
+  const handleSearch = async (e) => {
     e.preventDefault();
     setSearched(true);
-    const allClients = JSON.parse(localStorage.getItem('crmClients') || '[]');
+    
+    // Buscar exame no Supabase
+    // Como os exames estão dentro da coluna JSONB 'exams' na tabela clients
+    const { data: clientsData, error } = await supabase
+      .from('clients')
+      .select('name, exams');
+
+    if (error) {
+      toast({ title: 'Erro', description: 'Não foi possível consultar a base de dados.', variant: 'destructive' });
+      return;
+    }
+
     let examFound = null;
     let clientOfExam = null;
 
-    for (const client of allClients) {
+    for (const client of clientsData) {
       const exam = client.exams?.find(ex => ex.id.toLowerCase() === examCode.toLowerCase());
       if (exam) {
         examFound = exam;

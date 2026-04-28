@@ -6,7 +6,15 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 
-const Login = ({ onLogin, users }) => {
+import { User } from '@/lib/context/AppContext';
+import { supabase } from '@/lib/supabase';
+
+interface LoginProps {
+  onLogin: (user: User) => void;
+  users: Record<string, User>;
+}
+
+const Login: React.FC<LoginProps> = ({ onLogin, users }) => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
@@ -14,29 +22,23 @@ const Login = ({ onLogin, users }) => {
   const { toast } = useToast();
   const [logoError, setLogoError] = useState(false);
 
-  const handleLogin = (e) => {
+  const handleLogin = async (e) => {
     e.preventDefault();
-    if (users[email] && password === 'password') { // Simple password check for demo
-      setError('');
-      toast({
-        title: `✅ Login bem-sucedido!`,
-        description: `Bem-vindo(a) de volta, ${users[email].name}.`,
-      });
-      onLogin(users[email]);
-      navigate('/dashboard');
+    setError('');
+    
+    const { data, error } = await supabase.auth.signInWithPassword({
+      email,
+      password,
+    });
+
+    if (error) {
+      setError('Credenciais inválidas ou erro de sistema.');
+      toast({ title: '❌ Erro no Login', description: error.message, variant: 'destructive' });
     } else {
-      setError('Email ou palavra-passe inválidos.');
+      toast({ title: `✅ Bem-vindo(a) de volta!` });
+      navigate('/dashboard');
     }
   };
-  
-  const handleQuickLogin = (userEmail) => {
-    onLogin(users[userEmail]);
-    navigate('/dashboard');
-    toast({
-        title: `✅ Login rápido!`,
-        description: `A entrar como ${users[userEmail].name}.`,
-    });
-  }
 
   return (
     <div className="relative flex items-center justify-center min-h-screen bg-background p-4 overflow-hidden">
@@ -48,7 +50,7 @@ const Login = ({ onLogin, users }) => {
         <div className="absolute inset-0 bg-background/95"></div> {/* Opacidade aumentada para melhor contraste */}
       </div>
 
-      <div className="relative z-10 w-full max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+      <div className="relative z-10 w-full max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
         <motion.div
           initial={{ opacity: 0, x: -50 }}
           animate={{ opacity: 1, x: 0 }}
@@ -71,15 +73,6 @@ const Login = ({ onLogin, users }) => {
           <p className="mt-3 text-lg text-muted-foreground max-w-lg">
             A plataforma exclusiva para gestão de excelência da sua clínica geral e de família.
           </p>
-          <div className="mt-8 border-t pt-6 w-full max-w-md">
-             <h3 className="text-center lg:text-left text-sm font-semibold text-muted-foreground mb-4">ACESSOS RÁPIDOS PARA TESTES</h3>
-             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                <Button variant="outline" onClick={() => handleQuickLogin('superadmin@clinica.com')}>Super Admin</Button>
-                <Button variant="outline" onClick={() => handleQuickLogin('dr.saude@clinica.com')}>Admin</Button>
-                <Button variant="outline" onClick={() => handleQuickLogin('joao.pereira@clinica.com')}>Profissional</Button>
-             </div>
-             <p className="text-center lg:text-left text-xs text-muted-foreground mt-3">Use a palavra-passe: <code className="font-mono bg-secondary px-1 py-0.5 rounded">password</code></p>
-          </div>
         </motion.div>
         
         <motion.div
@@ -101,7 +94,7 @@ const Login = ({ onLogin, users }) => {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   required
-                  className="mt-1"
+                  className="mt-1.5 rounded-full px-4 h-11 bg-secondary/50 border-border/50 focus:ring-primary/20"
                 />
               </div>
               <div>
@@ -113,13 +106,44 @@ const Login = ({ onLogin, users }) => {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   required
-                  className="mt-1"
+                  className="mt-1.5 rounded-full px-4 h-11 bg-secondary/50 border-border/50 focus:ring-primary/20"
                 />
               </div>
               {error && <p className="text-red-500 text-sm">{error}</p>}
-              <Button type="submit" className="w-full !mt-6">Entrar</Button>
+              <Button type="submit" className="w-full !mt-8 h-11 rounded-full shadow-lg shadow-primary/20 text-base font-semibold">Entrar</Button>
+              
+              <div className="relative !mt-6">
+                <div className="absolute inset-0 flex items-center" aria-hidden="true">
+                  <div className="w-full border-t border-border/50"></div>
+                </div>
+                <div className="relative flex justify-center text-xs uppercase">
+                  <span className="bg-background px-2 text-muted-foreground">Ou experimente</span>
+                </div>
+              </div>
+
+              <Button 
+                type="button" 
+                variant="outline" 
+                onClick={async () => {
+                  setError('');
+                  const { data, error } = await supabase.auth.signInWithPassword({
+                    email: 'demo@dralena.online',
+                    password: 'demo1234',
+                  });
+
+                  if (error) {
+                    toast({ title: '❌ Erro no Acesso Demo', description: 'O utilizador demo ainda não foi criado no Supabase.', variant: 'destructive' });
+                  } else {
+                    toast({ title: '🚀 Acesso Demo Ativado', description: 'Bem-vindo(a) à Dr. Alena!' });
+                    navigate('/dashboard');
+                  }
+                }}
+                className="w-full !mt-4 h-11 rounded-full border-primary/30 text-primary hover:bg-primary/5 font-medium transition-all"
+              >
+                Entrar direto no Painel Demo
+              </Button>
             </form>
-             <div className="text-center mt-4 space-x-2">
+             <div className="text-center mt-6 space-x-2">
               <a href="#" className="text-sm text-primary hover:underline" onClick={(e) => e.preventDefault()}>Esqueceu-se da palavra-passe?</a>
               <span className="text-muted-foreground">|</span>
               <Link to="/portal" className="text-sm text-primary hover:underline font-semibold">Portal do Cliente</Link>
