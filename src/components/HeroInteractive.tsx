@@ -194,7 +194,7 @@ const RotatingText = forwardRef<RotatingTextRef, RotatingTextProps>(
 
     return (
       <motion.span
-        className={cn("inline-flex flex-wrap whitespace-pre-wrap relative align-bottom pb-[10px]", mainClassName)}
+        className={cn("inline-flex flex-wrap whitespace-pre-wrap relative -mt-1", mainClassName)}
         {...rest}
         layout
       >
