@@ -497,7 +497,7 @@ const HeroInteractive: React.FC = () => {
                   variants={headlineVariants}
                   initial="hidden"
                   animate="visible"
-                  className="text-2xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-foreground leading-tight mb-6 text-center lg:text-left"
+                  className="text-2xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-foreground leading-tight mb-6 text-left"
               >
                 <span className="sm:hidden">Gestão inteligente para{' '}</span>
                 <span className="hidden sm:inline">Gestão inteligente<br />para{' '}</span>
@@ -523,7 +523,7 @@ const HeroInteractive: React.FC = () => {
                   variants={subHeadlineVariants}
                   initial="hidden"
                   animate="visible"
-                  className="text-lg text-muted-foreground leading-relaxed mb-8 max-w-xl"
+                  className="text-lg text-muted-foreground leading-relaxed mb-8 max-w-xl text-left"
               >
                 Gestão clínica unificada que elimina horas de trabalho administrativo por semana. Automatize desde o agendamento até à faturação e recupere o tempo para o que realmente importa.
               </motion.p>
@@ -532,7 +532,7 @@ const HeroInteractive: React.FC = () => {
                   variants={ctaVariants}
                   initial="hidden"
                   animate="visible"
-                  className="flex flex-col sm:flex-row flex-wrap gap-3 sm:gap-4"
+                  className="flex flex-col sm:flex-row flex-wrap gap-3 sm:gap-4 items-start"
               >
                 <Button asChild size="lg" className="rounded-full px-6 sm:px-8 h-12 sm:h-14 text-base sm:text-lg font-semibold shadow-lg shadow-primary/20 hover:shadow-xl transition-all w-full sm:w-auto">
                   <Link to="/contact#top">Agendar Demonstração</Link>
