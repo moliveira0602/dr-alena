@@ -194,9 +194,7 @@ export default function Landing() {
           <Button asChild variant="ghost" className="hidden sm:flex">
             <Link to="/login">Login</Link>
           </Button>
-          <Button asChild variant="default">
-            <Link to="/signup">Registar Clínica</Link>
-          </Button>
+          {/* Botão oculta - registo feito pelo super admin */}
         </div>
       </header>
 
@@ -265,7 +263,7 @@ export default function Landing() {
             </p>
             <div className="mt-12 flex flex-wrap gap-4 justify-center">
               <Button asChild size="lg" className="rounded-full px-10 h-14 text-lg shadow-xl shadow-primary/20">
-                <Link to="/signup">Criar conta grátis</Link>
+                <Link to="/contact#top">Agendar demonstração</Link>
               </Button>
               <Button variant="outline" asChild size="lg" className="rounded-full px-10 h-14 text-lg bg-card/50">
                 <Link to="/login">Aceder à conta</Link>
