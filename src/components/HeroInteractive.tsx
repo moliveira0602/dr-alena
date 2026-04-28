@@ -497,7 +497,7 @@ const HeroInteractive: React.FC = () => {
                   variants={headlineVariants}
                   initial="hidden"
                   animate="visible"
-                  className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-foreground leading-tight mb-6 text-left"
+                  className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-foreground leading-tight mb-6 text-left"
               >
                 <span className="sm:hidden">Gestão inteligente para{' '}</span>
                 <span className="hidden sm:inline">Gestão inteligente<br />para{' '}</span>
