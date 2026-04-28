@@ -497,13 +497,14 @@ const HeroInteractive: React.FC = () => {
                   variants={headlineVariants}
                   initial="hidden"
                   animate="visible"
-                  className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-foreground leading-tight mb-6 text-center lg:text-left"
+                  className="text-2xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-foreground leading-tight mb-6 text-center lg:text-left"
               >
-                Gestão inteligente<br />para{' '}
-                <span className="inline-block align-middle text-primary whitespace-nowrap">
+                <span className="sm:hidden">Gestão inteligente para{' '}</span>
+                <span className="hidden sm:inline">Gestão inteligente<br />para{' '}</span>
+                <span className="inline-block align-middle text-primary">
                     <RotatingText
                         texts={['a medicina.', 'a clínica.', 'os pacientes.', 'a equipe.', 'o tempo.']}
-                        mainClassName="mx-1"
+                        mainClassName="mx-0 sm:mx-1"
                         staggerFrom={"last"}
                         initial={{ y: "-100%", opacity: 0 }}
                         animate={{ y: 0, opacity: 1 }}
@@ -531,12 +532,12 @@ const HeroInteractive: React.FC = () => {
                   variants={ctaVariants}
                   initial="hidden"
                   animate="visible"
-                  className="flex flex-wrap gap-4"
+                  className="flex flex-col sm:flex-row flex-wrap gap-3 sm:gap-4"
               >
-                <Button asChild size="lg" className="rounded-full px-8 h-14 text-lg font-semibold shadow-lg shadow-primary/20 hover:shadow-xl transition-all">
+                <Button asChild size="lg" className="rounded-full px-6 sm:px-8 h-12 sm:h-14 text-base sm:text-lg font-semibold shadow-lg shadow-primary/20 hover:shadow-xl transition-all w-full sm:w-auto">
                   <Link to="/contact#top">Agendar Demonstração</Link>
                 </Button>
-                <Button variant="outline" asChild size="lg" className="rounded-full px-8 h-14 text-lg bg-card/80 backdrop-blur-sm">
+                <Button variant="outline" asChild size="lg" className="rounded-full px-6 sm:px-8 h-12 sm:h-14 text-base sm:text-lg bg-card/80 backdrop-blur-sm w-full sm:w-auto">
                   <Link to="/login">Ver Plataforma</Link>
                 </Button>
               </motion.div>
@@ -545,7 +546,7 @@ const HeroInteractive: React.FC = () => {
                   variants={badgesVariants}
                   initial="hidden"
                   animate="visible"
-                  className="flex flex-wrap items-center gap-6 mt-8 text-sm"
+                  className="flex flex-wrap items-center justify-center lg:justify-start gap-4 sm:gap-6 mt-8 text-xs sm:text-sm"
               >
                 <div className="flex items-center gap-2 text-foreground">
                   <span className="font-medium">Segurança Total</span>
@@ -563,19 +564,19 @@ const HeroInteractive: React.FC = () => {
                 variants={imageVariants}
                 initial="hidden"
                 animate="visible"
-                className="relative"
+                className="relative px-2 sm:px-0"
             >
               <div className="rounded-2xl overflow-hidden shadow-2xl border border-border">
                 <img src="/tela-lp.png" alt="Dashboard Dr. Alena" className="w-full h-auto object-cover" />
               </div>
-              <div className="absolute -bottom-6 -left-6 bg-card rounded-xl p-4 shadow-xl border border-border">
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
-                    <span className="text-primary font-bold text-sm">+500</span>
+              <div className="absolute -bottom-4 sm:-bottom-6 left-2 sm:-left-6 bg-card rounded-xl p-3 sm:p-4 shadow-xl border border-border">
+                <div className="flex items-center gap-2 sm:gap-3">
+                  <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0">
+                    <span className="text-primary font-bold text-xs sm:text-sm">+500</span>
                   </div>
                   <div>
-                    <p className="text-sm font-medium text-foreground">clínicas ativas</p>
-                    <p className="text-xs text-muted-foreground">90% reduzem custos em 3 meses</p>
+                    <p className="text-xs sm:text-sm font-medium text-foreground">clínicas ativas</p>
+                    <p className="text-[10px] sm:text-xs text-muted-foreground">90% reduzem custos</p>
                   </div>
                 </div>
               </div>
