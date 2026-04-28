@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
-import { CalendarDays, Users, FileText, BarChart3, ShieldCheck, Stethoscope, ChevronLeft, ChevronRight, ArrowUpRight, ClipboardList, CalendarCheck, HeartPulse, Star, CheckCircle, Clock, TrendingUp, FileCheck, DollarSign, Briefcase, Activity, AlertTriangle, Smile, MoreVertical, Calendar, Bell, Target, TrendingDown, TrendingUp as TrendingUpIcon } from 'lucide-react';
+import { CalendarDays, Users, FileText, BarChart3, ShieldCheck, Stethoscope, ChevronLeft, ChevronRight, ArrowUpRight, ClipboardList, CalendarCheck, HeartPulse, Star, CheckCircle, Clock, TrendingUp, FileCheck, DollarSign, Briefcase, Activity, AlertTriangle, Smile, MoreVertical, Calendar, Bell, Target, TrendingDown, TrendingUp as TrendingUpIcon, Menu, X } from 'lucide-react';
 import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar';
 import { Disclosure } from '@headlessui/react';
 import useEmblaCarousel from 'embla-carousel-react';
@@ -679,6 +679,7 @@ export default function Landing() {
   ];
   const [activeSection, setActiveSection] = useState('hero');
   const [showScrollMenu, setShowScrollMenu] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -826,8 +827,41 @@ export default function Landing() {
           <Button asChild className="hidden sm:flex rounded-full px-6">
             <Link to="/login">Login</Link>
           </Button>
+          {/* Mobile menu button */}
+          <button
+            className="md:hidden p-2 text-muted-foreground hover:text-foreground"
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            aria-label="Menu"
+          >
+            {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+          </button>
         </div>
       </header>
+
+      {/* Mobile Menu Overlay */}
+      {mobileMenuOpen && (
+        <div className="fixed inset-0 z-50 bg-background/95 backdrop-blur-xl md:hidden">
+          <div className="flex flex-col items-center justify-center h-full gap-8">
+            <button onClick={() => { scrollToTop(); setMobileMenuOpen(false); }} className="text-2xl font-bold text-foreground">Início</button>
+            <a href="#beneficios" onClick={() => setMobileMenuOpen(false)} className="text-2xl font-bold text-foreground">Benefícios</a>
+            <a href="#funcionalidades" onClick={() => setMobileMenuOpen(false)} className="text-2xl font-bold text-foreground">Funcionalidades</a>
+            <a href="#prova-social" onClick={() => setMobileMenuOpen(false)} className="text-2xl font-bold text-foreground">Resultados</a>
+            <a href="#planos" onClick={() => setMobileMenuOpen(false)} className="text-2xl font-bold text-foreground">Planos</a>
+            <a href="#faq" onClick={() => setMobileMenuOpen(false)} className="text-2xl font-bold text-foreground">FAQ</a>
+            <Link to="/contact#top" onClick={() => setMobileMenuOpen(false)} className="text-2xl font-bold text-foreground">Contacto</Link>
+            <Button asChild className="rounded-full px-8 py-6 text-lg mt-4">
+              <Link to="/login" onClick={() => setMobileMenuOpen(false)}>Login</Link>
+            </Button>
+          </div>
+          <button
+            className="absolute top-5 right-5 p-2 text-muted-foreground hover:text-foreground"
+            onClick={() => setMobileMenuOpen(false)}
+            aria-label="Fechar menu"
+          >
+            <X className="w-8 h-8" />
+          </button>
+        </div>
+      )}
 
       {/* Scroll Menu (aparece ao descer) */}
       {showScrollMenu && (
@@ -1056,8 +1090,20 @@ export default function Landing() {
             <p className="text-muted-foreground max-w-2xl mx-auto text-lg">
               Interface simples com poder de gestão empresarial. Sem treinamentos complexos.
             </p>
+            <p className="text-muted-foreground text-sm mt-2 md:hidden">
+              *Plataforma otimizada para desktop e tablet
+            </p>
           </div>
-          <InteractiveDashboard />
+          {/* Dashboard interativo oculto em mobile, visível em md+ */}
+          <div className="hidden md:block">
+            <InteractiveDashboard />
+          </div>
+          {/* Imagem estática em mobile */}
+          <div className="md:hidden">
+            <div className="rounded-2xl overflow-hidden shadow-2xl border border-border">
+              <img src="/tela-lp.png" alt="Dashboard Dr. Alena" className="w-full h-auto object-cover" />
+            </div>
+          </div>
         </div>
       </section>
       
@@ -1208,7 +1254,7 @@ export default function Landing() {
           </div>
 
           {/* Premium - Destaque */}
-          <div className="group metric-card rounded-3xl p-8 border-2 border-primary bg-primary/[0.03] shadow-xl relative flex flex-col transform md:scale-105 transition-all duration-500">
+          <div className="group metric-card rounded-3xl p-8 border-2 border-primary bg-primary/[0.03] shadow-xl relative flex flex-col md:transform md:scale-105 transition-all duration-500">
             <div className="absolute -top-4 left-1/2 -translate-x-1/2 px-4 py-1 bg-primary text-primary-foreground text-xs font-bold rounded-full tracking-widest uppercase">
               Mais Popular
             </div>
@@ -1296,11 +1342,11 @@ export default function Landing() {
           <p className="text-muted-foreground text-lg mb-8 max-w-2xl mx-auto">
             15 minutos que podem transformar sua eficiência operacional. Sem compromisso, sem pressão.
           </p>
-          <div className="flex flex-wrap justify-center gap-4">
-            <Button asChild size="lg" className="rounded-full px-10 h-16 text-lg font-semibold shadow-xl shadow-primary/25">
+          <div className="flex flex-col sm:flex-row flex-wrap justify-center gap-3 sm:gap-4">
+            <Button asChild size="lg" className="rounded-full px-8 sm:px-10 h-14 sm:h-16 text-base sm:text-lg font-semibold shadow-xl shadow-primary/25 w-full sm:w-auto">
               <Link to="/contact#top">Agendar Agora - Grátis</Link>
             </Button>
-            <Button variant="outline" asChild size="lg" className="rounded-full px-10 h-16 text-lg">
+            <Button variant="outline" asChild size="lg" className="rounded-full px-8 sm:px-10 h-14 sm:h-16 text-base sm:text-lg w-full sm:w-auto">
               <Link to="/login">Experimentar Plataforma</Link>
             </Button>
           </div>
