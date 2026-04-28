@@ -45,7 +45,7 @@ const Login: React.FC<LoginProps> = ({ onLogin, users }) => {
       const loggedInUser: User = {
         id: data.user.id,
         email: data.user.email || '',
-        name: profile?.name || 'Utilizador',
+        name: profile?.full_name || profile?.name || 'Utilizador',
         role: profile?.role || 'user',
         organization_id: profile?.organization_id || '',
         avatar: profile?.avatar || '',

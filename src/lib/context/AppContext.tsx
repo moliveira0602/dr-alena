@@ -137,13 +137,13 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
           const userObj: User = {
             id: profile.id,
             email: authUser.email || '',
-            name: profile.name,
-            avatar: profile.avatar,
-            organization_id: profile.organization_id,
-            role: profile.role,
-            specialty: profile.specialty,
-            phone: profile.phone,
-            bio: profile.bio
+            name: profile.full_name || profile.name || '',
+            avatar: profile.avatar || '',
+            organization_id: profile.organization_id || '',
+            role: profile.role || 'user',
+            specialty: profile.specialty || '',
+            phone: profile.phone || '',
+            bio: profile.bio || ''
           };
           setUser(userObj);
           
