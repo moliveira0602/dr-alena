@@ -134,6 +134,16 @@ const Login: React.FC<LoginProps> = ({ onLogin, users }) => {
                   if (error) {
                     toast({ title: '❌ Erro no Acesso Demo', description: 'O utilizador demo ainda não foi criado no Supabase.', variant: 'destructive' });
                   } else {
+                    // Update user state with demo user
+                    const demoUser: User = {
+                      id: data.user.id,
+                      email: 'demo@dralena.online',
+                      name: 'Demo User',
+                      role: 'demo',
+                      avatar_url: '',
+                      email_verified: true,
+                    };
+                    onLogin(demoUser);
                     toast({ title: '🚀 Acesso Demo Ativado', description: 'Bem-vindo(a) à Dr. Alena!' });
                     navigate('/dashboard');
                   }
