@@ -16,7 +16,7 @@ function Contact() {
     { id: 'sobre', label: 'Sobre' },
     { id: 'features', label: 'Funcionalidades' },
     { id: 'recursos', label: 'Recursos' },
-    { id: 'subscricoes', label: 'Subscrições' },
+    { id: 'planos', label: 'Planos' },
     { id: 'faqs', label: 'FAQs' },
   ];
 
@@ -118,7 +118,7 @@ function Contact() {
           <a href="/#inicio" className="hover:text-foreground">Inicio</a>
           <a href="/#sobre" className="hover:text-foreground">Sobre</a>
           <a href="/#features" className="hover:text-foreground">Funcionalidades</a>
-          <a href="/#subscricoes" className="hover:text-foreground">Subscrições</a>
+          <a href="/#planos" className="hover:text-foreground">Planos</a>
           <a href="/#recursos" className="hover:text-foreground">Recursos</a>
           <a href="/#faqs" className="hover:text-foreground">FAQs</a>
           <Link to="/contact#top" className="hover:text-foreground">Contacto</Link>
@@ -148,7 +148,7 @@ function Contact() {
                   <a href="/#inicio" className="px-3 py-1.5 rounded-full text-muted-foreground hover:text-foreground">Inicio</a>
                   <a href="/#sobre" className="px-3 py-1.5 rounded-full text-muted-foreground hover:text-foreground">Sobre</a>
                   <a href="/#features" className="px-3 py-1.5 rounded-full text-muted-foreground hover:text-foreground">Funcionalidades</a>
-                  <a href="/#subscricoes" className="px-3 py-1.5 rounded-full text-muted-foreground hover:text-foreground">Subscrições</a>
+                  <a href="/#planos" className="px-3 py-1.5 rounded-full text-muted-foreground hover:text-foreground">Planos</a>
                   <a href="/#recursos" className="px-3 py-1.5 rounded-full text-muted-foreground hover:text-foreground">Recursos</a>
                   <a href="/#faqs" className="px-3 py-1.5 rounded-full text-muted-foreground hover:text-foreground">FAQs</a>
                   <Link to="/contact#top" className="px-3 py-1.5 rounded-full text-muted-foreground hover:text-foreground">Contacto</Link>

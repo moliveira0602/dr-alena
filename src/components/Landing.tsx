@@ -1222,7 +1222,7 @@ export default function Landing() {
             Invista em eficiência, colha resultados.
           </h2>
           <p className="text-muted-foreground max-w-2xl mx-auto text-lg">
-            Preços transparentes, ROI garantido em menos de 4 meses. Sem surpresas.
+            Planos sob medida, ROI garantido em menos de 4 meses. Sem complicações.
           </p>
         </div>
 
@@ -1235,10 +1235,9 @@ export default function Landing() {
             </div>
             <div className="mb-8">
               <div className="flex items-baseline gap-2">
-                <span className="text-2xl font-bold text-foreground">A partir de</span>
-                <span className="text-3xl font-bold text-foreground">€149</span>
+                <span className="text-2xl font-bold text-foreground">Sob Consulta</span>
               </div>
-              <p className="text-muted-foreground text-sm mt-2">/mês por profissional</p>
+              <p className="text-muted-foreground text-sm mt-2">Consulte condições para o seu consultório</p>
             </div>
             <ul className="space-y-4 mb-8 flex-grow">
               {['Agenda Inteligente', 'Fichas Clínicas Digitais', 'Faturação Básica', 'Suporte por Email', 'Até 500 pacientes ativos'].map((item) => (
@@ -1249,7 +1248,7 @@ export default function Landing() {
               ))}
             </ul>
             <Button asChild variant="outline" className="w-full py-6 rounded-xl group-hover:bg-primary group-hover:text-primary-foreground transition-all">
-              <Link to="/contact#top">Escolher Essential</Link>
+              <Link to="/contact#top">Entrar em Contacto</Link>
             </Button>
           </div>
 
@@ -1264,10 +1263,9 @@ export default function Landing() {
             </div>
             <div className="mb-8">
               <div className="flex items-baseline gap-2">
-                <span className="text-2xl font-bold text-foreground">A partir de</span>
-                <span className="text-3xl font-bold text-foreground">€299</span>
+                <span className="text-2xl font-bold text-foreground">Sob Consulta</span>
               </div>
-              <p className="text-muted-foreground text-sm mt-2">/mês por profissional</p>
+              <p className="text-muted-foreground text-sm mt-2">Consulte condições para a sua clínica</p>
             </div>
             <ul className="space-y-4 mb-8 flex-grow text-sm">
               {['Tudo do Essential', 'Portal do Paciente', 'Telemedicina Integrada', 'Gestão Financeira Avançada', 'Suporte Prioritário 24/7', 'Gestor de Conta Dedicado'].map((item) => (
@@ -1278,7 +1276,7 @@ export default function Landing() {
               ))}
             </ul>
             <Button asChild className="w-full py-6 rounded-xl shadow-lg shadow-primary/20">
-              <Link to="/contact#top">Escolher Premium</Link>
+              <Link to="/contact#top">Entrar em Contacto</Link>
             </Button>
           </div>
 
@@ -1292,7 +1290,7 @@ export default function Landing() {
               <div className="flex items-baseline gap-2">
                 <span className="text-2xl font-bold text-foreground">Personalizado</span>
               </div>
-              <p className="text-muted-foreground text-sm mt-2">Preço sob consulta para necessidades específicas</p>
+              <p className="text-muted-foreground text-sm mt-2">Condições sob consulta para necessidades específicas</p>
             </div>
             <ul className="space-y-4 mb-8 flex-grow text-sm">
               {['Infraestrutura Dedicada', 'Integração API/HL7', 'Formação On-site', 'Gestor de Conta Exclusivo', 'SLA 99.9%', 'Customização Total'].map((item) => (

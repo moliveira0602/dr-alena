@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
-import { Mail, Phone, MapPin, Instagram, Facebook, Twitter } from 'lucide-react';
+import { Mail, Phone, MapPin } from 'lucide-react';
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
@@ -36,17 +36,6 @@ const Footer = () => {
             <p className="text-sm text-muted-foreground mt-3">
               Na Dr. Alena, o seu cuidado é simples, humano e eficiente. Estamos aqui para ajudar a gerir a sua clínica.
             </p>
-            <div className="flex items-center gap-3 mt-4">
-              <a href="#" aria-label="Instagram" className="p-2 rounded-full border border-border text-muted-foreground hover:text-foreground">
-                <Instagram className="w-4 h-4" />
-              </a>
-              <a href="#" aria-label="Facebook" className="p-2 rounded-full border border-border text-muted-foreground hover:text-foreground">
-                <Facebook className="w-4 h-4" />
-              </a>
-              <a href="#" aria-label="Twitter" className="p-2 rounded-full border border-border text-muted-foreground hover:text-foreground">
-                <Twitter className="w-4 h-4" />
-              </a>
-            </div>
           </div>
 
           {/* Coluna 2: Ligações rápidas */}
@@ -55,7 +44,7 @@ const Footer = () => {
             <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
               <li><a href="#sobre" className="hover:text-foreground">Sobre</a></li>
               <li><a href="#features" className="hover:text-foreground">Funcionalidades</a></li>
-              <li><a href="#subscricoes" className="hover:text-foreground">Subscrições</a></li>
+              <li><a href="#planos" className="hover:text-foreground">Planos</a></li>
               <li><Link to="/contact#top" className="hover:text-foreground">Contacto</Link></li>
               <li><Link to="/login" className="hover:text-foreground">Login</Link></li>
             </ul>
