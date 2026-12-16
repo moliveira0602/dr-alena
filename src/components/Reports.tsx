@@ -97,7 +97,7 @@ const Reports = () => {
     if (active && payload && payload.length) {
       return (
         <div className="p-4 bg-card/90 backdrop-blur-xl shadow-2xl rounded-2xl border border-primary/10 ring-1 ring-primary/5">
-          <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground mb-1">{label}</p>
+          <p className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground mb-1">{label}</p>
           <p className="text-lg font-extrabold text-primary font-montserrat">
             {new Intl.NumberFormat('pt-PT', { style: 'currency', currency: 'EUR' }).format(payload[0].value)}
           </p>
@@ -137,7 +137,7 @@ const Reports = () => {
                 <button
                   key={p.id}
                   onClick={() => setSelectedPeriod(p.id)}
-                  className={`px-6 py-2 rounded-full text-[10px] font-bold uppercase tracking-widest transition-all ${selectedPeriod === p.id ? 'bg-primary text-primary-foreground shadow-lg shadow-primary/20' : 'text-muted-foreground hover:text-foreground hover:bg-white/5'}`}
+                  className={`px-6 py-2 rounded-full text-[11px] font-bold uppercase tracking-widest transition-all ${selectedPeriod === p.id ? 'bg-primary text-primary-foreground shadow-lg shadow-primary/20' : 'text-muted-foreground hover:text-foreground hover:bg-white/5'}`}
                 >
                   {p.label}
                 </button>
@@ -169,7 +169,7 @@ const Reports = () => {
                <TooltipProvider>
                 <Tooltip delayDuration={300}>
                   <TooltipTrigger asChild>
-                     <HelpCircle className="w-4 h-4 text-muted-foreground/40 cursor-help hover:text-primary transition-colors" />
+                     <HelpCircle className="w-4 h-4 text-muted-foreground cursor-help hover:text-primary transition-colors" />
                   </TooltipTrigger>
                   <TooltipContent className="rounded-xl border-primary/10">
                     <p className="text-xs font-bold">{metric.tooltipText}</p>
@@ -179,7 +179,7 @@ const Reports = () => {
             </div>
             <div className="flex justify-between items-end">
               <div>
-                  <h3 className="text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground mb-1">{metric.title}</h3>
+                  <h3 className="text-[11px] font-bold uppercase tracking-[0.2em] text-muted-foreground mb-1">{metric.title}</h3>
                   <p className="text-3xl font-extrabold text-foreground font-montserrat tracking-tighter">{metric.value}</p>
               </div>
               <span className={`${metric.change.startsWith('+') ? 'text-emerald-500' : 'text-rose-500'} text-xs font-bold flex items-center gap-1 mb-1`}>
@@ -260,7 +260,7 @@ const Reports = () => {
                     <div className="w-2 h-2 rounded-full" style={{ backgroundColor: treatment.color }} />
                     <h3 className="font-bold text-foreground text-sm font-montserrat tracking-tight">{treatment.name}</h3>
                   </div>
-                  <span className="text-emerald-500 text-[10px] font-extrabold">+10%</span> 
+                  <span className="text-emerald-500 text-[11px] font-extrabold">+10%</span> 
                 </div>
                 
                 <div className="flex items-end justify-between gap-4">
@@ -273,18 +273,18 @@ const Reports = () => {
                         style={{ backgroundColor: treatment.color }}
                       />
                     </div>
-                    <div className="flex justify-between text-[9px] font-bold uppercase tracking-widest text-muted-foreground/60">
+                    <div className="flex justify-between text-[11px] font-bold uppercase tracking-widest text-muted-foreground">
                       <span>{treatment.sessions} Sessões</span>
                       <span>€{treatment.revenue.toLocaleString()}</span>
                     </div>
                   </div>
-                  <ChevronRight className="w-4 h-4 text-muted-foreground/20 group-hover:text-primary transition-colors" />
+                  <ChevronRight className="w-4 h-4 text-muted-foreground group-hover:text-primary transition-colors" />
                 </div>
               </motion.div>
             ))}
           </div>
 
-          <Button variant="ghost" className="w-full mt-8 rounded-full border border-border/20 text-[10px] font-bold uppercase tracking-[0.2em] hover:bg-white/5">
+          <Button variant="ghost" className="w-full mt-8 rounded-full border border-border/20 text-[11px] font-bold uppercase tracking-[0.2em] hover:bg-white/5">
             Ver Relatório Completo
           </Button>
         </motion.div>

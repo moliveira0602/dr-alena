@@ -253,7 +253,7 @@ const ClientProfile: React.FC<ClientProfileProps> = ({ client, onBack, onSave, o
               className="w-32 h-32 rounded-[2rem] object-cover ring-4 ring-background shadow-2xl group-hover:scale-105 transition-transform duration-700" 
               alt="" 
             />
-            <div className={`absolute -bottom-2 -right-2 px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest border shadow-lg ${
+            <div className={`absolute -bottom-2 -right-2 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-widest border shadow-lg ${
               editedClient.status === 'Ativo' 
                 ? 'bg-success text-white border-success' 
                 : 'bg-muted text-muted-foreground border-border'
@@ -320,28 +320,28 @@ const ClientProfile: React.FC<ClientProfileProps> = ({ client, onBack, onSave, o
 
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-6">
               <div className="bg-background/40 rounded-2xl p-4 border border-border/20">
-                <p className="text-[10px] uppercase tracking-widest text-muted-foreground font-bold mb-1">Última Visita</p>
+                <p className="text-[11px] uppercase tracking-widest text-muted-foreground font-bold mb-1">Última Visita</p>
                 <p className="text-sm font-bold flex items-center gap-2">
                   <CheckCircle className="w-3.5 h-3.5 text-success" /> 
                   {new Date(editedClient.lastVisit).toLocaleDateString('pt-PT')}
                 </p>
               </div>
               <div className="bg-background/40 rounded-2xl p-4 border border-border/20">
-                <p className="text-[10px] uppercase tracking-widest text-muted-foreground font-bold mb-1">Próxima Consulta</p>
+                <p className="text-[11px] uppercase tracking-widest text-muted-foreground font-bold mb-1">Próxima Consulta</p>
                 <p className="text-sm font-bold flex items-center gap-2">
                   <Clock className="w-3.5 h-3.5 text-info" /> 
                   {new Date(editedClient.nextAppointment).toLocaleDateString('pt-PT')}
                 </p>
               </div>
               <div className="bg-background/40 rounded-2xl p-4 border border-border/20">
-                <p className="text-[10px] uppercase tracking-widest text-muted-foreground font-bold mb-1">Fidelização</p>
+                <p className="text-[11px] uppercase tracking-widest text-muted-foreground font-bold mb-1">Fidelização</p>
                 <p className="text-sm font-bold flex items-center gap-2">
                   <Star className="w-3.5 h-3.5 text-warning fill-warning" /> 
                   {editedClient.loyalty?.level || 'Bronze'}
                 </p>
               </div>
               <div className="bg-background/40 rounded-2xl p-4 border border-border/20">
-                <p className="text-[10px] uppercase tracking-widest text-muted-foreground font-bold mb-1">Pontos Acumulados</p>
+                <p className="text-[11px] uppercase tracking-widest text-muted-foreground font-bold mb-1">Pontos Acumulados</p>
                 <p className="text-sm font-bold">{editedClient.loyalty?.points || 0} pts</p>
               </div>
             </div>
@@ -401,7 +401,7 @@ const ClientProfile: React.FC<ClientProfileProps> = ({ client, onBack, onSave, o
                               {new Date(item.date).toLocaleDateString('pt-PT', { day: '2-digit', month: 'long', year: 'numeric' })}
                             </p>
                           </div>
-                          <span className={`w-fit px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest border ${
+                          <span className={`w-fit px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-widest border ${
                             item.status === 'completed' ? 'text-success bg-success/5 border-success/10' : 
                             item.status === 'scheduled' ? 'text-info bg-info/5 border-info/10' : 
                             'text-warning bg-warning/5 border-warning/10'
@@ -441,7 +441,7 @@ const ClientProfile: React.FC<ClientProfileProps> = ({ client, onBack, onSave, o
                     <span className="text-sm text-muted-foreground">Satisfação Média</span>
                     <div className="flex items-center gap-0.5">
                       {[...Array(5)].map((_, i) => (
-                        <Star key={i} className={`w-3 h-3 ${i < editedClient.satisfaction ? 'text-warning fill-warning' : 'text-muted-foreground/20'}`} />
+                        <Star key={i} className={`w-3 h-3 ${i < editedClient.satisfaction ? 'text-warning fill-warning' : 'text-muted-foreground'}`} />
                       ))}
                     </div>
                   </div>

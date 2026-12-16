@@ -87,11 +87,11 @@ const FormTemplateDialog = ({ template, onSave, onClose }) => {
             </DialogHeader>
             <form onSubmit={handleSubmit} className="space-y-6 py-4">
                 <div className="space-y-2">
-                    <Label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground ml-4">Nome do Documento</Label>
+                    <Label className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground ml-4">Nome do Documento</Label>
                     <Input value={name} onChange={e => setName(e.target.value)} required className="rounded-full h-12 bg-secondary/30" />
                 </div>
                 <div className="space-y-2">
-                    <Label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground ml-4">Categoria Clínica</Label>
+                    <Label className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground ml-4">Categoria Clínica</Label>
                     <Input value={category} onChange={e => setCategory(e.target.value)} required className="rounded-full h-12 bg-secondary/30" />
                 </div>
                 <DialogFooter>
@@ -178,7 +178,7 @@ const Forms = () => {
               <template.icon className="w-7 h-7 text-primary" />
             </div>
             <h3 className="text-lg font-bold text-foreground font-montserrat leading-tight mb-1">{template.name}</h3>
-            <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/60">{template.category}</p>
+            <p className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground">{template.category}</p>
             
             <div className="mt-8 flex items-center justify-between">
                <div className="flex gap-1">
@@ -221,10 +221,10 @@ const Forms = () => {
             <table className="w-full text-left">
               <thead>
                 <tr className="border-b border-border/40 bg-white/5">
-                  <th className="p-6 text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground">Documento / Paciente</th>
-                  <th className="p-6 text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground">Estado</th>
-                  <th className="p-6 text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground">Data</th>
-                  <th className="p-6 text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground text-right">Ações</th>
+                  <th className="p-6 text-[11px] font-bold uppercase tracking-[0.2em] text-muted-foreground">Documento / Paciente</th>
+                  <th className="p-6 text-[11px] font-bold uppercase tracking-[0.2em] text-muted-foreground">Estado</th>
+                  <th className="p-6 text-[11px] font-bold uppercase tracking-[0.2em] text-muted-foreground">Data</th>
+                  <th className="p-6 text-[11px] font-bold uppercase tracking-[0.2em] text-muted-foreground text-right">Ações</th>
                 </tr>
               </thead>
               <tbody>
@@ -241,11 +241,11 @@ const Forms = () => {
                       <td className="p-6">
                         <div>
                           <p className="font-bold text-foreground font-montserrat">{form.formName}</p>
-                          <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">{form.clientName}</p>
+                          <p className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground">{form.clientName}</p>
                         </div>
                       </td>
                       <td className="p-6">
-                        <span className={`px-4 py-1.5 rounded-full text-[9px] font-bold uppercase tracking-widest border ${form.status === 'Preenchido' ? 'bg-emerald-500/10 text-emerald-500 border-emerald-500/20' : 'bg-amber-500/10 text-amber-500 border-amber-500/20'}`}>
+                        <span className={`px-4 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-widest border ${form.status === 'Preenchido' ? 'bg-emerald-500/10 text-emerald-500 border-emerald-500/20' : 'bg-amber-500/10 text-amber-500 border-amber-500/20'}`}>
                           {form.status}
                         </span>
                       </td>

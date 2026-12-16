@@ -144,29 +144,24 @@ const Login: React.FC<LoginProps> = ({ onLogin, users }) => {
               <Button 
                 type="button" 
                 variant="outline" 
-                onClick={async () => {
+                onClick={() => {
                   setError('');
-                  const { data, error } = await supabase.auth.signInWithPassword({
+                  // Bypass Supabase para o utilizador demo
+                  const demoUser: User = {
+                    id: 'demo-user-id',
                     email: 'demo@dralena.online',
-                    password: 'demo1234',
-                  });
-
-                  if (error) {
-                    toast({ title: '❌ Erro no Acesso Demo', description: 'O utilizador demo ainda não foi criado no Supabase.', variant: 'destructive' });
-                  } else {
-                    // Update user state with demo user
-                    const demoUser: User = {
-                      id: data.user.id,
-                      email: 'demo@dralena.online',
-                      name: 'Demo User',
-                      role: 'demo',
-                      avatar_url: '',
-                      email_verified: true,
-                    };
-                    onLogin(demoUser);
-                    toast({ title: '🚀 Acesso Demo Ativado', description: 'Bem-vindo(a) à Dr. Alena!' });
-                    navigate('/dashboard');
-                  }
+                    name: 'Demo User',
+                    role: 'demo',
+                    organization_id: 'demo-org',
+                    avatar: '',
+                    specialty: 'Clínica Geral',
+                    phone: '',
+                    bio: 'Utilizador de demonstração',
+                  };
+                  
+                  onLogin(demoUser);
+                  toast({ title: '🚀 Acesso Demo Ativado', description: 'Bem-vindo(a) à Dr. Alena!' });
+                  navigate('/dashboard');
                 }}
                 className="w-full !mt-4 h-11 rounded-full border-primary/30 text-primary hover:bg-primary/5 font-medium transition-all"
               >

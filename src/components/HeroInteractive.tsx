@@ -17,6 +17,7 @@ import {
     AnimatePresence,
     useScroll,
     useMotionValueEvent,
+    useReducedMotion,
     type Transition,
     type VariantLabels,
     type Target,
@@ -26,7 +27,6 @@ import {
 } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
-import { Stethoscope } from 'lucide-react';
 
 function cn(...classes: (string | undefined | null | boolean)[]): string {
   return classes.filter(Boolean).join(" ");
@@ -258,6 +258,7 @@ interface Dot {
 }
 
 const HeroInteractive: React.FC = () => {
+   const reduceMotion = useReducedMotion();
    const canvasRef = useRef<HTMLCanvasElement>(null);
    const animationFrameId = useRef<number | null>(null);
 
@@ -444,10 +445,6 @@ const HeroInteractive: React.FC = () => {
     const contentDelay = 0.3;
     const itemDelayIncrement = 0.1;
 
-    const bannerVariants: Variants = {
-        hidden: { opacity: 0, y: -10 },
-        visible: { opacity: 1, y: 0, transition: { duration: 0.4, delay: contentDelay } }
-    };
    const headlineVariants: Variants = {
         hidden: { opacity: 0 },
         visible: { opacity: 1, transition: { duration: 0.5, delay: contentDelay + itemDelayIncrement } }
@@ -481,18 +478,6 @@ const HeroInteractive: React.FC = () => {
         <div className="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-6 md:px-8 py-12 md:py-24 lg:py-32">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
             <div>
-              <motion.div
-                  variants={bannerVariants}
-                  initial="hidden"
-                  animate="visible"
-                  className="mb-6"
-              >
-                <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 text-primary text-sm font-medium">
-                  <Stethoscope className="w-4 h-4" />
-                  Plataforma SaaS para Medicina de Família
-                </div>
-              </motion.div>
-
               <motion.h1
                   variants={headlineVariants}
                   initial="hidden"
@@ -503,7 +488,7 @@ const HeroInteractive: React.FC = () => {
                 <span className="hidden sm:inline">Gestão inteligente<br />para{' '}</span>
                 <span className="inline-block align-baseline text-primary -mt-[1px]">
                     <RotatingText
-                        texts={['a medicina.', 'a clínica.', 'os pacientes.', 'a equipe.', 'o tempo.']}
+                        texts={['a medicina.', 'a clínica.', 'os pacientes.', 'a equipa.', 'o tempo.']}
                         mainClassName="mx-0 sm:mx-1"
                         staggerFrom={"last"}
                         initial={{ y: "-100%", opacity: 0 }}
@@ -513,7 +498,7 @@ const HeroInteractive: React.FC = () => {
                         transition={{ type: "spring", damping: 18, stiffness: 250 }}
                         rotationInterval={2200}
                         splitBy="characters"
-                        auto={true}
+                        auto={!reduceMotion}
                         loop={true}
                     />
                 </span>
@@ -576,7 +561,7 @@ const HeroInteractive: React.FC = () => {
                   </div>
                   <div>
                     <p className="text-xs sm:text-sm font-medium text-foreground">clínicas ativas</p>
-                    <p className="text-[10px] sm:text-xs text-muted-foreground">90% reduzem custos</p>
+                    <p className="text-[11px] sm:text-xs text-muted-foreground">90% reduzem custos</p>
                   </div>
                 </div>
               </div>

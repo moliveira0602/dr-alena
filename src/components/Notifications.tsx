@@ -66,7 +66,7 @@ const NotificationDetailModal = ({ notification, isOpen, onOpenChange }) => {
             </div>
             <div>
               <DialogTitle className="text-2xl font-extrabold font-montserrat tracking-tight">{notification.title}</DialogTitle>
-              <p className={`text-[10px] font-bold uppercase tracking-widest ${style.text}`}>{notification.type}</p>
+              <p className={`text-[11px] font-bold uppercase tracking-widest ${style.text}`}>{notification.type}</p>
             </div>
           </div>
           <DialogDescription className="text-lg font-medium leading-relaxed text-foreground/80">
@@ -76,7 +76,7 @@ const NotificationDetailModal = ({ notification, isOpen, onOpenChange }) => {
 
         {notification.details && (
           <div className="my-8 p-6 bg-white/5 rounded-[2rem] border border-white/5 space-y-4">
-             <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground/60 mb-2">Dados do Alerta</p>
+             <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-muted-foreground mb-2">Dados do Alerta</p>
              {Object.entries(notification.details).map(([key, value]: [string, any]) => (
               <div key={key} className="flex justify-between items-center border-b border-white/5 pb-3 last:border-0 last:pb-0">
                 <span className="text-sm font-bold text-muted-foreground capitalize">{key.replace(/([A-Z])/g, ' $1')}</span>
@@ -136,7 +136,7 @@ const Notifications = () => {
           <div className="flex items-center gap-4 mb-2">
             <h1 className="text-4xl font-extrabold tracking-[-0.05em] font-montserrat text-foreground">Central de Alertas</h1>
             {unreadCount > 0 && (
-              <span className="px-3 py-1 bg-rose-500 text-white text-[10px] font-bold rounded-full shadow-lg shadow-rose-500/20">
+              <span className="px-3 py-1 bg-rose-500 text-white text-[11px] font-bold rounded-full shadow-lg shadow-rose-500/20">
                 {unreadCount} NOVOS
               </span>
             )}
@@ -149,7 +149,7 @@ const Notifications = () => {
             variant="ghost" 
             onClick={markAllAsRead} 
             disabled={unreadCount === 0}
-            className="rounded-full px-6 font-bold text-[10px] uppercase tracking-widest gap-2 bg-white/5 border border-white/5 hover:bg-emerald-500/10 hover:text-emerald-500"
+            className="rounded-full px-6 font-bold text-[11px] uppercase tracking-widest gap-2 bg-white/5 border border-white/5 hover:bg-emerald-500/10 hover:text-emerald-500"
           >
             <CheckCircle2 className="w-4 h-4" />
             Marcar todas como lidas
@@ -158,7 +158,7 @@ const Notifications = () => {
             variant="ghost" 
             onClick={() => setNotifications([])} 
             disabled={notifications.length === 0}
-            className="rounded-full px-6 font-bold text-[10px] uppercase tracking-widest gap-2 bg-white/5 border border-white/5 hover:bg-rose-500/10 hover:text-rose-500"
+            className="rounded-full px-6 font-bold text-[11px] uppercase tracking-widest gap-2 bg-white/5 border border-white/5 hover:bg-rose-500/10 hover:text-rose-500"
           >
             <Trash2 className="w-4 h-4" />
             Limpar tudo
@@ -180,7 +180,7 @@ const Notifications = () => {
           className={`rounded-xl px-6 h-10 font-bold text-xs transition-all flex gap-2 items-center ${filter === 'unread' ? 'bg-primary text-primary-foreground shadow-lg' : 'text-muted-foreground hover:text-foreground'}`}
         >
           Não Lidas
-          {unreadCount > 0 && <span className={`px-2 py-0.5 rounded-md text-[9px] ${filter === 'unread' ? 'bg-white/20 text-white' : 'bg-rose-500 text-white'}`}>{unreadCount}</span>}
+          {unreadCount > 0 && <span className={`px-2 py-0.5 rounded-md text-[11px] ${filter === 'unread' ? 'bg-white/20 text-white' : 'bg-rose-500 text-white'}`}>{unreadCount}</span>}
         </Button>
       </div>
 
@@ -213,9 +213,9 @@ const Notifications = () => {
                   </div>
                   <p className="text-muted-foreground font-medium line-clamp-2 leading-relaxed">{n.message}</p>
                   <div className="flex items-center gap-4 mt-3">
-                    <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/40">{n.time}</p>
+                    <p className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground">{n.time}</p>
                     <div className="w-1 h-1 rounded-full bg-white/10" />
-                    <p className={`text-[9px] font-extrabold uppercase tracking-widest ${style.text}`}>{n.type}</p>
+                    <p className={`text-[11px] font-extrabold uppercase tracking-widest ${style.text}`}>{n.type}</p>
                   </div>
                 </div>
 
@@ -235,10 +235,10 @@ const Notifications = () => {
         {filteredNotifications.length === 0 && (
           <div className="flex flex-col items-center justify-center py-20 text-center">
             <div className="w-24 h-24 bg-card/40 backdrop-blur-xl border border-white/5 rounded-full flex items-center justify-center mb-6 shadow-2xl">
-              <CheckCircle className="w-12 h-12 text-muted-foreground/20" />
+              <CheckCircle className="w-12 h-12 text-muted-foreground" />
             </div>
             <h3 className="text-2xl font-bold font-montserrat text-foreground">Tudo em ordem!</h3>
-            <p className="text-muted-foreground max-w-xs mx-auto mt-2">Você processou todos os alertas e notificações pendentes.</p>
+            <p className="text-muted-foreground max-w-xs mx-auto mt-2">Processou todos os alertas e notificações pendentes.</p>
           </div>
         )}
       </div>

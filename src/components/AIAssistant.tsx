@@ -99,7 +99,7 @@ const AIAssistant = () => {
                   <h3 className="text-lg font-black font-montserrat tracking-tight leading-none mb-1">Dr. Alena AI</h3>
                   <div className="flex items-center gap-2">
                      <div className="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_10px_rgba(52,211,153,0.5)]" />
-                     <p className="text-[9px] font-black uppercase tracking-[0.2em] opacity-80">Sistemas Analíticos</p>
+                     <p className="text-[11px] font-black uppercase tracking-[0.2em] opacity-80">Sistemas Analíticos</p>
                   </div>
                 </div>
               </div>
@@ -146,7 +146,7 @@ const AIAssistant = () => {
                    whileHover={{ scale: 1.05, y: -2, backgroundColor: 'rgba(var(--primary),0.1)' }}
                    whileTap={{ scale: 0.95 }}
                    onClick={() => setInput(action.label)}
-                   className="text-[9px] font-black uppercase tracking-[0.15em] bg-white/5 border border-white/5 px-4 py-2 rounded-full flex items-center gap-2 transition-all text-muted-foreground hover:text-primary hover:border-primary/30 shadow-sm"
+                   className="text-[11px] font-black uppercase tracking-[0.15em] bg-white/5 border border-white/5 px-4 py-2 rounded-full flex items-center gap-2 transition-all text-muted-foreground hover:text-primary hover:border-primary/30 shadow-sm"
                  >
                    <action.icon className="w-3 h-3" />
                    {action.label}
@@ -166,7 +166,7 @@ const AIAssistant = () => {
                   onKeyPress={(e) => e.key === 'Enter' && handleSend()}
                 />
                 <div className="flex items-center gap-1">
-                   <Button variant="ghost" size="icon" className="rounded-full h-9 w-9 text-muted-foreground/60 hover:text-primary transition-colors">
+                   <Button variant="ghost" size="icon" className="rounded-full h-9 w-9 text-muted-foreground hover:text-primary transition-colors">
                       <Mic className="w-4 h-4" />
                    </Button>
                    <Button size="icon" className="rounded-full h-11 w-11 shrink-0 shadow-xl shadow-primary/30" onClick={handleSend}>

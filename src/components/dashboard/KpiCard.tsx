@@ -19,10 +19,10 @@ const KpiCard = ({ title, value, goal, progress, icon: Icon, color, tooltipText,
          <TooltipProvider>
           <Tooltip delayDuration={300}>
             <TooltipTrigger asChild>
-              <HelpCircle className="w-4 h-4 text-muted-foreground/30 hover:text-primary transition-colors cursor-help" />
+              <HelpCircle className="w-4 h-4 text-muted-foreground hover:text-primary transition-colors cursor-help" />
             </TooltipTrigger>
             <TooltipContent className="rounded-xl border-primary/10">
-              <p className="text-[10px] font-bold uppercase tracking-widest">{tooltipText}</p>
+              <p className="text-[11px] font-bold uppercase tracking-widest">{tooltipText}</p>
             </TooltipContent>
           </Tooltip>
         </TooltipProvider>
@@ -31,7 +31,7 @@ const KpiCard = ({ title, value, goal, progress, icon: Icon, color, tooltipText,
     </div>
     
     <div className="flex flex-col flex-1">
-      <h3 className="text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground mb-1.5">
+      <h3 className="text-[11px] font-bold uppercase tracking-[0.2em] text-muted-foreground mb-1.5">
         {title}
       </h3>
       <p className={`text-4xl font-extrabold tracking-tighter font-montserrat ${valueClass || 'text-foreground'}`}>
@@ -41,8 +41,8 @@ const KpiCard = ({ title, value, goal, progress, icon: Icon, color, tooltipText,
       <div className="mt-auto pt-6">
         {goal && (
           <div className="flex justify-between items-center mb-2">
-            <span className="text-[9px] font-bold uppercase tracking-widest text-muted-foreground/60">Progresso Meta</span>
-            <span className="text-[10px] font-extrabold text-foreground">{goal}</span>
+            <span className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground">Progresso Meta</span>
+            <span className="text-[11px] font-extrabold text-foreground">{goal}</span>
           </div>
         )}
         

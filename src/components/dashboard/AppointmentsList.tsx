@@ -69,7 +69,7 @@ const AppointmentsList: React.FC<AppointmentsListProps> = ({ appointments }) => 
               </Avatar>
               <div>
                 <p className="text-lg font-bold text-foreground font-montserrat group-hover:text-primary transition-colors">{appointment.client}</p>
-                <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-primary/60">{appointment.type}</p>
+                <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-primary/60">{appointment.type}</p>
               </div>
             </div>
             <div className="flex items-center gap-8">
@@ -78,7 +78,7 @@ const AppointmentsList: React.FC<AppointmentsListProps> = ({ appointments }) => 
                   <Clock className="w-4 h-4 text-primary/60" />
                   {appointment.time}
                 </div>
-                <span className={`inline-block mt-1 px-3 py-1 rounded-full text-[9px] font-bold uppercase tracking-widest border ${statusStyles[appointment.status] || 'bg-gray-400/10 text-gray-400'}`}>
+                <span className={`inline-block mt-1 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-widest border ${statusStyles[appointment.status] || 'bg-gray-400/10 text-gray-400'}`}>
                   {appointment.status}
                 </span>
               </div>
@@ -90,7 +90,7 @@ const AppointmentsList: React.FC<AppointmentsListProps> = ({ appointments }) => 
         )) : (
           <div className="flex flex-col items-center justify-center py-12 text-center">
              <div className="w-16 h-16 bg-white/5 rounded-full flex items-center justify-center mb-4">
-                <Calendar className="w-8 h-8 text-muted-foreground/30" />
+                <Calendar className="w-8 h-8 text-muted-foreground" />
              </div>
              <p className="text-muted-foreground font-medium">Nenhum agendamento para hoje.</p>
           </div>

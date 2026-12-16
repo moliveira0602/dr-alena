@@ -27,18 +27,19 @@ interface ChartData {
 interface PerformanceChartsProps {
   revenueWeekly: ChartData[];
   occupancyWeekly: ChartData[];
+  isDemo: boolean;
 }
 
-const PerformanceCharts: React.FC<PerformanceChartsProps> = ({ revenueWeekly, occupancyWeekly }) => {
+const PerformanceCharts: React.FC<PerformanceChartsProps> = ({ revenueWeekly, occupancyWeekly, isDemo }) => {
   const navigate = useNavigate();
 
   const CustomTooltip = ({ active, payload, label }: any) => {
     if (active && payload && payload.length) {
       return (
         <div className="p-4 bg-card/90 backdrop-blur-xl border border-primary/10 rounded-2xl shadow-2xl ring-1 ring-primary/5">
-          <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground mb-1">{label}</p>
+          <p className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground mb-1">{label}</p>
           <p className="text-lg font-extrabold text-foreground font-montserrat">
-            {payload[0].name === 'value' ? `€${payload[0].value}k` : `${payload[0].value}%`}
+            {payload[0].name === 'value' ? `€${payload[0].value}k` : isDemo ? `${payload[0].value}%` : `${payload[0].value} consultas`}
           </p>
         </div>
       );
@@ -74,10 +75,10 @@ const PerformanceCharts: React.FC<PerformanceChartsProps> = ({ revenueWeekly, oc
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
         <div className="p-8 rounded-[2.5rem] bg-card/40 border border-white/5 ring-1 ring-white/5">
           <div className="flex items-center justify-between mb-8">
-            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground/60">Fluxo de Receita (€k)</p>
+            <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-muted-foreground">Fluxo de Receita (€k)</p>
             <div className="flex items-center gap-2">
               <div className="w-2 h-2 rounded-full bg-primary" />
-              <span className="text-[10px] font-bold uppercase tracking-widest">Semanal</span>
+              <span className="text-[11px] font-bold uppercase tracking-widest">Semanal</span>
             </div>
           </div>
           <div className="h-56">
@@ -101,10 +102,10 @@ const PerformanceCharts: React.FC<PerformanceChartsProps> = ({ revenueWeekly, oc
 
         <div className="p-8 rounded-[2.5rem] bg-card/40 border border-white/5 ring-1 ring-white/5">
           <div className="flex items-center justify-between mb-8">
-            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground/60">Capacidade Operacional (%)</p>
+            <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-muted-foreground">{isDemo ? 'Capacidade Operacional (%)' : 'Consultas por Dia'}</p>
             <div className="flex items-center gap-2">
               <div className="w-2 h-2 rounded-full bg-emerald-500" />
-              <span className="text-[10px] font-bold uppercase tracking-widest">Utilização</span>
+              <span className="text-[11px] font-bold uppercase tracking-widest">{isDemo ? 'Utilização' : 'Esta semana'}</span>
             </div>
           </div>
           <div className="h-56">
@@ -116,7 +117,7 @@ const PerformanceCharts: React.FC<PerformanceChartsProps> = ({ revenueWeekly, oc
                 <ChartTooltip content={<CustomTooltip />} cursor={{ fill: 'hsla(var(--primary), 0.05)' }} />
                 <Bar dataKey="percent" fill="hsl(var(--primary))" radius={[8, 8, 0, 0]} barSize={24}>
                    {occupancyWeekly.map((entry, index) => (
-                    <Cell key={`cell-${index}`} fill={entry.percent && entry.percent > 85 ? 'hsl(var(--primary))' : 'rgba(var(--primary), 0.4)'} />
+                    <Cell key={`cell-${index}`} fill={!isDemo || (entry.percent && entry.percent > 85) ? 'hsl(var(--primary))' : 'hsl(var(--primary) / 0.4)'} />
                   ))}
                 </Bar>
               </BarChart>

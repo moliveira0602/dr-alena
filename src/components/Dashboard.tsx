@@ -14,7 +14,7 @@ import {
   ClipboardList
 } from 'lucide-react';
 import { useToast } from '@/components/ui/use-toast';
-import { isToday, format, getYear } from 'date-fns';
+import { isToday, format, getYear, isSameMonth, isSameDay, startOfWeek, addDays } from 'date-fns';
 import { pt } from 'date-fns/locale';
 import { Button } from '@/components/ui/button';
 import { useNavigate } from 'react-router-dom';
@@ -64,7 +64,8 @@ const getPortugueseHolidays = (year) => {
 };
 
 const Dashboard = () => {
-  const { appointments, user, clients } = useApp();
+  const { appointments, user, clients, transactions, notifications } = useApp();
+  const isDemo = user?.role === 'demo';
   const navigate = useNavigate();
   const [currentDate, setCurrentDate] = useState(new Date());
 
@@ -76,7 +77,7 @@ const Dashboard = () => {
   const holidays = getPortugueseHolidays(getYear(currentDate));
   const holidayName = holidays[format(currentDate, 'MM-dd')];
 
-  const kpis = [
+  const sampleKpis = [
     {
       title: 'Faturação do Mês',
       value: '€ 45.2K',
@@ -124,7 +125,7 @@ const Dashboard = () => {
     .slice(0, 3)
     .map(app => ({...app, time: format(app.date, 'HH:mm')}));
 
-  const activityFeedData = [
+  const sampleActivities = [
     {
       id: 1,
       type: 'critical',
@@ -151,7 +152,7 @@ const Dashboard = () => {
     },
   ];
 
-  const revenueWeekly = [
+  const sampleRevenue = [
     { name: 'Seg', value: 6.2 },
     { name: 'Ter', value: 7.0 },
     { name: 'Qua', value: 6.8 },
@@ -161,7 +162,7 @@ const Dashboard = () => {
     { name: 'Dom', value: 4.2 },
   ];
 
-  const occupancyWeekly = [
+  const sampleOccupancy = [
     { name: 'Seg', percent: 78 },
     { name: 'Ter', percent: 82 },
     { name: 'Qua', percent: 80 },
@@ -171,9 +172,39 @@ const Dashboard = () => {
     { name: 'Dom', percent: 60 },
   ];
 
+  const paidIncome = transactions.filter(t => t.type === 'income' && t.status === 'paid');
+  const euros = (n: number) => new Intl.NumberFormat('pt-PT', { style: 'currency', currency: 'EUR' }).format(n);
+  const rated = clients.filter(c => c.satisfaction > 0);
+  const realKpis = [
+    { title: 'Faturação do Mês', value: euros(paidIncome.filter(t => isSameMonth(t.date, currentDate)).reduce((sum, t) => sum + Number(t.amount), 0)), icon: DollarSign, color: 'hsl(var(--success))', tooltipText: 'Receita recebida no mês atual.' },
+    { title: 'Consultas (Mês)', value: String(appointments.filter(a => isSameMonth(a.date, currentDate)).length), icon: Briefcase, color: 'hsl(var(--primary))', tooltipText: 'Agendamentos no mês atual.' },
+    { title: 'Clientes', value: String(clients.length), icon: Users, color: 'hsl(var(--info))', tooltipText: 'Total de clientes registados.' },
+    { title: 'Satisfação Média', value: rated.length ? (rated.reduce((sum, c) => sum + Number(c.satisfaction), 0) / rated.length).toFixed(1) : '—', icon: Smile, color: 'hsl(var(--warning))', tooltipText: 'Média das avaliações registadas.' },
+  ];
+  const kpis: any[] = isDemo ? sampleKpis : realKpis;
+
+  const weekStart = startOfWeek(currentDate, { weekStartsOn: 1 });
+  const week = ['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb', 'Dom'].map((name, i) => ({ name, day: addDays(weekStart, i) }));
+  const revenueWeekly = isDemo ? sampleRevenue : week.map(({ name, day }) => ({
+    name,
+    value: paidIncome.filter(t => isSameDay(t.date, day)).reduce((sum, t) => sum + Number(t.amount), 0) / 1000,
+  }));
+  const occupancyWeekly = isDemo ? sampleOccupancy : week.map(({ name, day }) => ({
+    name,
+    percent: appointments.filter(a => isSameDay(a.date, day)).length,
+  }));
+  const activityFeedData = isDemo ? sampleActivities : notifications.slice(0, 3).map(n => ({
+    id: n.id,
+    icon: n.type === 'critical' ? AlertTriangle : Info,
+    iconColor: n.type === 'critical' ? 'text-destructive' : 'text-primary',
+    message: n.message,
+    time: n.time,
+  }));
+
   return (
     <div className="space-y-10">
       <WelcomeSection user={user} currentDate={currentDate} holidayName={holidayName} clients={clients} appointments={appointments} />
+      {isDemo && <p className="text-sm text-muted-foreground">Modo demonstração: indicadores e gráficos com dados de exemplo.</p>}
 
       <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-8">
          {kpis.map((kpi, index) => (
@@ -206,7 +237,7 @@ const Dashboard = () => {
          ))}
       </div>
 
-      <PerformanceCharts revenueWeekly={revenueWeekly} occupancyWeekly={occupancyWeekly} />
+      <PerformanceCharts revenueWeekly={revenueWeekly} occupancyWeekly={occupancyWeekly} isDemo={isDemo} />
       
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         <AppointmentsList appointments={upcomingAppointments} />

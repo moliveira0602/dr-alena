@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Montserrat:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Montserrat:wght@300;400;500;600;700;800&display=swap');
 
 
 @tailwind base;
@@ -84,10 +84,32 @@
   }
   h1, h2, h3, h4, h5, h6 {
     font-family: 'Montserrat', sans-serif;
-    @apply tracking-[-0.05em] leading-[1.1];
+    @apply tracking-[-0.035em] leading-[1.1];
+    text-wrap: balance;
   }
   html {
     scroll-behavior: smooth;
+  }
+  section[id] {
+    scroll-margin-top: 5.5rem;
+  }
+  ::selection {
+    background: hsl(var(--primary) / 0.2);
+  }
+  :focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+  }
+  table {
+    font-variant-numeric: tabular-nums;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
   }
 }
 
@@ -114,12 +136,9 @@
 }
 
 .gradient-text {
-  @apply font-bold tracking-[-0.05em];
+  @apply font-bold text-foreground tracking-[-0.035em];
   font-family: 'Montserrat', sans-serif;
-  background: linear-gradient(to right, hsl(var(--primary)), #60a5fa);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  text-wrap: balance;
 }
 
 .card-hover {
@@ -151,7 +170,3 @@
   50% { opacity: 0.5; transform: scale(0.9); }
 }
 
-.sidebar-logo-text {
-  font-family: 'Playfair Display', serif;
-  @apply text-foreground;
-}

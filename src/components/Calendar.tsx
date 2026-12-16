@@ -80,7 +80,7 @@ const SortableAppointment = ({ appointment }) => {
             <p className="font-extrabold text-[11px] text-foreground font-montserrat tracking-tight">{format(appointment.date, 'HH:mm')}</p>
           </div>
         </div>
-        <span className={`px-2.5 py-0.5 text-[8px] font-black uppercase tracking-[0.15em] rounded-full border ${statusColors[appointment.status]}`}>
+        <span className={`px-2.5 py-0.5 text-[11px] font-black uppercase tracking-[0.15em] rounded-full border ${statusColors[appointment.status]}`}>
           {appointment.status}
         </span>
       </div>
@@ -89,7 +89,7 @@ const SortableAppointment = ({ appointment }) => {
         <p className="text-sm font-extrabold text-foreground group-hover:text-primary transition-colors font-montserrat leading-none mb-1.5">{appointment.client}</p>
         <div className="flex items-center gap-2">
            <div className={`w-1.5 h-1.5 rounded-full ${typeIndicator[appointment.type]}`} />
-           <p className="text-[9px] text-muted-foreground uppercase tracking-widest font-black opacity-60 group-hover:opacity-100 transition-opacity">{appointment.type}</p>
+           <p className="text-[11px] text-muted-foreground uppercase tracking-widest font-black opacity-60 group-hover:opacity-100 transition-opacity">{appointment.type}</p>
         </div>
       </div>
     </div>
@@ -99,7 +99,7 @@ const SortableAppointment = ({ appointment }) => {
 const Calendar = () => {
   const { appointments, setAppointments, addAppointment } = useApp();
   const { toast } = useToast();
-  const [currentDate, setCurrentDate] = useState(new Date(2025, 8, 15));
+  const [currentDate, setCurrentDate] = useState(() => new Date());
   const [view, setView] = useState('Semanal');
   const [isDayModalOpen, setIsDayModalOpen] = useState(false);
   const [selectedDate, setSelectedDate] = useState(null);
@@ -191,7 +191,7 @@ const Calendar = () => {
 
     return (
       <div className="h-full flex flex-col">
-        <div className="grid grid-cols-7 text-center font-bold text-[10px] uppercase tracking-widest text-muted-foreground mb-4">
+        <div className="grid grid-cols-7 text-center font-bold text-[11px] uppercase tracking-widest text-muted-foreground mb-4">
           {weekDaysNames.map(day => <div key={day}>{day}</div>)}
         </div>
         <div className="grid grid-cols-7 gap-3 flex-grow overflow-y-auto no-scrollbar pb-4">
@@ -217,11 +217,11 @@ const Calendar = () => {
                 </span>
                 <div className="mt-2 space-y-1">
                   {dayAppointments.slice(0, 2).map(app => (
-                     <div key={app.id} className={`px-2 py-0.5 rounded-full text-[9px] font-bold truncate border shadow-sm ${statusColors[app.status]}`}>
+                     <div key={app.id} className={`px-2 py-0.5 rounded-full text-[11px] font-bold truncate border shadow-sm ${statusColors[app.status]}`}>
                        {app.client}
                      </div>
                   ))}
-                  {dayAppointments.length > 2 && <div className="text-[9px] font-bold text-primary/60 mt-1 ml-1">+ {dayAppointments.length - 2} mais</div>}
+                  {dayAppointments.length > 2 && <div className="text-[11px] font-bold text-primary/60 mt-1 ml-1">+ {dayAppointments.length - 2} mais</div>}
                 </div>
               </motion.div>
             )
@@ -250,7 +250,7 @@ const Calendar = () => {
 
   const renderWeeklyView = () => {
     return (
-      <div className="grid grid-cols-5 gap-6 h-full">
+      <div className="grid grid-cols-5 gap-3 xl:gap-6 h-full min-w-[640px]">
         <DndContext collisionDetection={closestCenter} onDragStart={handleDragStart} onDragEnd={handleDragEnd}>
             {weekDays.map(day => {
               const dayKey = format(day, 'yyyy-MM-dd');
@@ -264,7 +264,7 @@ const Calendar = () => {
                     onClick={() => openDayModal(day)}
                   >
                     <div className="px-4 py-1 bg-white/5 rounded-full border border-white/5 mb-3 group-hover:bg-primary/10 group-hover:border-primary/20 transition-all">
-                      <p className="text-[9px] font-black uppercase tracking-[0.2em] text-muted-foreground group-hover:text-primary transition-colors">
+                      <p className="text-[11px] font-black uppercase tracking-[0.2em] text-muted-foreground group-hover:text-primary transition-colors">
                         {format(day, 'EEEE', { locale: pt })}
                       </p>
                     </div>
@@ -279,7 +279,7 @@ const Calendar = () => {
                       ) : (
                         <div className="h-full flex flex-col items-center justify-center opacity-20 py-20 grayscale">
                           <CalendarDays className="w-8 h-8 mb-2" />
-                          <p className="text-[10px] font-bold uppercase tracking-widest">Sem Eventos</p>
+                          <p className="text-[11px] font-bold uppercase tracking-widest">Sem Eventos</p>
                         </div>
                       )}
                     </SortableContext>
@@ -295,7 +295,7 @@ const Calendar = () => {
                   <div className={`p-4 rounded-2xl bg-card border border-primary/20 border-l-4 ${typeColors[app.type]} shadow-2xl w-64 ring-1 ring-primary/20 scale-105 rotate-2`}> 
                     <div className="flex justify-between items-center gap-2 mb-2">
                       <p className="font-extrabold text-foreground font-montserrat tracking-tight">{format(app.date, 'HH:mm')}</p>
-                      <span className={`px-3 py-1 text-[9px] font-bold uppercase tracking-widest rounded-full border ${statusColors[app.status]}`}>
+                      <span className={`px-3 py-1 text-[11px] font-bold uppercase tracking-widest rounded-full border ${statusColors[app.status]}`}>
                         {app.status}
                       </span>
                     </div>
@@ -334,14 +334,14 @@ const Calendar = () => {
               style={{ top: `${((currentHour - 8) * 96) + (currentMinute / 60 * 96)}px` }} 
             >
               <div className="w-3 h-3 rounded-full bg-primary shadow-lg shadow-primary/50 ring-4 ring-primary/20 -ml-1.5" />
-              <div className="ml-2 bg-primary text-white text-[9px] font-bold px-2 py-0.5 rounded-full shadow-lg">AGORA</div>
+              <div className="ml-2 bg-primary text-white text-[11px] font-bold px-2 py-0.5 rounded-full shadow-lg">AGORA</div>
             </div>
           )}
 
           {hours.map(hour => (
             <div key={hour} className="flex items-start border-b border-border/20 h-24 relative group">
               <div className="w-24 text-right pr-6 pt-2 sticky left-0 bg-background/50 z-10 transition-colors group-hover:bg-primary/5">
-                <p className="text-sm font-extrabold font-montserrat text-muted-foreground/60 group-hover:text-primary transition-colors">{`${hour}:00`}</p>
+                <p className="text-sm font-extrabold font-montserrat text-muted-foreground group-hover:text-primary transition-colors">{`${hour}:00`}</p>
               </div>
               <div className="flex-1 h-full relative">
                 {dayAppointments
@@ -367,12 +367,12 @@ const Calendar = () => {
                               <p className="font-black text-xl text-foreground tracking-tight font-montserrat">{app.client}</p>
                               <div className="flex items-center gap-2 mt-1">
                                 <div className={`w-1.5 h-1.5 rounded-full ${typeIndicator[app.type]}`} />
-                                <p className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground opacity-60">{app.type}</p>
+                                <p className="text-[11px] font-black uppercase tracking-[0.2em] text-muted-foreground opacity-60">{app.type}</p>
                               </div>
                             </div>
                           </div>
                           <div className="flex items-center gap-6">
-                            <span className={`px-4 py-1 text-[10px] font-black uppercase tracking-[0.15em] rounded-full border ${statusColors[app.status]}`}>{app.status}</span>
+                            <span className={`px-4 py-1 text-[11px] font-black uppercase tracking-[0.15em] rounded-full border ${statusColors[app.status]}`}>{app.status}</span>
                             <div className="px-4 py-2 bg-white/5 rounded-2xl border border-white/5">
                               <p className="text-lg font-black font-montserrat flex items-center gap-2 tracking-tighter">
                                 <Clock className="w-4 h-4 text-primary"/>
@@ -449,11 +449,11 @@ const Calendar = () => {
         </DialogHeader>
         <div className="grid gap-6 py-6">
           <div className="space-y-2">
-            <Label htmlFor="client" className="text-[10px] uppercase tracking-widest font-bold text-muted-foreground ml-4">Paciente</Label>
+            <Label htmlFor="client" className="text-[11px] uppercase tracking-widest font-bold text-muted-foreground ml-4">Paciente</Label>
             <Input id="client" value={client} onChange={(e) => setClient(e.target.value)} placeholder="Nome do paciente" className="rounded-full h-12 bg-secondary/30 px-6 border-border/50" />
           </div>
           <div className="space-y-2">
-            <Label htmlFor="type" className="text-[10px] uppercase tracking-widest font-bold text-muted-foreground ml-4">Tipo de Procedimento</Label>
+            <Label htmlFor="type" className="text-[11px] uppercase tracking-widest font-bold text-muted-foreground ml-4">Tipo de Procedimento</Label>
             <Select onValueChange={setType} value={type}>
               <SelectTrigger className="rounded-full h-12 bg-secondary/30 px-6 border-border/50"><SelectValue placeholder="Selecione o tipo" /></SelectTrigger>
               <SelectContent className="rounded-2xl">
@@ -465,11 +465,11 @@ const Calendar = () => {
           </div>
           <div className="grid grid-cols-2 gap-4">
             <div className="space-y-2">
-              <Label htmlFor="date" className="text-[10px] uppercase tracking-widest font-bold text-muted-foreground ml-4">Data</Label>
+              <Label htmlFor="date" className="text-[11px] uppercase tracking-widest font-bold text-muted-foreground ml-4">Data</Label>
               <Input id="date" type="date" value={date} onChange={(e) => setDate(e.target.value)} className="rounded-full h-12 bg-secondary/30 px-6 border-border/50" />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="time" className="text-[10px] uppercase tracking-widest font-bold text-muted-foreground ml-4">Hora</Label>
+              <Label htmlFor="time" className="text-[11px] uppercase tracking-widest font-bold text-muted-foreground ml-4">Hora</Label>
               <Input id="time" type="time" value={time} onChange={(e) => setTime(e.target.value)} className="rounded-full h-12 bg-secondary/30 px-6 border-border/50" />
             </div>
           </div>
@@ -499,11 +499,11 @@ const Calendar = () => {
           </div>
           <div className="space-y-4">
             <div className="space-y-2">
-              <Label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Profissional</Label>
+              <Label className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground">Profissional</Label>
               <Select><SelectTrigger className="rounded-full h-10 bg-secondary/30 border-border/40"><SelectValue placeholder="Todos" /></SelectTrigger><SelectContent className="rounded-xl"><SelectItem value="dra_maria">Dra. Maria</SelectItem><SelectItem value="dra_ana">Dra. Ana</SelectItem></SelectContent></Select>
             </div>
             <div className="space-y-2">
-              <Label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Sala Clínica</Label>
+              <Label className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground">Sala Clínica</Label>
               <Select><SelectTrigger className="rounded-full h-10 bg-secondary/30 border-border/40"><SelectValue placeholder="Todas" /></SelectTrigger><SelectContent className="rounded-xl"><SelectItem value="sala_1">Consultório A</SelectItem><SelectItem value="sala_2">Consultório B</SelectItem></SelectContent></Select>
             </div>
           </div>
@@ -573,7 +573,7 @@ const Calendar = () => {
               animate={{ opacity: 1, scale: 1 }} 
               exit={{ opacity: 0, scale: 1.02 }} 
               transition={{ duration: 0.4, ease: [0.23, 1, 0.32, 1] }} 
-              className="h-full"
+              className="h-full overflow-x-auto"
             >
               {renderView()}
             </motion.div>
@@ -608,12 +608,12 @@ const Calendar = () => {
                   <div key={app.id} className={`p-4 rounded-2xl bg-card/60 border border-border/40 border-l-4 ${typeColors[app.type]} shadow-sm flex justify-between items-center group hover:bg-card transition-colors`}> 
                     <div>
                       <p className="font-bold text-foreground text-lg tracking-tight font-montserrat">{app.client}</p>
-                      <div className="text-[10px] text-muted-foreground flex items-center gap-2 font-bold uppercase tracking-widest mt-1">
+                      <div className="text-[11px] text-muted-foreground flex items-center gap-2 font-bold uppercase tracking-widest mt-1">
                         <Clock className="w-3 h-3 text-primary" />
                         {format(app.date, 'HH:mm')} • {app.type}
                       </div>
                     </div>
-                    <span className={`px-3 py-1 text-[9px] font-bold uppercase tracking-widest rounded-full border ${statusColors[app.status]}`}>
+                    <span className={`px-3 py-1 text-[11px] font-bold uppercase tracking-widest rounded-full border ${statusColors[app.status]}`}>
                       {app.status}
                     </span>
                   </div>

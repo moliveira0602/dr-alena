@@ -96,7 +96,7 @@ const Signup = () => {
           
           <form onSubmit={handleSignup} className="space-y-5">
             <div className="space-y-2">
-              <Label htmlFor="clinicName" className="ml-4 text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Nome da Clínica</Label>
+              <Label htmlFor="clinicName" className="ml-4 text-[11px] font-bold uppercase tracking-widest text-muted-foreground">Nome da Clínica</Label>
               <Input
                 id="clinicName"
                 placeholder="Ex: Clínica Saúde Total"
@@ -107,7 +107,7 @@ const Signup = () => {
               />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="email" className="ml-4 text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Email Profissional</Label>
+              <Label htmlFor="email" className="ml-4 text-[11px] font-bold uppercase tracking-widest text-muted-foreground">Email Profissional</Label>
               <Input
                 id="email"
                 type="email"
@@ -119,7 +119,7 @@ const Signup = () => {
               />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="password" className="ml-4 text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Palavra-passe</Label>
+              <Label htmlFor="password" className="ml-4 text-[11px] font-bold uppercase tracking-widest text-muted-foreground">Palavra-passe</Label>
               <Input
                 id="password"
                 type="password"

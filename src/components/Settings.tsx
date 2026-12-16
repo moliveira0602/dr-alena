@@ -75,31 +75,31 @@ const UserForm = ({ user, onSave, onCancel }) => {
             </DialogHeader>
             <div className="grid grid-cols-2 gap-6 py-4">
                 <div className="space-y-2">
-                    <Label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground ml-4">Nome Completo</Label>
+                    <Label className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground ml-4">Nome Completo</Label>
                     <Input name="name" value={formData.name} onChange={handleInputChange} required className="rounded-full h-12 bg-secondary/30" />
                 </div>
                 <div className="space-y-2">
-                    <Label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground ml-4">Email Corporativo</Label>
+                    <Label className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground ml-4">Email Corporativo</Label>
                     <Input name="email" type="email" value={formData.email} onChange={handleInputChange} required className="rounded-full h-12 bg-secondary/30" />
                 </div>
                 <div className="space-y-2">
-                    <Label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground ml-4">Especialidade</Label>
+                    <Label className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground ml-4">Especialidade</Label>
                     <Input name="specialty" value={formData.specialty} onChange={handleInputChange} className="rounded-full h-12 bg-secondary/30" />
                 </div>
                 <div className="space-y-2">
-                    <Label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground ml-4">Telemóvel</Label>
+                    <Label className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground ml-4">Telemóvel</Label>
                     <Input name="phone" value={formData.phone} onChange={handleInputChange} className="rounded-full h-12 bg-secondary/30" />
                 </div>
                 <div className="col-span-2 space-y-2">
-                    <Label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground ml-4">Bio Profissional</Label>
+                    <Label className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground ml-4">Bio Profissional</Label>
                     <Textarea name="bio" value={formData.bio} onChange={handleInputChange} className="rounded-3xl bg-secondary/30 border-border/50 p-6" />
                 </div>
                 <div className="col-span-2 space-y-2">
-                    <Label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground ml-4">URL Imagem de Perfil</Label>
+                    <Label className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground ml-4">URL Imagem de Perfil</Label>
                     <Input name="avatar" value={formData.avatar} onChange={handleInputChange} placeholder="https://..." className="rounded-full h-12 bg-secondary/30" />
                 </div>
                 <div className="col-span-2 space-y-2">
-                    <Label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground ml-4">Nível de Acesso</Label>
+                    <Label className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground ml-4">Nível de Acesso</Label>
                     <Select name="role" value={formData.role} onValueChange={handleRoleChange}>
                         <SelectTrigger className="rounded-full h-12 bg-secondary/30 border-border/50 px-6">
                           <SelectValue />
@@ -276,7 +276,7 @@ const Settings = () => {
                </div>
                <div className="text-center md:text-left">
                   <h3 className="text-3xl font-extrabold text-foreground font-montserrat tracking-tight">{localUser.name}</h3>
-                  <p className="text-lg text-primary font-bold uppercase tracking-widest text-[10px] mt-1">{localUser.role}</p>
+                  <p className="text-lg text-primary font-bold uppercase tracking-widest text-[11px] mt-1">{localUser.role}</p>
                   <div className="flex gap-4 mt-4">
                     <div className="flex items-center gap-2 text-sm text-muted-foreground bg-secondary/50 px-4 py-2 rounded-full">
                       <Mail className="w-4 h-4" /> {localUser.email}
@@ -290,15 +290,15 @@ const Settings = () => {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
               <div className="space-y-2">
-                <Label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground ml-4">Nome Profissional</Label>
+                <Label className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground ml-4">Nome Profissional</Label>
                 <Input name="name" value={localUser.name} onChange={handleInputChange} className="rounded-full h-14 bg-secondary/20 border-border/50 px-8" />
               </div>
               <div className="space-y-2">
-                <Label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground ml-4">Especialidade Clínica</Label>
+                <Label className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground ml-4">Especialidade Clínica</Label>
                 <Input name="specialty" value={localUser.specialty} onChange={handleInputChange} className="rounded-full h-14 bg-secondary/20 border-border/50 px-8" />
               </div>
               <div className="col-span-2 space-y-2">
-                <Label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground ml-4">Biografia Pública</Label>
+                <Label className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground ml-4">Biografia Pública</Label>
                 <Textarea rows={4} name="bio" value={localUser.bio} onChange={handleInputChange} className="rounded-[2rem] bg-secondary/20 border-border/50 p-8" />
               </div>
             </div>
@@ -334,7 +334,7 @@ const Settings = () => {
                     </Avatar>
                     <div>
                       <p className="font-bold text-foreground font-montserrat text-lg">{member.name}</p>
-                      <span className="text-[9px] font-extrabold uppercase tracking-[0.15em] px-2 py-0.5 rounded-full bg-primary/10 text-primary">
+                      <span className="text-[11px] font-extrabold uppercase tracking-[0.15em] px-2 py-0.5 rounded-full bg-primary/10 text-primary">
                         {member.role}
                       </span>
                     </div>
@@ -501,7 +501,7 @@ const Settings = () => {
         return (
           <div className="flex flex-col items-center justify-center py-24 text-center">
             <div className="w-20 h-20 bg-secondary/50 rounded-full flex items-center justify-center mb-6">
-              <SettingsIcon className="w-10 h-10 text-muted-foreground/30" />
+              <SettingsIcon className="w-10 h-10 text-muted-foreground" />
             </div>
             <h3 className="text-xl font-bold text-foreground font-montserrat">Em Desenvolvimento</h3>
             <p className="text-sm text-muted-foreground max-w-xs mt-2">Esta secção está a ser preparada para a próxima atualização da plataforma.</p>
@@ -539,7 +539,7 @@ const Settings = () => {
                 }`}
               >
                 <tab.icon className={`w-5 h-5 ${activeTab === tab.id ? 'text-primary-foreground' : 'text-primary/60 group-hover:text-primary transition-colors'}`} />
-                <span className={`font-bold text-[10px] uppercase tracking-[0.2em] transition-all ${activeTab === tab.id ? 'translate-x-1' : ''}`}>
+                <span className={`font-bold text-[11px] uppercase tracking-[0.2em] transition-all ${activeTab === tab.id ? 'translate-x-1' : ''}`}>
                   {tab.label}
                 </span>
                 {activeTab === tab.id && (

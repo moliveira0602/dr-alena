@@ -67,43 +67,43 @@ const ProductForm = ({ onSave, onCancel, product, setNotifications }) => {
         
         <div className="grid gap-6 py-2">
             <div className="space-y-2">
-                <Label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground ml-4">Nome do Produto</Label>
+                <Label className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground ml-4">Nome do Produto</Label>
                 <Input name="name" value={formData.name} onChange={handleInputChange} required className="rounded-full h-12 bg-secondary/30 border-border/50 px-6 focus:ring-primary/20" />
             </div>
 
             <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-2">
-                    <Label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground ml-4">Categoria</Label>
+                    <Label className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground ml-4">Categoria</Label>
                     <Input name="category" value={formData.category} onChange={handleInputChange} className="rounded-full h-12 bg-secondary/30 border-border/50 px-6 focus:ring-primary/20" />
                 </div>
                 <div className="space-y-2">
-                    <Label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground ml-4">Fornecedor</Label>
+                    <Label className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground ml-4">Fornecedor</Label>
                     <Input name="supplier" value={formData.supplier} onChange={handleInputChange} className="rounded-full h-12 bg-secondary/30 border-border/50 px-6 focus:ring-primary/20" />
                 </div>
             </div>
 
             <div className="grid grid-cols-3 gap-4">
                  <div className="space-y-2">
-                    <Label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground ml-4">Preço Custo</Label>
+                    <Label className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground ml-4">Preço Custo</Label>
                     <Input name="price" type="number" value={formData.price} onChange={handleInputChange} className="rounded-full h-12 bg-secondary/30 border-border/50 px-6 focus:ring-primary/20" />
                 </div>
                 <div className="space-y-2">
-                    <Label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground ml-4">Qtd. Atual</Label>
+                    <Label className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground ml-4">Qtd. Atual</Label>
                     <Input name="quantity" type="number" value={formData.quantity} onChange={handleInputChange} required className="rounded-full h-12 bg-secondary/30 border-border/50 px-6 focus:ring-primary/20" />
                 </div>
                 <div className="space-y-2">
-                    <Label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground ml-4">Stock Mín.</Label>
+                    <Label className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground ml-4">Stock Mín.</Label>
                     <Input name="minStock" type="number" value={formData.minStock} onChange={handleInputChange} className="rounded-full h-12 bg-secondary/30 border-border/50 px-6 focus:ring-primary/20" />
                 </div>
             </div>
 
             <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-2">
-                    <Label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground ml-4">Lote / ID</Label>
+                    <Label className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground ml-4">Lote / ID</Label>
                     <Input name="lot" value={formData.lot} onChange={handleInputChange} className="rounded-full h-12 bg-secondary/30 border-border/50 px-6 focus:ring-primary/20" />
                 </div>
                 <div className="space-y-2">
-                    <Label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground ml-4">Data Validade</Label>
+                    <Label className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground ml-4">Data Validade</Label>
                     <Input name="expiry" type="date" value={formData.expiry} onChange={handleInputChange} className="rounded-full h-12 bg-secondary/30 border-border/50 px-6 focus:ring-primary/20" />
                 </div>
             </div>
@@ -191,7 +191,7 @@ const Stock = () => {
                     <div key={item.id} className="p-4 bg-secondary/30 backdrop-blur-sm border border-border/50 rounded-3xl flex justify-between items-center group hover:bg-secondary/50 transition-colors">
                         <div>
                             <p className="font-bold text-foreground group-hover:text-primary transition-colors">{item.name}</p>
-                            <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground mt-1">
+                            <p className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground mt-1">
                               Atual: <span className="text-warning">{item.quantity}</span> | Mínimo: {item.minStock}
                             </p>
                         </div>
@@ -240,7 +240,7 @@ const Stock = () => {
       
       <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
         <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.1 }} className="bg-card/40 backdrop-blur-xl border border-border/40 rounded-[2.5rem] p-8 ring-1 ring-primary/5">
-            <h3 className="text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground mb-4">Capital em Stock</h3>
+            <h3 className="text-[11px] font-bold uppercase tracking-[0.2em] text-muted-foreground mb-4">Capital em Stock</h3>
             <p className="text-4xl font-extrabold text-foreground font-montserrat tracking-tighter">€{totalValue.toLocaleString('pt-PT', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</p>
             <div className="mt-4 h-1.5 w-full bg-secondary/50 rounded-full overflow-hidden">
                <div className="h-full bg-primary/40 w-[65%]" />
@@ -248,7 +248,7 @@ const Stock = () => {
         </motion.div>
 
         <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.2 }} className="bg-card/40 backdrop-blur-xl border border-border/40 rounded-[2.5rem] p-8 ring-1 ring-primary/5">
-            <h3 className="text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground mb-4">SKUs Registados</h3>
+            <h3 className="text-[11px] font-bold uppercase tracking-[0.2em] text-muted-foreground mb-4">SKUs Registados</h3>
             <p className="text-4xl font-extrabold text-foreground font-montserrat tracking-tighter">{stock.length}</p>
             <div className="mt-4 flex gap-1">
               {[1,2,3,4,5,6].map(i => <div key={i} className="h-1.5 flex-1 bg-primary/20 rounded-full" />)}
@@ -262,7 +262,7 @@ const Stock = () => {
           className={`bg-card/40 backdrop-blur-xl border-2 rounded-[2.5rem] p-8 cursor-pointer transition-all duration-500 hover:scale-[1.02] ${lowStockItems.length > 0 ? 'border-warning/30 ring-4 ring-warning/5 shadow-2xl shadow-warning/10' : 'border-border/40 ring-1 ring-primary/5'}`} 
           onClick={() => lowStockItems.length > 0 && setShowLowStock(true)}
         >
-            <h3 className="text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground mb-4 flex items-center">
+            <h3 className="text-[11px] font-bold uppercase tracking-[0.2em] text-muted-foreground mb-4 flex items-center">
                 <AlertTriangle className={`w-4 h-4 mr-2 ${lowStockItems.length > 0 ? 'text-warning animate-pulse' : ''}`} />
                 Rupturas Críticas
             </h3>
@@ -274,7 +274,7 @@ const Stock = () => {
       <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }} className="bg-card/30 backdrop-blur-md border border-border/50 rounded-full p-2 pl-6">
         <div className="flex items-center gap-4">
           <div className="flex-1 relative">
-            <Search className="absolute left-0 top-1/2 transform -translate-y-1/2 text-muted-foreground/60 w-5 h-5 pointer-events-none" />
+            <Search className="absolute left-0 top-1/2 transform -translate-y-1/2 text-muted-foreground w-5 h-5 pointer-events-none" />
             <input 
               type="text" 
               placeholder="Pesquisar por SKU, categoria ou fornecedor..." 
@@ -311,27 +311,27 @@ const Stock = () => {
               <div className="grid grid-cols-2 gap-8">
                 <div className="space-y-4">
                    <div>
-                    <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground mb-1">Fornecedor Principal</p>
+                    <p className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground mb-1">Fornecedor Principal</p>
                     <p className="font-bold text-foreground">{selectedProduct.supplier || '—'}</p>
                   </div>
                   <div>
-                    <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground mb-1">Validade Clínica</p>
+                    <p className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground mb-1">Validade Clínica</p>
                     {(() => {
                       const info = getExpiryStatus(selectedProduct.expiry);
-                      return <span className={`px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest ${info.bg} ${info.color}`}>{info.text}</span>;
+                      return <span className={`px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-widest ${info.bg} ${info.color}`}>{info.text}</span>;
                     })()}
                   </div>
                 </div>
                 <div className="space-y-4">
                   <div>
-                    <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground mb-1">Nível de Stock</p>
+                    <p className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground mb-1">Nível de Stock</p>
                     <div className="flex items-center gap-3">
                       <span className="font-bold font-montserrat text-lg">{selectedProduct.quantity} / {selectedProduct.minStock}</span>
                     </div>
                     <Progress value={(selectedProduct.quantity / (selectedProduct.minStock * 2)) * 100} className="h-2 w-32 mt-2" />
                   </div>
                   <div>
-                    <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground mb-1">Lote de Segurança</p>
+                    <p className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground mb-1">Lote de Segurança</p>
                     <code className="text-xs font-bold font-mono bg-black/30 px-2 py-1 rounded-md border border-white/5">{selectedProduct.lot || 'N/A'}</code>
                   </div>
                 </div>
@@ -352,11 +352,11 @@ const Stock = () => {
         <table className="w-full text-left">
           <thead>
             <tr className="border-b border-border/40 bg-white/5">
-              <th className="p-6 text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground">Produto / SKU</th>
-              <th className="p-6 text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground">Fornecedor</th>
-              <th className="p-6 text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground">Inventário</th>
-              <th className="p-6 text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground">Validade</th>
-              <th className="p-6 text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground text-right">Ações</th>
+              <th className="p-6 text-[11px] font-bold uppercase tracking-[0.2em] text-muted-foreground">Produto / SKU</th>
+              <th className="p-6 text-[11px] font-bold uppercase tracking-[0.2em] text-muted-foreground">Fornecedor</th>
+              <th className="p-6 text-[11px] font-bold uppercase tracking-[0.2em] text-muted-foreground">Inventário</th>
+              <th className="p-6 text-[11px] font-bold uppercase tracking-[0.2em] text-muted-foreground">Validade</th>
+              <th className="p-6 text-[11px] font-bold uppercase tracking-[0.2em] text-muted-foreground text-right">Ações</th>
             </tr>
           </thead>
           <tbody>
@@ -381,7 +381,7 @@ const Stock = () => {
                       </div>
                       <div>
                         <p className="font-bold text-foreground font-montserrat">{product.name}</p>
-                        <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">{product.category}</p>
+                        <p className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground">{product.category}</p>
                       </div>
                     </div>
                   </td>
@@ -391,7 +391,7 @@ const Stock = () => {
                   <td className="p-6">
                     <div className="flex items-center gap-4 min-w-[140px]">
                       <span className={`text-sm font-bold font-montserrat ${product.quantity <= product.minStock ? 'text-warning' : 'text-foreground'}`}>
-                        {product.quantity} <span className="text-muted-foreground/40 font-normal">/ {product.minStock}</span>
+                        {product.quantity} <span className="text-muted-foreground font-normal">/ {product.minStock}</span>
                       </span>
                       <div className="flex-1 h-1.5 bg-secondary/30 rounded-full overflow-hidden max-w-[100px]">
                          <motion.div 
@@ -403,7 +403,7 @@ const Stock = () => {
                     </div>
                   </td>
                   <td className="p-6">
-                    <span className={`px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest ${expiryInfo.bg} ${expiryInfo.color}`}>
+                    <span className={`px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-widest ${expiryInfo.bg} ${expiryInfo.color}`}>
                       {expiryInfo.text}
                     </span>
                   </td>
@@ -424,9 +424,9 @@ const Stock = () => {
         </table>
         {filteredStock.length === 0 && (
           <div className="flex flex-col items-center justify-center py-24 text-center">
-            <Package className="w-20 h-20 text-muted-foreground/20 mb-6" />
+            <Package className="w-20 h-20 text-muted-foreground mb-6" />
             <h3 className="text-xl font-bold text-muted-foreground">Inventário não localizado</h3>
-            <p className="text-sm text-muted-foreground/60 max-w-xs mt-2">
+            <p className="text-sm text-muted-foreground max-w-xs mt-2">
               Não encontramos resultados para os critérios de pesquisa informados.
             </p>
           </div>

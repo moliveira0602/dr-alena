@@ -38,6 +38,7 @@ const ActivityFeed: React.FC<ActivityFeedProps> = ({ activities }) => {
       <div className="space-y-8 relative">
         <div className="absolute left-6 top-2 bottom-2 w-px bg-white/5" />
         
+        {activities.length === 0 && <p className="text-sm text-muted-foreground">Sem notificações.</p>}
         {activities.map((item, index) => {
           const Icon = item.icon;
           return (
@@ -54,7 +55,7 @@ const ActivityFeed: React.FC<ActivityFeedProps> = ({ activities }) => {
               </div>
               <div className="flex-1">
                 <p className="text-sm text-foreground font-bold font-montserrat group-hover:text-primary transition-colors leading-tight">{item.message}</p>
-                <div className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/50 mt-1.5 flex items-center gap-2">
+                <div className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground mt-1.5 flex items-center gap-2">
                    <div className="w-1 h-1 rounded-full bg-primary/40" />
                    {item.time}
                 </div>
@@ -67,9 +68,9 @@ const ActivityFeed: React.FC<ActivityFeedProps> = ({ activities }) => {
 
       <button 
         onClick={() => navigate('/notifications')}
-        className="w-full mt-10 p-4 rounded-2xl bg-white/5 border border-white/5 text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground hover:bg-white/10 hover:text-primary transition-all"
+        className="w-full mt-10 p-4 rounded-2xl bg-white/5 border border-white/5 text-[11px] font-bold uppercase tracking-[0.2em] text-muted-foreground hover:bg-white/10 hover:text-primary transition-all"
       >
-        Limpar Histórico
+        Ver todas
       </button>
     </motion.div>
   );

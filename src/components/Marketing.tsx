@@ -57,11 +57,11 @@ const CampaignDialog = ({ campaign, onSave, onClose }) => {
             </DialogHeader>
             <div className="space-y-6 py-4">
                 <div className="space-y-2">
-                    <Label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground ml-4">Nome da Campanha</Label>
+                    <Label className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground ml-4">Nome da Campanha</Label>
                     <Input value={formData.name} onChange={e => setFormData({...formData, name: e.target.value})} className="rounded-full h-12 bg-secondary/30" />
                 </div>
                 <div className="space-y-2">
-                    <Label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground ml-4">Canal de Envio</Label>
+                    <Label className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground ml-4">Canal de Envio</Label>
                     <Select value={formData.type} onValueChange={value => setFormData({...formData, type: value})}>
                         <SelectTrigger className="rounded-full h-12 bg-secondary/30">
                             <SelectValue />
@@ -157,11 +157,11 @@ const Marketing = ({ setActiveSection }) => {
                 <table className="w-full text-left">
                   <thead>
                     <tr className="border-b border-border/40 bg-white/5">
-                      <th className="p-6 text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground">Nome da Campanha</th>
-                      <th className="p-6 text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground">Canal</th>
-                      <th className="p-6 text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground">Status</th>
-                      <th className="p-6 text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground">Conversão</th>
-                      <th className="p-6 text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground text-right">Ações</th>
+                      <th className="p-6 text-[11px] font-bold uppercase tracking-[0.2em] text-muted-foreground">Nome da Campanha</th>
+                      <th className="p-6 text-[11px] font-bold uppercase tracking-[0.2em] text-muted-foreground">Canal</th>
+                      <th className="p-6 text-[11px] font-bold uppercase tracking-[0.2em] text-muted-foreground">Status</th>
+                      <th className="p-6 text-[11px] font-bold uppercase tracking-[0.2em] text-muted-foreground">Conversão</th>
+                      <th className="p-6 text-[11px] font-bold uppercase tracking-[0.2em] text-muted-foreground text-right">Ações</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -177,7 +177,7 @@ const Marketing = ({ setActiveSection }) => {
                            </div>
                         </td>
                         <td className="p-6">
-                           <span className={`px-4 py-1.5 rounded-full text-[9px] font-bold uppercase tracking-widest border ${c.status === 'Enviada' ? 'bg-emerald-500/10 text-emerald-500 border-emerald-500/20' : (c.status === 'Ativa' ? 'bg-primary/10 text-primary border-primary/20' : 'bg-amber-500/10 text-amber-500 border-amber-500/20')}`}>
+                           <span className={`px-4 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-widest border ${c.status === 'Enviada' ? 'bg-emerald-500/10 text-emerald-500 border-emerald-500/20' : (c.status === 'Ativa' ? 'bg-primary/10 text-primary border-primary/20' : 'bg-amber-500/10 text-amber-500 border-amber-500/20')}`}>
                               {c.status}
                            </span>
                         </td>
@@ -232,13 +232,13 @@ const Marketing = ({ setActiveSection }) => {
                              <AvatarImage src={client.avatar} />
                              <AvatarFallback>{client.name.charAt(0)}</AvatarFallback>
                            </Avatar>
-                           <div className="absolute -top-1 -right-1 w-6 h-6 bg-primary rounded-full border-2 border-background flex items-center justify-center text-[10px] font-bold text-white shadow-lg">
+                           <div className="absolute -top-1 -right-1 w-6 h-6 bg-primary rounded-full border-2 border-background flex items-center justify-center text-[11px] font-bold text-white shadow-lg">
                               {index + 1}
                            </div>
                         </div>
                         <div>
                           <p className="text-lg font-bold text-foreground font-montserrat group-hover:text-primary transition-colors">{client.name}</p>
-                          <span className="text-[9px] font-bold uppercase tracking-widest px-2 py-0.5 rounded-full bg-primary/10 text-primary border border-primary/20">
+                          <span className="text-[11px] font-bold uppercase tracking-widest px-2 py-0.5 rounded-full bg-primary/10 text-primary border border-primary/20">
                              Nível {client.level}
                           </span>
                         </div>
@@ -248,7 +248,7 @@ const Marketing = ({ setActiveSection }) => {
                            {client.points}
                            <Star className="w-5 h-5 text-amber-500 fill-amber-500" />
                         </p>
-                        <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/60">Pontos Acumulados</p>
+                        <p className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground">Pontos Acumulados</p>
                       </div>
                     </motion.div>
                   ))}
@@ -307,7 +307,7 @@ const Marketing = ({ setActiveSection }) => {
                   >
                     <div className="absolute top-0 right-0 w-24 h-24 bg-primary/5 rounded-full blur-2xl group-hover:bg-primary/10 transition-all" />
                     <div className="flex justify-between items-start mb-6">
-                       <span className={`px-4 py-1.5 rounded-full text-[9px] font-bold uppercase tracking-widest border ${v.status === 'Ativo' ? 'bg-emerald-500/10 text-emerald-500 border-emerald-500/20' : 'bg-white/5 text-muted-foreground border-white/10'}`}>
+                       <span className={`px-4 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-widest border ${v.status === 'Ativo' ? 'bg-emerald-500/10 text-emerald-500 border-emerald-500/20' : 'bg-white/5 text-muted-foreground border-white/10'}`}>
                           {v.status}
                        </span>
                        <DropdownMenu>
@@ -330,22 +330,22 @@ const Marketing = ({ setActiveSection }) => {
                     </div>
                     <div className="space-y-4">
                        <div>
-                          <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/60 mb-1">Código Promocional</p>
+                          <p className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground mb-1">Código Promocional</p>
                           <p className="text-2xl font-extrabold text-foreground font-mono tracking-widest group-hover:text-primary transition-colors">{v.code}</p>
                        </div>
                        <div className="flex items-end justify-between">
                           <div>
-                             <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/60 mb-1">Benefício</p>
+                             <p className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground mb-1">Benefício</p>
                              <p className="text-xl font-bold text-foreground font-montserrat">{v.discount}</p>
                           </div>
                           <div className="text-right">
-                             <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/60 mb-1">Finalidade</p>
+                             <p className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground mb-1">Finalidade</p>
                              <p className="text-xs font-bold text-muted-foreground">{v.type}</p>
                           </div>
                        </div>
                     </div>
                     <div className="mt-8 pt-6 border-t border-white/5 flex items-center justify-between">
-                       <Button variant="ghost" className="rounded-full px-4 h-10 text-[10px] font-bold uppercase tracking-widest gap-2 hover:bg-primary/10 hover:text-primary">
+                       <Button variant="ghost" className="rounded-full px-4 h-10 text-[11px] font-bold uppercase tracking-widest gap-2 hover:bg-primary/10 hover:text-primary">
                           <Send className="w-3.5 h-3.5" />
                           Enviar via WhatsApp
                        </Button>

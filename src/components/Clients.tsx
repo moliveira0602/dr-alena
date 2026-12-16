@@ -97,7 +97,7 @@ const Clients = () => {
         className="bg-card/30 backdrop-blur-md border border-border/50 rounded-full p-2 pl-6 flex flex-col md:flex-row items-center gap-4"
       >
         <div className="flex-1 relative w-full">
-          <Search className="absolute left-0 top-1/2 transform -translate-y-1/2 text-muted-foreground/60 w-5 h-5 pointer-events-none" />
+          <Search className="absolute left-0 top-1/2 transform -translate-y-1/2 text-muted-foreground w-5 h-5 pointer-events-none" />
           <input
             type="text"
             placeholder="Pesquisar por nome, email ou protocolo..."
@@ -169,21 +169,21 @@ const Clients = () => {
                   </div>
 
                   <div className="hidden md:block w-32">
-                    <p className="text-[10px] uppercase tracking-widest text-muted-foreground font-bold mb-1">Satisfação</p>
+                    <p className="text-[11px] uppercase tracking-widest text-muted-foreground font-bold mb-1">Satisfação</p>
                     <div className="flex items-center gap-0.5">
                       {[...Array(5)].map((_, i) => (
-                        <Star key={i} className={`w-3 h-3 ${i < client.satisfaction ? 'text-warning fill-warning' : 'text-muted-foreground/20'}`} />
+                        <Star key={i} className={`w-3 h-3 ${i < client.satisfaction ? 'text-warning fill-warning' : 'text-muted-foreground'}`} />
                       ))}
                     </div>
                   </div>
 
                   <div className="hidden lg:block w-40">
-                    <p className="text-[10px] uppercase tracking-widest text-muted-foreground font-bold mb-1">Última Visita</p>
+                    <p className="text-[11px] uppercase tracking-widest text-muted-foreground font-bold mb-1">Última Visita</p>
                     <p className="text-xs font-semibold tabular-nums">{client.lastVisit || 'Sem registo'}</p>
                   </div>
 
                   <div className="flex items-center gap-4">
-                    <span className={`px-4 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest border ${
+                    <span className={`px-4 py-1 rounded-full text-[11px] font-bold uppercase tracking-widest border ${
                       client.status === 'Ativo' 
                         ? 'bg-success/5 text-success border-success/10' 
                         : 'bg-muted/10 text-muted-foreground border-border/20'
@@ -230,11 +230,11 @@ const Clients = () => {
                     
                     <div className="grid grid-cols-2 w-full gap-2 mt-2">
                       <div className="bg-secondary/40 rounded-2xl p-3 border border-border/20">
-                        <p className="text-[9px] uppercase tracking-widest text-muted-foreground font-bold mb-1">Nível</p>
+                        <p className="text-[11px] uppercase tracking-widest text-muted-foreground font-bold mb-1">Nível</p>
                         <p className="text-xs font-bold text-primary">{client.loyalty?.level || 'Bronze'}</p>
                       </div>
                       <div className="bg-secondary/40 rounded-2xl p-3 border border-border/20">
-                        <p className="text-[9px] uppercase tracking-widest text-muted-foreground font-bold mb-1">Pontos</p>
+                        <p className="text-[11px] uppercase tracking-widest text-muted-foreground font-bold mb-1">Pontos</p>
                         <p className="text-xs font-bold text-foreground">{client.loyalty?.points || 0}</p>
                       </div>
                     </div>
@@ -250,11 +250,11 @@ const Clients = () => {
             className="flex flex-col items-center justify-center py-20 text-center"
           >
             <div className="w-20 h-20 bg-secondary/50 rounded-full flex items-center justify-center mb-6 border border-border/30">
-              <Search className="w-8 h-8 text-muted-foreground/30" />
+              <Search className="w-8 h-8 text-muted-foreground" />
             </div>
-            <h3 className="text-xl font-bold text-foreground mb-2">Nenhum paciente encontrado</h3>
+            <h3 className="text-xl font-bold text-foreground mb-2">{searchTerm ? 'Nenhum paciente encontrado' : 'Ainda não há pacientes'}</h3>
             <p className="text-muted-foreground max-w-xs">
-              Não encontramos resultados para "{searchTerm}". Tente ajustar os termos da sua pesquisa.
+              {searchTerm ? `Não encontramos resultados para "${searchTerm}". Tente ajustar os termos da sua pesquisa.` : 'Use “Adicionar Paciente” para criar a primeira ficha.'}
             </p>
           </motion.div>
         )}

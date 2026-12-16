@@ -47,7 +47,7 @@ const NewClientForm: React.FC<NewClientFormProps> = ({ onSave, onCancel }) => {
             {...register('name')} 
             className={`rounded-full h-12 bg-secondary/30 border-border/50 px-6 focus:ring-primary/20 ${errors.name ? 'border-destructive' : ''}`}
           />
-          {errors.name && <p className="text-[10px] text-destructive ml-4">{errors.name.message}</p>}
+          {errors.name && <p className="text-[11px] text-destructive ml-4">{errors.name.message}</p>}
         </div>
         
         <div className="grid md:grid-cols-2 gap-4">
@@ -60,7 +60,7 @@ const NewClientForm: React.FC<NewClientFormProps> = ({ onSave, onCancel }) => {
               {...register('email')} 
               className={`rounded-full h-12 bg-secondary/30 border-border/50 px-6 focus:ring-primary/20 ${errors.email ? 'border-destructive' : ''}`}
             />
-            {errors.email && <p className="text-[10px] text-destructive ml-4">{errors.email.message}</p>}
+            {errors.email && <p className="text-[11px] text-destructive ml-4">{errors.email.message}</p>}
           </div>
           <div className="space-y-2">
             <Label htmlFor="phone" className="text-xs font-bold uppercase tracking-widest text-muted-foreground ml-4">Telefone / WhatsApp</Label>
@@ -71,7 +71,7 @@ const NewClientForm: React.FC<NewClientFormProps> = ({ onSave, onCancel }) => {
               {...register('phone')} 
               className={`rounded-full h-12 bg-secondary/30 border-border/50 px-6 focus:ring-primary/20 ${errors.phone ? 'border-destructive' : ''}`}
             />
-            {errors.phone && <p className="text-[10px] text-destructive ml-4">{errors.phone.message}</p>}
+            {errors.phone && <p className="text-[11px] text-destructive ml-4">{errors.phone.message}</p>}
           </div>
         </div>
       </div>

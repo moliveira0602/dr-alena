@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from 'react';
-import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { CalendarDays, Users, FileText, BarChart3, ShieldCheck, Stethoscope, ChevronLeft, ChevronRight, ArrowUpRight, ClipboardList, CalendarCheck, HeartPulse, Star, CheckCircle, Clock, TrendingUp, FileCheck, DollarSign, Briefcase, Activity, AlertTriangle, Smile, MoreVertical, Calendar, Bell, Target, TrendingDown, TrendingUp as TrendingUpIcon, Menu, X } from 'lucide-react';
@@ -9,8 +8,6 @@ import useEmblaCarousel from 'embla-carousel-react';
 // HeroImage removida conforme solicitação
 import Footer from './Footer';
 import HeroInteractive from './HeroInteractive';
-import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 interface FeatureCardProps {
   icon: any;
@@ -19,13 +16,7 @@ interface FeatureCardProps {
 }
 
 const FeatureCard: React.FC<FeatureCardProps> = ({ icon: Icon, title, description }) => (
-  <motion.div
-    initial={{ opacity: 0, y: 12 }}
-    whileInView={{ opacity: 1, y: 0 }}
-    viewport={{ once: true }}
-    transition={{ duration: 0.5 }}
-    className="metric-card rounded-2xl p-6 card-hover"
-  >
+  <div className="metric-card rounded-2xl p-6 card-hover">
     <div className="flex items-center gap-3 mb-3">
       <div className="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center">
         <Icon className="w-6 h-6 text-primary" />
@@ -33,7 +24,7 @@ const FeatureCard: React.FC<FeatureCardProps> = ({ icon: Icon, title, descriptio
       <h3 className="text-lg font-bold text-foreground">{title}</h3>
     </div>
     <p className="text-muted-foreground">{description}</p>
-  </motion.div>
+  </div>
 );
 
 const InteractiveDashboard = () => {
@@ -86,7 +77,7 @@ const InteractiveDashboard = () => {
       icon: TrendingUpIcon,
       color: 'hsl(var(--info))',
       valueClass: 'text-info',
-      tooltipText: 'Novos pacientes cadastrados no mês atual.'
+      tooltipText: 'Novos pacientes registados no mês atual.'
     },
   ];
 
@@ -100,10 +91,10 @@ const InteractiveDashboard = () => {
   ];
 
   const statusStyles = {
-    'Confirmado': 'bg-emerald-500/10 text-emerald-500 border-emerald-500/20',
-    'Agendado': 'bg-amber-500/10 text-amber-500 border-amber-500/20',
+    'Confirmado': 'bg-emerald-50 text-emerald-800 border-emerald-200',
+    'Agendado': 'bg-amber-50 text-amber-800 border-amber-200',
     'Realizado': 'bg-primary/10 text-primary border-primary/20',
-    'Cancelado': 'bg-rose-500/10 text-rose-500 border-rose-500/20',
+    'Cancelado': 'bg-rose-50 text-rose-800 border-rose-200',
   };
 
   // Dados para gráficos
@@ -229,22 +220,16 @@ const InteractiveDashboard = () => {
                     <div className="space-y-3">
                       {appointments.map((app) => (
                         <div key={app.id} className="flex items-center gap-4 p-3 rounded-lg border border-border hover:bg-secondary/50 transition-colors">
-                          <div className={`w-3 h-3 rounded-full ${
-                            app.status === 'confirmado' ? 'bg-primary' :
-                            app.status === 'pendente' ? 'bg-primary' : 'bg-primary'
-                          }`}></div>
+                          <div className="w-2 h-2 rounded-full bg-primary" aria-hidden="true"></div>
                           <div className="flex-1">
                             <div className="flex justify-between items-center">
                               <span className="font-medium text-foreground">{app.time}</span>
-                              <span className={`text-xs px-2 py-1 rounded-full ${
-                                app.status === 'confirmado' ? 'bg-primary/10 text-primary' :
-                                app.status === 'pendente' ? 'bg-primary/10 text-primary' : 'bg-primary/10 text-primary'
-                              }`}>
+                              <span className={`text-xs px-2 py-1 rounded-full border ${statusStyles[app.status]}`}>
                                 {app.status}
                               </span>
                             </div>
-                            <p className="font-semibold text-foreground">{app.name}</p>
-                            <p className="text-sm text-muted-foreground">{app.service}</p>
+                            <p className="font-semibold text-foreground">{app.client}</p>
+                            <p className="text-sm text-muted-foreground">{app.type}</p>
                           </div>
                         </div>
                       ))}
@@ -607,8 +592,7 @@ const InteractiveDashboard = () => {
             <span>Clique nas abas para explorar diferentes funcionalidades</span>
           </div>
           <div className="flex items-center gap-2">
-            <Button variant="ghost" size="sm" className="text-xs">Recarregar Dados</Button>
-            <Button size="sm" className="rounded-full text-xs">
+            <Button asChild size="sm" className="rounded-full text-xs">
               <Link to="/login">Acessar Dashboard Real</Link>
             </Button>
           </div>
@@ -717,78 +701,16 @@ export default function Landing() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  // GSAP animations: hero, section titles, cards
   useEffect(() => {
-    gsap.registerPlugin(ScrollTrigger);
-
-    gsap.fromTo(
-      '#hero .inline-flex', // Badge
-      { opacity: 0, y: 20 },
-      { opacity: 1, y: 0, duration: 0.6, ease: 'power2.out' }
-    );
-    gsap.fromTo(
-      '#hero h1',
-      { opacity: 0, y: 24 },
-      { opacity: 1, y: 0, duration: 0.8, delay: 0.1, ease: 'power2.out' }
-    );
-    gsap.fromTo(
-      '#hero p', // Parágrafo de descrição
-      { opacity: 0, y: 18 },
-      { opacity: 1, y: 0, duration: 0.6, delay: 0.2, ease: 'power2.out' }
-    );
-    gsap.fromTo(
-      '#hero .flex-wrap.gap-4', // Container dos botões
-      { opacity: 0, y: 16 },
-      { opacity: 1, y: 0, duration: 0.6, delay: 0.4, ease: 'power2.out' }
-    );
-    gsap.fromTo(
-      '#hero .mt-8', // Elementos de confiança
-      { opacity: 0, y: 14 },
-      { opacity: 1, y: 0, duration: 0.6, delay: 0.5, ease: 'power2.out' }
-    );
-
-    const titles = gsap.utils.toArray('section h2.gradient-text');
-    titles.forEach((el) => {
-      gsap.fromTo(
-        el,
-        { opacity: 0, y: 14 },
-        {
-          opacity: 1,
-          y: 0,
-          duration: 0.5,
-          ease: 'power2.out',
-          scrollTrigger: {
-            trigger: el,
-            start: 'top 90%',
-            toggleActions: 'play none none reverse',
-          },
-        }
-      );
-    });
-
-    const cards = gsap.utils.toArray('.metric-card');
-    cards.forEach((el) => {
-      gsap.fromTo(
-        el,
-        { opacity: 0, y: 18 },
-        {
-          opacity: 1,
-          y: 0,
-          duration: 0.6,
-          ease: 'power2.out',
-          scrollTrigger: {
-            trigger: el,
-            start: 'top 85%',
-            toggleActions: 'play none none reverse',
-          },
-        }
-      );
-    });
-
+    if (!mobileMenuOpen) return;
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setMobileMenuOpen(false);
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', onKey);
     return () => {
-      ScrollTrigger.getAll().forEach((t) => t.kill());
+      document.body.style.overflow = '';
+      window.removeEventListener('keydown', onKey);
     };
-  }, []);
+  }, [mobileMenuOpen]);
 
   const handleNavigate = (id) => {
     if (id === 'hero') {
@@ -832,6 +754,7 @@ export default function Landing() {
             className="md:hidden p-2 text-muted-foreground hover:text-foreground"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             aria-label="Menu"
+            aria-expanded={mobileMenuOpen}
           >
             {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>
@@ -865,9 +788,9 @@ export default function Landing() {
 
       {/* Scroll Menu (aparece ao descer) */}
       {showScrollMenu && (
-        <div className="fixed top-6 left-0 right-0 z-40 px-4">
+        <div className="fixed top-3 sm:top-6 left-0 right-0 z-40 px-4">
           <div className="max-w-4xl mx-auto">
-            <div className="bg-background/70 backdrop-blur-xl rounded-full px-6 py-2 border border-white/10 shadow-2xl shadow-primary/10 ring-1 ring-primary/5">
+            <div className="bg-background/90 backdrop-blur-xl rounded-full px-4 sm:px-6 py-2 border border-border shadow-2xl shadow-primary/10 ring-1 ring-primary/5">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-3">
                   <button onClick={scrollToTop} aria-label="Ir ao início" className="focus:outline-none">
@@ -897,6 +820,9 @@ export default function Landing() {
                   <Button asChild size="sm" className="rounded-full px-5">
                     <Link to="/login">Login</Link>
                   </Button>
+                  <button type="button" className="md:hidden p-2 text-muted-foreground" onClick={() => setMobileMenuOpen(true)} aria-label="Menu" aria-expanded={mobileMenuOpen}>
+                    <Menu className="w-6 h-6" />
+                  </button>
                 </div>
               </div>
             </div>
@@ -909,10 +835,6 @@ export default function Landing() {
       {/* Problema Section */}
       <section id="problema" className="max-w-[1440px] mx-auto px-4 sm:px-6 md:px-8 py-20">
         <div className="text-center mb-12">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 text-primary text-sm font-medium mb-4">
-            <FileText className="w-4 h-4" />
-            O Custo Oculto da Gestão Manual
-          </div>
           <h2 className="text-3xl md:text-4xl font-bold gradient-text mb-4">
             Médicos gastam 3 horas diárias em papelada.<br />Isso custa R$ 180.000/ano.
           </h2>
@@ -956,12 +878,8 @@ export default function Landing() {
         <div className="absolute inset-0 -z-10 bg-gradient-to-b from-primary/5 to-transparent" />
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 md:px-8 py-20">
           <div className="text-center mb-12">
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 text-primary text-sm font-medium mb-4">
-              <Stethoscope className="w-4 h-4" />
-              A Solução Unificada
-            </div>
             <h2 className="text-3xl md:text-4xl font-bold gradient-text mb-4">
-              Tudo o que sua clínica precisa numa só plataforma.
+              Tudo o que a sua clínica precisa numa só plataforma.
             </h2>
             <p className="text-muted-foreground max-w-2xl mx-auto text-lg">
               Integre agendamento, fichas clínicas, telemedicina e faturação num ecossistema inteligente e automático.
@@ -1027,10 +945,6 @@ export default function Landing() {
       {/* Benefícios Section */}
       <section id="beneficios" className="max-w-[1440px] mx-auto px-4 sm:px-6 md:px-8 py-20">
         <div className="text-center mb-12">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 text-primary text-sm font-medium mb-4">
-            <TrendingUp className="w-4 h-4" />
-            Resultados Mensuráveis
-          </div>
           <h2 className="text-3xl md:text-4xl font-bold gradient-text mb-4">
             Transforme horas administrativas em receita.
           </h2>
@@ -1080,15 +994,11 @@ export default function Landing() {
         <div className="absolute inset-0 -z-10 bg-gradient-to-t from-primary/5 to-transparent" />
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 md:px-8 py-20">
           <div className="text-center mb-12">
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 text-primary text-sm font-medium mb-4">
-              <CalendarCheck className="w-4 h-4" />
-              Veja em Ação
-            </div>
             <h2 className="text-3xl md:text-4xl font-bold gradient-text mb-4">
-              Dashboard inteligente que qualquer equipe domina em 1 hora.
+              Dashboard inteligente que qualquer equipa domina em 1 hora.
             </h2>
             <p className="text-muted-foreground max-w-2xl mx-auto text-lg">
-              Interface simples com poder de gestão empresarial. Sem treinamentos complexos.
+              Interface simples com poder de gestão empresarial. Sem formações complexas.
             </p>
             <p className="text-muted-foreground text-sm mt-2 md:hidden">
               *Plataforma otimizada para desktop e tablet
@@ -1130,10 +1040,6 @@ export default function Landing() {
         <div className="absolute inset-0 -z-10 bg-gradient-to-br from-primary/5 via-transparent to-primary/5" />
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 md:px-8 py-20">
           <div className="text-center mb-12">
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 text-primary text-sm font-medium mb-4">
-              <ClipboardList className="w-4 h-4" />
-              Funcionalidades Estratégicas
-            </div>
             <h2 className="text-3xl md:text-4xl font-bold gradient-text mb-4">
               Tudo integrado. Nada desconectado.
             </h2>
@@ -1155,7 +1061,7 @@ export default function Landing() {
             <FeatureCard
               icon={BarChart3}
               title="Inteligência Financeira"
-              description="Faturação automática, conciliação bancária, relatórios de receita em tempo real e controle de custos."
+              description="Faturação automática, conciliação bancária, relatórios de receita em tempo real e controlo de custos."
             />
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-8 max-w-4xl mx-auto">
@@ -1167,7 +1073,7 @@ export default function Landing() {
             <FeatureCard
               icon={Users}
               title="Experiência do Paciente"
-              description="Portal do paciente, agendamento online, comunicação segura e feedback automatizado para melhoria contínua."
+              description="Portal do paciente, marcação online, comunicação segura e feedback automatizado para melhoria contínua."
             />
           </div>
         </div>
@@ -1176,12 +1082,8 @@ export default function Landing() {
       {/* Prova Social Section */}
       <section id="prova-social" className="max-w-[1440px] mx-auto px-4 sm:px-6 md:px-8 py-20">
         <div className="text-center mb-12">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 text-primary text-sm font-medium mb-4">
-            <Users className="w-4 h-4" />
-            Resultados Reais
-          </div>
           <h2 className="text-3xl md:text-4xl font-bold gradient-text mb-4">
-            Clínicas que transformaram seus resultados.
+            Clínicas que transformaram os seus resultados.
           </h2>
           <p className="text-muted-foreground max-w-2xl mx-auto text-lg">
             Histórias verificadas de profissionais que aumentaram receita e qualidade de atendimento.
@@ -1191,7 +1093,7 @@ export default function Landing() {
           {testimonials.map((t, idx) => (
             <div key={idx} className="metric-card rounded-2xl p-6">
               <div className="flex items-center gap-1 text-primary mb-4">
-                {[...Array(5)].map((_, i) => <Star key={i} className="w-4 h-4" />)}
+                {[...Array(5)].map((_, i) => <Star key={i} className="w-4 h-4 fill-current" aria-hidden="true" />)}
               </div>
               <p className="text-foreground text-lg leading-relaxed mb-6">"{t.quote}"</p>
               <div className="border-t border-border pt-4">
@@ -1214,10 +1116,6 @@ export default function Landing() {
       {/* Planos Section */}
       <section id="planos" className="max-w-[1440px] mx-auto px-4 sm:px-6 md:px-8 py-20">
         <div className="text-center mb-12">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 text-primary text-sm font-medium mb-4">
-            <ShieldCheck className="w-4 h-4" />
-            Escolha o Plano Ideal
-          </div>
           <h2 className="text-3xl md:text-5xl font-bold tracking-tight mb-4">
             Invista em eficiência, colha resultados.
           </h2>
@@ -1319,7 +1217,7 @@ export default function Landing() {
           <h2 className="text-3xl md:text-4xl font-bold gradient-text mb-4">Perguntas Frequentes</h2>
           <p className="text-muted-foreground">Esclarecemos todas as suas dúvidas sobre implementação e resultados.</p>
         </div>
-        <div className="prose prose-invert max-w-none">
+        <div>
           <FAQ />
         </div>
       </section>
@@ -1328,17 +1226,13 @@ export default function Landing() {
       <section className="relative overflow-hidden">
         <div className="absolute inset-0 -z-10 bg-gradient-to-r from-primary/10 via-primary/5 to-primary/10" />
         <div className="max-w-4xl mx-auto px-4 sm:px-6 md:px-8 py-20 text-center">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 text-primary text-sm font-medium mb-4">
-            <CalendarDays className="w-4 h-4" />
-            Oferta Limitada
-          </div>
           <h2 className="text-3xl md:text-4xl font-bold gradient-text mb-6">
-            Agende sua demonstração gratuita hoje.
+            Agende a sua demonstração gratuita hoje.
             <br />
             <span className="text-primary">Receba uma análise personalizada da sua clínica.</span>
           </h2>
           <p className="text-muted-foreground text-lg mb-8 max-w-2xl mx-auto">
-            15 minutos que podem transformar sua eficiência operacional. Sem compromisso, sem pressão.
+            15 minutos que podem transformar a sua eficiência operacional. Sem compromisso, sem pressão.
           </p>
           <div className="flex flex-col sm:flex-row flex-wrap justify-center gap-3 sm:gap-4">
             <Button asChild size="lg" className="rounded-full px-8 sm:px-10 h-14 sm:h-16 text-base sm:text-lg font-semibold shadow-xl shadow-primary/25 w-full sm:w-auto">
@@ -1441,18 +1335,18 @@ function FAQ() {
     },
     {
       q: 'É difícil migrar do sistema atual?',
-      a: 'Não. Nossa equipe gerencia a migração completa em 48 horas sem interromper sua operação. Suportamos importação de dados de qualquer sistema e garantimos treinamento prático para toda a equipe.',
+      a: 'Não. A nossa equipa gere a migração completa em 48 horas sem interromper a sua atividade. Suportamos importação de dados de qualquer sistema e garantimos formação prática para toda a equipa.',
     },
     {
       q: 'Como é garantida a segurança dos dados clínicos?',
-      a: 'Certificações de segurança clínica, encriptação de ponta a ponta, backups automáticos e conformidade total com regulamentações de saúde. Seus dados são mais seguros conosco do que em papel.',
+      a: 'Certificações de segurança clínica, encriptação de ponta a ponta, backups automáticos e conformidade total com regulamentações de saúde. Os seus dados estão mais seguros connosco do que em papel.',
     },
     {
       q: 'Posso testar antes de comprar?',
-      a: 'Sim. Oferecemos demonstração personalizada gratuita onde mostramos exatamente como sua clínica funcionará. Sem compromisso, sem pressão.',
+      a: 'Sim. Oferecemos demonstração personalizada gratuita onde mostramos exatamente como a sua clínica funcionará. Sem compromisso, sem pressão.',
     },
     {
-      q: 'E se minha clínica crescer?',
+      q: 'E se a minha clínica crescer?',
       a: 'A plataforma escala automaticamente. Comece com o Essential e migre para Premium ou Enterprise conforme necessário, sem custos de migração ou perda de dados.',
     },
   ];
@@ -1465,7 +1359,7 @@ function FAQ() {
             <div className="rounded-xl border border-border overflow-hidden">
               <Disclosure.Button className="w-full text-left px-4 py-4 flex items-center justify-between">
                 <span className="font-medium text-foreground">{item.q}</span>
-                <span className="text-sm text-muted-foreground">{open ? '–' : '+'}</span>
+                <span aria-hidden="true" className="text-xl leading-none text-primary pl-4">{open ? '–' : '+'}</span>
               </Disclosure.Button>
               <Disclosure.Panel className="px-4 py-4 text-muted-foreground">
                 {item.a}

@@ -42,9 +42,9 @@ const Footer = () => {
           <div>
             <h4 className="font-semibold">Ligações rápidas</h4>
             <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
-              <li><a href="#sobre" className="hover:text-foreground">Sobre</a></li>
-              <li><a href="#features" className="hover:text-foreground">Funcionalidades</a></li>
-              <li><a href="#planos" className="hover:text-foreground">Planos</a></li>
+              <li><a href="/#solucao" className="hover:text-foreground">Sobre</a></li>
+              <li><a href="/#funcionalidades" className="hover:text-foreground">Funcionalidades</a></li>
+              <li><a href="/#planos" className="hover:text-foreground">Planos</a></li>
               <li><Link to="/contact#top" className="hover:text-foreground">Contacto</Link></li>
               <li><Link to="/login" className="hover:text-foreground">Login</Link></li>
             </ul>

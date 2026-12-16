@@ -85,28 +85,28 @@ const TreatmentForm = ({ onSave, onCancel, treatment }) => {
       
       <div className="grid gap-6 py-2">
         <div className="space-y-2">
-          <Label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground ml-4">Nome do Tratamento</Label>
+          <Label className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground ml-4">Nome do Tratamento</Label>
           <Input name="name" value={formData.name} onChange={handleInputChange} required className="rounded-full h-12 bg-secondary/30 border-border/50 px-6 focus:ring-primary/20" />
         </div>
         
         <div className="grid grid-cols-2 gap-4">
           <div className="space-y-2">
-            <Label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground ml-4">Categoria</Label>
+            <Label className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground ml-4">Categoria</Label>
             <Input name="category" value={formData.category} onChange={handleInputChange} required className="rounded-full h-12 bg-secondary/30 border-border/50 px-6 focus:ring-primary/20" />
           </div>
           <div className="space-y-2">
-            <Label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground ml-4">Duração</Label>
+            <Label className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground ml-4">Duração</Label>
             <Input name="duration" value={formData.duration} onChange={handleInputChange} required placeholder="Ex: 60 min" className="rounded-full h-12 bg-secondary/30 border-border/50 px-6 focus:ring-primary/20" />
           </div>
         </div>
 
         <div className="space-y-2">
-          <Label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground ml-4">Preço (€)</Label>
+          <Label className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground ml-4">Preço (€)</Label>
           <Input type="number" name="price" value={formData.price} onChange={handleInputChange} required className="rounded-full h-12 bg-secondary/30 border-border/50 px-6 focus:ring-primary/20" />
         </div>
 
         <div className="space-y-2">
-          <Label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground ml-4">Descrição Clínica</Label>
+          <Label className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground ml-4">Descrição Clínica</Label>
           <Textarea name="description" value={formData.description} onChange={handleInputChange} rows={3} className="rounded-3xl bg-secondary/30 border-border/50 p-6 focus:ring-primary/20" />
         </div>
       </div>
@@ -217,7 +217,7 @@ const Treatments = () => {
         className="bg-card/30 backdrop-blur-md border border-border/50 rounded-full p-2 pl-6 flex flex-col md:flex-row items-center gap-4"
       >
         <div className="flex-1 relative w-full">
-          <Search className="absolute left-0 top-1/2 transform -translate-y-1/2 text-muted-foreground/60 w-5 h-5 pointer-events-none" />
+          <Search className="absolute left-0 top-1/2 transform -translate-y-1/2 text-muted-foreground w-5 h-5 pointer-events-none" />
           <input
             type="text"
             placeholder="Pesquisar por protocolo ou categoria..."
@@ -241,7 +241,7 @@ const Treatments = () => {
             </DialogHeader>
             <div className="grid gap-6 py-6">
               <div className="space-y-3">
-                <Label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground ml-4">Categorias</Label>
+                <Label className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground ml-4">Categorias</Label>
                 <div className="flex flex-wrap gap-2 px-2">
                   {categoriesAll.map(cat => (
                     <Button 
@@ -263,22 +263,22 @@ const Treatments = () => {
 
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-2">
-                  <Label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground ml-4">Preço Mín (€)</Label>
+                  <Label className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground ml-4">Preço Mín (€)</Label>
                   <Input type="number" value={priceMin} onChange={(e) => setPriceMin(e.target.value)} className="rounded-full h-10 bg-secondary/30 border-border/40" />
                 </div>
                 <div className="space-y-2">
-                  <Label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground ml-4">Preço Máx (€)</Label>
+                  <Label className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground ml-4">Preço Máx (€)</Label>
                   <Input type="number" value={priceMax} onChange={(e) => setPriceMax(e.target.value)} className="rounded-full h-10 bg-secondary/30 border-border/40" />
                 </div>
               </div>
 
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-2">
-                  <Label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground ml-4">Dur. Mín (min)</Label>
+                  <Label className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground ml-4">Dur. Mín (min)</Label>
                   <Input type="number" value={durationMin} onChange={(e) => setDurationMin(e.target.value)} className="rounded-full h-10 bg-secondary/30 border-border/40" />
                 </div>
                 <div className="space-y-2">
-                  <Label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground ml-4">Dur. Máx (min)</Label>
+                  <Label className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground ml-4">Dur. Máx (min)</Label>
                   <Input type="number" value={durationMax} onChange={(e) => setDurationMax(e.target.value)} className="rounded-full h-10 bg-secondary/30 border-border/40" />
                 </div>
               </div>
@@ -346,7 +346,7 @@ const Treatments = () => {
                 <h3 className="text-2xl font-extrabold text-foreground group-hover:text-primary transition-colors font-montserrat tracking-tight mb-1">
                   {treatment.name}
                 </h3>
-                <span className="px-3 py-1 rounded-full bg-secondary/50 border border-border/20 text-[10px] font-bold uppercase tracking-widest text-muted-foreground inline-block mb-4">
+                <span className="px-3 py-1 rounded-full bg-secondary/50 border border-border/20 text-[11px] font-bold uppercase tracking-widest text-muted-foreground inline-block mb-4">
                   {treatment.category}
                 </span>
                 <p className="text-sm text-muted-foreground leading-relaxed mb-8">
@@ -356,14 +356,14 @@ const Treatments = () => {
               
               <div className="grid grid-cols-2 gap-4 border-t border-border/20 pt-6 mt-auto">
                 <div>
-                  <p className="text-[10px] uppercase tracking-widest text-muted-foreground font-bold mb-1">Duração</p>
+                  <p className="text-[11px] uppercase tracking-widest text-muted-foreground font-bold mb-1">Duração</p>
                   <p className="text-lg font-bold font-montserrat tracking-tight flex items-center gap-2">
                     <Clock className="w-4 h-4 text-primary/60" />
                     {treatment.duration}
                   </p>
                 </div>
                 <div className="text-right">
-                  <p className="text-[10px] uppercase tracking-widest text-muted-foreground font-bold mb-1">Valor Médio</p>
+                  <p className="text-[11px] uppercase tracking-widest text-muted-foreground font-bold mb-1">Valor Médio</p>
                   <p className="text-2xl font-extrabold text-primary font-montserrat tracking-tighter">
                     €{treatment.price}
                   </p>
@@ -381,7 +381,7 @@ const Treatments = () => {
           className="flex flex-col items-center justify-center py-24 text-center bg-card/10 border border-dashed border-border/40 rounded-[2.5rem]"
         >
           <div className="w-20 h-20 bg-secondary/50 rounded-full flex items-center justify-center mb-6">
-            <Sparkles className="w-10 h-10 text-muted-foreground/30" />
+            <Sparkles className="w-10 h-10 text-muted-foreground" />
           </div>
           <h3 className="text-xl font-bold text-foreground mb-2">Nenhum protocolo encontrado</h3>
           <p className="text-muted-foreground max-w-xs">

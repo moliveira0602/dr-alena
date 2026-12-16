@@ -5,7 +5,7 @@ import { LayoutDashboard, Users, Calendar, Sparkles, BarChart3, Settings, Bell, 
 
 import { useApp } from '@/lib/context/AppContext';
 
-const Sidebar = () => {
+const Sidebar = ({ mobile = false, onNavigate }: { mobile?: boolean; onNavigate?: () => void }) => {
   const { notifications } = useApp();
   const location = useLocation();
   const unreadCount = notifications.filter(n => !n.read).length;
@@ -25,10 +25,10 @@ const Sidebar = () => {
 
   return (
     <motion.aside
-      initial={{ x: -300 }}
+      initial={mobile ? false : { x: -300 }}
       animate={{ x: 0 }}
       transition={{ duration: 0.6, ease: [0.23, 1, 0.32, 1] }}
-      className="fixed left-4 top-4 bottom-4 w-72 bg-card border rounded-3xl z-50 p-6 hidden lg:flex flex-col shadow-2xl shadow-primary/5 ring-1 ring-primary/5"
+      className={mobile ? "flex h-full flex-col p-6" : "fixed left-4 top-4 bottom-4 w-72 bg-card border rounded-3xl z-50 p-6 hidden lg:flex flex-col shadow-2xl shadow-primary/5 ring-1 ring-primary/5"}
     >
       <div className="flex items-center justify-center mb-10 mt-2">
         <NavLink to="/dashboard">
@@ -46,6 +46,7 @@ const Sidebar = () => {
               <NavLink
                 key={item.id}
                 to={item.path}
+                onClick={onNavigate}
                 className={`w-full flex items-center space-x-4 px-5 py-3 rounded-full transition-all duration-300 relative group ${
                   isActive 
                     ? 'text-primary-foreground' 
@@ -54,7 +55,7 @@ const Sidebar = () => {
               >
                 {isActive && (
                   <motion.div
-                    layoutId="active-pill"
+                    layoutId={mobile ? 'active-pill-mobile' : 'active-pill'}
                     className="absolute inset-0 bg-primary rounded-full shadow-lg shadow-primary/20"
                     transition={{
                       type: "spring",
@@ -69,7 +70,7 @@ const Sidebar = () => {
                   <motion.div 
                     initial={{ scale: 0 }}
                     animate={{ scale: 1 }}
-                    className="w-5 h-5 bg-destructive text-[10px] text-white flex items-center justify-center rounded-full ml-auto z-10 font-bold"
+                    className="w-5 h-5 bg-destructive text-[11px] text-white flex items-center justify-center rounded-full ml-auto z-10 font-bold"
                   >
                     {unreadCount}
                   </motion.div>

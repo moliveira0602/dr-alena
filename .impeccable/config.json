@@ -1,0 +1,20 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "createdAt": "2026-12-16T13:06:10.082Z",
+        "reason": "Fonte já existente do projeto; a pessoa escolheu refinar mantendo a marca atual"
+      },
+      {
+        "rule": "overused-font",
+        "value": "montserrat",
+        "createdAt": "2026-12-16T13:06:10.094Z",
+        "reason": "Fonte já existente do projeto; a pessoa escolheu refinar mantendo a marca atual"
+      }
+    ]
+  }
+}
