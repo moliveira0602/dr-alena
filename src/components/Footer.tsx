@@ -65,12 +65,12 @@ const Footer = () => {
           <p>
             Desenvolvido por{' '}
             <a
-              href="https://etos.pt"
+              href="https://441.studio"
               target="_blank"
               rel="noopener noreferrer"
               className="font-semibold text-primary hover:underline"
             >
-              Etos.pt
+              441.Studio
             </a>
           </p>
         </div>

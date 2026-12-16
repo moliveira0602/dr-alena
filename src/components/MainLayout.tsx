@@ -46,7 +46,7 @@ const MainLayout: React.FC = () => {
                 <span>© {new Date().getFullYear()} Dr. Alena. Todos os direitos reservados.</span>
                 <span className="pr-16">
                   Desenvolvido por{' '}
-                  <a href="https://etos.pt" target="_blank" rel="noreferrer" className="font-semibold text-primary hover:underline">Etos.pt</a>
+                  <a href="https://441.studio" target="_blank" rel="noreferrer" className="font-semibold text-primary hover:underline">441.Studio</a>
                 </span>
               </footer>
             </div>
