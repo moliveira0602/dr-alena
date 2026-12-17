@@ -222,7 +222,7 @@ const ClientProfile: React.FC<ClientProfileProps> = ({ client, onBack, onSave, o
             <DialogClose asChild>
               <Button variant="ghost" className="rounded-full">Cancelar</Button>
             </DialogClose>
-            <Button onClick={handleAddTimelineItem} className="rounded-full px-8 shadow-lg shadow-primary/20">Guardar</Button>
+            <Button onClick={handleAddTimelineItem} className="rounded-full px-8 shadow-sm">Guardar</Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>
@@ -232,28 +232,28 @@ const ClientProfile: React.FC<ClientProfileProps> = ({ client, onBack, onSave, o
           variant="ghost" 
           size="icon" 
           onClick={onBack} 
-          className="mr-4 rounded-full w-12 h-12 bg-card/40 border border-border/30 hover:bg-card hover:scale-105 transition-all"
+          className="mr-4 rounded-full w-12 h-12 bg-card border border-border/30 hover:bg-card hover:scale-105 transition-all"
         >
           <ArrowLeft className="h-6 w-6" />
         </Button>
         <div>
-          <h1 className="text-3xl font-extrabold tracking-[-0.05em] font-montserrat">Protocolo do Paciente</h1>
+          <h1 className="text-2xl font-bold tracking-tight">Protocolo do Paciente</h1>
           <p className="text-muted-foreground text-sm">Visualização detalhada e gestão de histórico clínico.</p>
         </div>
       </div>
 
       {/* Profile Header Card */}
-      <div className="bg-card/40 backdrop-blur-xl border border-border/40 rounded-[2.5rem] p-8 mb-8 ring-1 ring-primary/5 shadow-2xl shadow-primary/5 relative overflow-hidden group">
+      <div className="bg-card border border-border/40 rounded-2xl p-6 mb-8 shadow-sm relative overflow-hidden group">
         <div className="absolute top-0 right-0 w-64 h-64 bg-primary/5 rounded-full blur-3xl -mr-32 -mt-32 transition-colors group-hover:bg-primary/10" />
         
         <div className="relative flex flex-col lg:flex-row items-center lg:items-start gap-8">
           <div className="relative">
             <img 
               src={editedClient.avatar} 
-              className="w-32 h-32 rounded-[2rem] object-cover ring-4 ring-background shadow-2xl group-hover:scale-105 transition-transform duration-700" 
+              className="w-32 h-32 rounded-xl object-cover ring-4 ring-background shadow-sm group-hover:scale-105 transition-transform duration-700" 
               alt="" 
             />
-            <div className={`absolute -bottom-2 -right-2 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-widest border shadow-lg ${
+            <div className={`absolute -bottom-2 -right-2 px-3 py-1 rounded-full text-xs font-bold   border shadow-sm ${
               editedClient.status === 'Ativo' 
                 ? 'bg-success text-white border-success' 
                 : 'bg-muted text-muted-foreground border-border'
@@ -270,10 +270,10 @@ const ClientProfile: React.FC<ClientProfileProps> = ({ client, onBack, onSave, o
                     name="name" 
                     value={editedClient.name} 
                     onChange={handleInputChange} 
-                    className="text-4xl font-extrabold text-foreground bg-transparent border-b-2 border-primary/50 focus:outline-none font-montserrat tracking-tight"
+                    className="text-2xl font-bold text-foreground bg-transparent border-b-2 border-primary/50 focus:outline-none tracking-tight"
                   />
                 ) : (
-                  <h2 className="text-4xl font-extrabold text-foreground tracking-tight font-montserrat">{editedClient.name}</h2>
+                  <h2 className="text-2xl font-bold text-foreground tracking-tight">{editedClient.name}</h2>
                 )}
                 
                 <div className="flex flex-wrap justify-center lg:justify-start items-center gap-4 text-muted-foreground mt-2">
@@ -287,7 +287,7 @@ const ClientProfile: React.FC<ClientProfileProps> = ({ client, onBack, onSave, o
                   <Phone className="w-4 h-4 mr-2" /> Contactar
                 </Button>
                 {isEditing ? (
-                   <Button onClick={handleSave} className="rounded-full h-11 px-8 shadow-xl shadow-primary/20 hover:scale-[1.02] active:scale-[0.98] transition-all">
+                   <Button onClick={handleSave} className="rounded-full h-11 px-8 shadow-sm hover:scale-[1.02] active:scale-[0.98] transition-all">
                      <Save className="w-4 h-4 mr-2" /> Guardar Alterações
                    </Button>
                 ) : (
@@ -302,9 +302,9 @@ const ClientProfile: React.FC<ClientProfileProps> = ({ client, onBack, onSave, o
                       <Trash2 className="w-4 h-4" />
                     </Button>
                   </DialogTrigger>
-                  <DialogContent className="rounded-[2rem] border-destructive/20">
+                  <DialogContent className="rounded-xl border-destructive/20">
                     <DialogHeader>
-                      <DialogTitle className="text-2xl font-bold font-montserrat">Eliminar Paciente</DialogTitle>
+                      <DialogTitle className="text-2xl font-bold">Eliminar Paciente</DialogTitle>
                       <DialogDescription>
                         Esta ação é irreversível e apagará todo o histórico clínico de {client.name}.
                       </DialogDescription>
@@ -320,28 +320,28 @@ const ClientProfile: React.FC<ClientProfileProps> = ({ client, onBack, onSave, o
 
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-6">
               <div className="bg-background/40 rounded-2xl p-4 border border-border/20">
-                <p className="text-[11px] uppercase tracking-widest text-muted-foreground font-bold mb-1">Última Visita</p>
+                <p className="text-xs text-muted-foreground font-bold mb-1">Última Visita</p>
                 <p className="text-sm font-bold flex items-center gap-2">
                   <CheckCircle className="w-3.5 h-3.5 text-success" /> 
                   {new Date(editedClient.lastVisit).toLocaleDateString('pt-PT')}
                 </p>
               </div>
               <div className="bg-background/40 rounded-2xl p-4 border border-border/20">
-                <p className="text-[11px] uppercase tracking-widest text-muted-foreground font-bold mb-1">Próxima Consulta</p>
+                <p className="text-xs text-muted-foreground font-bold mb-1">Próxima Consulta</p>
                 <p className="text-sm font-bold flex items-center gap-2">
                   <Clock className="w-3.5 h-3.5 text-info" /> 
                   {new Date(editedClient.nextAppointment).toLocaleDateString('pt-PT')}
                 </p>
               </div>
               <div className="bg-background/40 rounded-2xl p-4 border border-border/20">
-                <p className="text-[11px] uppercase tracking-widest text-muted-foreground font-bold mb-1">Fidelização</p>
+                <p className="text-xs text-muted-foreground font-bold mb-1">Fidelização</p>
                 <p className="text-sm font-bold flex items-center gap-2">
                   <Star className="w-3.5 h-3.5 text-warning fill-warning" /> 
                   {editedClient.loyalty?.level || 'Bronze'}
                 </p>
               </div>
               <div className="bg-background/40 rounded-2xl p-4 border border-border/20">
-                <p className="text-[11px] uppercase tracking-widest text-muted-foreground font-bold mb-1">Pontos Acumulados</p>
+                <p className="text-xs text-muted-foreground font-bold mb-1">Pontos Acumulados</p>
                 <p className="text-sm font-bold">{editedClient.loyalty?.points || 0} pts</p>
               </div>
             </div>
@@ -351,19 +351,19 @@ const ClientProfile: React.FC<ClientProfileProps> = ({ client, onBack, onSave, o
 
       <Tabs defaultValue="timeline" className="w-full">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
-          <TabsList className="rounded-full p-1.5 flex items-center gap-1 bg-card/40 border border-border/30 h-auto overflow-x-auto no-scrollbar">
-            <TabsTrigger value="timeline" className="rounded-full px-6 py-2.5 data-[state=active]:bg-primary data-[state=active]:text-primary-foreground data-[state=active]:shadow-xl shadow-primary/20 transition-all text-sm font-bold">Tratamentos</TabsTrigger>
-            <TabsTrigger value="exams" className="rounded-full px-6 py-2.5 data-[state=active]:bg-primary data-[state=active]:text-primary-foreground data-[state=active]:shadow-xl shadow-primary/20 transition-all text-sm font-bold">Exames</TabsTrigger>
-            <TabsTrigger value="gallery" className="rounded-full px-6 py-2.5 data-[state=active]:bg-primary data-[state=active]:text-primary-foreground data-[state=active]:shadow-xl shadow-primary/20 transition-all text-sm font-bold">Galeria</TabsTrigger>
-            <TabsTrigger value="history" className="rounded-full px-6 py-2.5 data-[state=active]:bg-primary data-[state=active]:text-primary-foreground data-[state=active]:shadow-xl shadow-primary/20 transition-all text-sm font-bold">Financeiro</TabsTrigger>
-            <TabsTrigger value="documents" className="rounded-full px-6 py-2.5 data-[state=active]:bg-primary data-[state=active]:text-primary-foreground data-[state=active]:shadow-xl shadow-primary/20 transition-all text-sm font-bold">Documentos</TabsTrigger>
+          <TabsList className="rounded-full p-1.5 flex items-center gap-1 bg-card border border-border/30 h-auto overflow-x-auto no-scrollbar">
+            <TabsTrigger value="timeline" className="rounded-full px-6 py-2.5 data-[state=active]:bg-primary data-[state=active]:text-primary-foreground data-[state=active]:shadow-sm transition-all text-sm font-bold">Tratamentos</TabsTrigger>
+            <TabsTrigger value="exams" className="rounded-full px-6 py-2.5 data-[state=active]:bg-primary data-[state=active]:text-primary-foreground data-[state=active]:shadow-sm transition-all text-sm font-bold">Exames</TabsTrigger>
+            <TabsTrigger value="gallery" className="rounded-full px-6 py-2.5 data-[state=active]:bg-primary data-[state=active]:text-primary-foreground data-[state=active]:shadow-sm transition-all text-sm font-bold">Galeria</TabsTrigger>
+            <TabsTrigger value="history" className="rounded-full px-6 py-2.5 data-[state=active]:bg-primary data-[state=active]:text-primary-foreground data-[state=active]:shadow-sm transition-all text-sm font-bold">Financeiro</TabsTrigger>
+            <TabsTrigger value="documents" className="rounded-full px-6 py-2.5 data-[state=active]:bg-primary data-[state=active]:text-primary-foreground data-[state=active]:shadow-sm transition-all text-sm font-bold">Documentos</TabsTrigger>
           </TabsList>
           
           <div className="flex items-center gap-2">
             <Button variant="ghost" size="sm" className="rounded-full px-4 h-10 hover:bg-white/5" onClick={() => setIsFilterOpen(true)}>
               <Filter className="w-4 h-4 mr-2" /> Filtrar
             </Button>
-            <Button className="rounded-full px-6 h-10 shadow-lg shadow-primary/20" onClick={() => setIsAddOpen(true)}>
+            <Button className="rounded-full px-6 h-10 shadow-sm" onClick={() => setIsAddOpen(true)}>
               <Plus className="w-4 h-4 mr-2" /> Novo Evento
             </Button>
           </div>
@@ -392,7 +392,7 @@ const ClientProfile: React.FC<ClientProfileProps> = ({ client, onBack, onSave, o
                          item.status === 'scheduled' ? <Clock size={20}/> : <Star size={20}/>}
                       </div>
                       
-                      <div className="bg-card/40 hover:bg-card border border-border/40 rounded-3xl p-6 transition-all duration-400 ease-framer ring-1 ring-primary/5 hover:ring-primary/20">
+                      <div className="bg-card hover:bg-card border border-border/40 rounded-3xl p-6 transition-all duration-400 ease-framer hover:ring-primary/20">
                         <div className="flex flex-col md:flex-row md:items-center justify-between gap-2 mb-4">
                           <div>
                             <h4 className="text-xl font-bold text-foreground group-hover:text-primary transition-colors">{item.treatment}</h4>
@@ -401,7 +401,7 @@ const ClientProfile: React.FC<ClientProfileProps> = ({ client, onBack, onSave, o
                               {new Date(item.date).toLocaleDateString('pt-PT', { day: '2-digit', month: 'long', year: 'numeric' })}
                             </p>
                           </div>
-                          <span className={`w-fit px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-widest border ${
+                          <span className={`w-fit px-3 py-1 rounded-full text-xs font-bold   border ${
                             item.status === 'completed' ? 'text-success bg-success/5 border-success/10' : 
                             item.status === 'scheduled' ? 'text-info bg-info/5 border-info/10' : 
                             'text-warning bg-warning/5 border-warning/10'
@@ -418,7 +418,7 @@ const ClientProfile: React.FC<ClientProfileProps> = ({ client, onBack, onSave, o
                     </motion.div>
                   ))
                 ) : (
-                  <div className="py-12 text-center bg-card/20 border border-dashed border-border/40 rounded-[2rem]">
+                  <div className="py-12 text-center bg-card border border-dashed border-border/40 rounded-xl">
                     <p className="text-muted-foreground">Nenhum evento registado para este período.</p>
                   </div>
                 )}
@@ -426,8 +426,8 @@ const ClientProfile: React.FC<ClientProfileProps> = ({ client, onBack, onSave, o
             </div>
             
             <div className="space-y-6">
-              <div className="bg-card/40 border border-border/40 rounded-[2rem] p-6 ring-1 ring-primary/5">
-                <h4 className="text-lg font-bold mb-4 font-montserrat">Resumo Clínico</h4>
+              <div className="bg-card border border-border/40 rounded-xl p-6 ">
+                <h4 className="text-lg font-bold mb-4">Resumo Clínico</h4>
                 <div className="space-y-4">
                   <div className="flex justify-between items-center p-3 rounded-2xl bg-secondary/30">
                     <span className="text-sm text-muted-foreground">Total de Visitas</span>
@@ -459,7 +459,7 @@ const ClientProfile: React.FC<ClientProfileProps> = ({ client, onBack, onSave, o
                 initial={{ opacity: 0, scale: 0.95 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ delay: 0.05 * index }}
-                className="bg-card/40 hover:bg-card border border-border/40 rounded-[2rem] p-6 transition-all duration-400 ease-framer ring-1 ring-primary/5 hover:ring-primary/20 group"
+                className="bg-card hover:bg-card border border-border/40 rounded-xl p-6 transition-all duration-400 ease-framer hover:ring-primary/20 group"
               >
                 <div className="flex justify-between items-start mb-4">
                   <div className="w-12 h-12 rounded-2xl bg-primary/10 flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
@@ -484,7 +484,7 @@ const ClientProfile: React.FC<ClientProfileProps> = ({ client, onBack, onSave, o
             
             <motion.button 
               onClick={() => setIsExamFormOpen(true)}
-              className="border-2 border-dashed border-border/40 rounded-[2rem] p-8 flex flex-col items-center justify-center gap-4 text-muted-foreground hover:border-primary/40 hover:text-primary transition-all group"
+              className="border-2 border-dashed border-border/40 rounded-xl p-6 flex flex-col items-center justify-center gap-4 text-muted-foreground hover:border-primary/40 hover:text-primary transition-all group"
             >
               <div className="w-16 h-16 rounded-full bg-secondary/50 flex items-center justify-center group-hover:scale-110 transition-transform">
                 <FilePlus size={32} />
@@ -504,7 +504,7 @@ const ClientProfile: React.FC<ClientProfileProps> = ({ client, onBack, onSave, o
                     animate={{ opacity: 1, scale: 1 }}
                     transition={{ delay: index * 0.03 }}
                     whileHover={{ y: -5 }} 
-                    className="relative aspect-square rounded-[2rem] overflow-hidden cursor-pointer group ring-1 ring-primary/5 shadow-xl"
+                    className="relative aspect-square rounded-xl overflow-hidden cursor-pointer group shadow-sm"
                   >
                     <img className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt={img.type} src="https://images.unsplash.com/photo-1595872018818-97555653a011" />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-6">
@@ -515,8 +515,8 @@ const ClientProfile: React.FC<ClientProfileProps> = ({ client, onBack, onSave, o
                 </DialogTrigger>
                 <DialogContent className="max-w-4xl p-0 bg-transparent border-none">
                   <div className="relative group">
-                    <img className="w-full rounded-[2.5rem] shadow-2xl" alt={img.type} src="https://images.unsplash.com/photo-1595872018818-97555653a011" />
-                    <div className="absolute top-6 left-6 bg-black/40 backdrop-blur-md px-6 py-2 rounded-full border border-white/10">
+                    <img className="w-full rounded-2xl shadow-sm" alt={img.type} src="https://images.unsplash.com/photo-1595872018818-97555653a011" />
+                    <div className="absolute top-6 left-6 bg-black/40 px-6 py-2 rounded-full border border-white/10">
                       <p className="text-white font-bold capitalize">{img.type}</p>
                     </div>
                   </div>
@@ -526,7 +526,7 @@ const ClientProfile: React.FC<ClientProfileProps> = ({ client, onBack, onSave, o
             
             <button 
               onClick={handleFeatureClick}
-              className="border-2 border-dashed border-border/40 rounded-[2rem] aspect-square flex flex-col items-center justify-center gap-4 text-muted-foreground hover:border-primary/40 hover:text-primary transition-all group"
+              className="border-2 border-dashed border-border/40 rounded-xl aspect-square flex flex-col items-center justify-center gap-4 text-muted-foreground hover:border-primary/40 hover:text-primary transition-all group"
             >
               <div className="w-16 h-16 rounded-full bg-secondary/50 flex items-center justify-center group-hover:scale-110 transition-transform">
                 <Upload size={32} />
@@ -537,11 +537,11 @@ const ClientProfile: React.FC<ClientProfileProps> = ({ client, onBack, onSave, o
         </TabsContent>
         
         <TabsContent value="history" className="mt-0 focus-visible:outline-none">
-          <div className="bg-card/40 border border-border/40 rounded-[2rem] overflow-hidden">
-            <div className="p-8 border-b border-border/20 flex items-center justify-between">
-              <h3 className="text-2xl font-bold font-montserrat">Histórico de Transações</h3>
+          <div className="bg-card border border-border/40 rounded-xl overflow-hidden">
+            <div className="p-6 border-b border-border/20 flex items-center justify-between">
+              <h3 className="text-2xl font-bold">Histórico de Transações</h3>
               <div className="bg-success/10 text-success px-6 py-2 rounded-full border border-success/20">
-                <p className="text-xs font-bold uppercase tracking-widest mb-0.5">Total Investido</p>
+                <p className="text-xs font-bold mb-0.5">Total Investido</p>
                 <p className="text-xl font-bold">€{editedClient.history?.reduce((acc, curr) => acc + parseFloat(curr.amount.replace('€', '').replace(',', '.')), 0).toFixed(2).replace('.', ',')}</p>
               </div>
             </div>
@@ -557,7 +557,7 @@ const ClientProfile: React.FC<ClientProfileProps> = ({ client, onBack, onSave, o
                       <p className="text-sm text-muted-foreground">{new Date(item.date).toLocaleDateString('pt-PT', { day: '2-digit', month: 'long', year: 'numeric' })}</p>
                     </div>
                   </div>
-                  <p className="text-xl font-bold text-success font-montserrat">{item.amount}</p>
+                  <p className="text-xl font-bold text-success">{item.amount}</p>
                 </div>
               ))}
             </div>
@@ -572,10 +572,10 @@ const ClientProfile: React.FC<ClientProfileProps> = ({ client, onBack, onSave, o
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: index * 0.05 }}
-                className="bg-card/40 hover:bg-card border border-border/40 rounded-[2rem] p-6 transition-all duration-400 ease-framer ring-1 ring-primary/5 hover:ring-primary/20 flex items-center justify-between group"
+                className="bg-card hover:bg-card border border-border/40 rounded-xl p-6 transition-all duration-400 ease-framer hover:ring-primary/20 flex items-center justify-between group"
               >
                 <div className="flex items-center gap-4 min-w-0">
-                  <div className="w-14 h-14 rounded-2xl bg-indigo-500/10 flex items-center justify-center text-indigo-500 group-hover:scale-110 transition-transform">
+                  <div className="w-14 h-11 rounded-2xl bg-indigo-500/10 flex items-center justify-center text-indigo-500 group-hover:scale-110 transition-transform">
                     <FileText size={28} />
                   </div>
                   <div className="min-w-0">
@@ -591,7 +591,7 @@ const ClientProfile: React.FC<ClientProfileProps> = ({ client, onBack, onSave, o
             
             <button 
               onClick={handleFeatureClick}
-              className="border-2 border-dashed border-border/40 rounded-[2rem] p-6 flex items-center justify-center gap-4 text-muted-foreground hover:border-primary/40 hover:text-primary transition-all group h-26"
+              className="border-2 border-dashed border-border/40 rounded-xl p-6 flex items-center justify-center gap-4 text-muted-foreground hover:border-primary/40 hover:text-primary transition-all group h-26"
             >
               <div className="w-12 h-12 rounded-full bg-secondary/50 flex items-center justify-center group-hover:scale-110 transition-transform">
                 <Upload size={24} />

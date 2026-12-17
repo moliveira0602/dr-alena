@@ -28,7 +28,7 @@ const ExamForm: React.FC<ExamFormProps> = ({ onSave, onCancel, clientName }) => 
   return (
     <form onSubmit={handleSubmit} className="space-y-6">
       <DialogHeader>
-        <DialogTitle className="text-3xl font-bold tracking-tight font-montserrat">Registo de Exame</DialogTitle>
+        <DialogTitle className="text-2xl font-bold tracking-tight">Registo de Exame</DialogTitle>
         <DialogDescription className="text-muted-foreground">
           Introduza os resultados clínicos para o protocolo de {clientName}.
         </DialogDescription>
@@ -36,7 +36,7 @@ const ExamForm: React.FC<ExamFormProps> = ({ onSave, onCancel, clientName }) => 
       
       <div className="grid gap-6 py-2">
         <div className="space-y-2">
-          <Label htmlFor="exam-title" className="text-xs font-bold uppercase tracking-widest text-muted-foreground ml-4">Título do Exame</Label>
+          <Label htmlFor="exam-title" className="text-xs font-bold text-muted-foreground ml-4">Título do Exame</Label>
           <Input 
             id="exam-title" 
             name="title" 
@@ -49,7 +49,7 @@ const ExamForm: React.FC<ExamFormProps> = ({ onSave, onCancel, clientName }) => 
         </div>
         
         <div className="space-y-2">
-          <Label htmlFor="exam-professional" className="text-xs font-bold uppercase tracking-widest text-muted-foreground ml-4">Médico / Técnico Responsável</Label>
+          <Label htmlFor="exam-professional" className="text-xs font-bold text-muted-foreground ml-4">Médico / Técnico Responsável</Label>
           <Input 
             id="exam-professional" 
             name="professional" 
@@ -62,7 +62,7 @@ const ExamForm: React.FC<ExamFormProps> = ({ onSave, onCancel, clientName }) => 
         </div>
         
         <div className="space-y-2">
-          <Label htmlFor="exam-results" className="text-xs font-bold uppercase tracking-widest text-muted-foreground ml-4">Laudo e Observações</Label>
+          <Label htmlFor="exam-results" className="text-xs font-bold text-muted-foreground ml-4">Laudo e Observações</Label>
           <Textarea 
             id="exam-results" 
             name="results" 
@@ -71,14 +71,14 @@ const ExamForm: React.FC<ExamFormProps> = ({ onSave, onCancel, clientName }) => 
             onChange={handleInputChange} 
             required 
             rows={5} 
-            className="rounded-[2rem] bg-secondary/30 border-border/50 p-6 focus:ring-primary/20 resize-none"
+            className="rounded-xl bg-secondary/30 border-border/50 p-6 focus:ring-primary/20 resize-none"
           />
         </div>
       </div>
 
       <DialogFooter className="gap-2 sm:gap-0">
         <Button type="button" variant="ghost" onClick={onCancel} className="rounded-full px-8 h-12 hover:bg-white/5">Cancelar</Button>
-        <Button type="submit" className="rounded-full px-8 h-12 shadow-lg shadow-primary/20">Finalizar Registo</Button>
+        <Button type="submit" className="rounded-full px-8 h-12 shadow-sm">Finalizar Registo</Button>
       </DialogFooter>
     </form>
   );

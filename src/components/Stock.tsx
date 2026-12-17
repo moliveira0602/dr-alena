@@ -61,49 +61,49 @@ const ProductForm = ({ onSave, onCancel, product, setNotifications }) => {
   return (
     <form onSubmit={handleSubmit} className="space-y-6">
         <DialogHeader>
-            <DialogTitle className="text-3xl font-extrabold tracking-tight font-montserrat">{product ? 'Editar Produto' : 'Novo Insumo'}</DialogTitle>
+            <DialogTitle className="text-2xl font-bold tracking-tight">{product ? 'Editar Produto' : 'Novo Insumo'}</DialogTitle>
             <DialogDescription>Registo técnico de materiais e consumíveis.</DialogDescription>
         </DialogHeader>
         
         <div className="grid gap-6 py-2">
             <div className="space-y-2">
-                <Label className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground ml-4">Nome do Produto</Label>
+                <Label className="text-xs font-bold text-muted-foreground ml-4">Nome do Produto</Label>
                 <Input name="name" value={formData.name} onChange={handleInputChange} required className="rounded-full h-12 bg-secondary/30 border-border/50 px-6 focus:ring-primary/20" />
             </div>
 
             <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-2">
-                    <Label className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground ml-4">Categoria</Label>
+                    <Label className="text-xs font-bold text-muted-foreground ml-4">Categoria</Label>
                     <Input name="category" value={formData.category} onChange={handleInputChange} className="rounded-full h-12 bg-secondary/30 border-border/50 px-6 focus:ring-primary/20" />
                 </div>
                 <div className="space-y-2">
-                    <Label className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground ml-4">Fornecedor</Label>
+                    <Label className="text-xs font-bold text-muted-foreground ml-4">Fornecedor</Label>
                     <Input name="supplier" value={formData.supplier} onChange={handleInputChange} className="rounded-full h-12 bg-secondary/30 border-border/50 px-6 focus:ring-primary/20" />
                 </div>
             </div>
 
             <div className="grid grid-cols-3 gap-4">
                  <div className="space-y-2">
-                    <Label className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground ml-4">Preço Custo</Label>
+                    <Label className="text-xs font-bold text-muted-foreground ml-4">Preço Custo</Label>
                     <Input name="price" type="number" value={formData.price} onChange={handleInputChange} className="rounded-full h-12 bg-secondary/30 border-border/50 px-6 focus:ring-primary/20" />
                 </div>
                 <div className="space-y-2">
-                    <Label className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground ml-4">Qtd. Atual</Label>
+                    <Label className="text-xs font-bold text-muted-foreground ml-4">Qtd. Atual</Label>
                     <Input name="quantity" type="number" value={formData.quantity} onChange={handleInputChange} required className="rounded-full h-12 bg-secondary/30 border-border/50 px-6 focus:ring-primary/20" />
                 </div>
                 <div className="space-y-2">
-                    <Label className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground ml-4">Stock Mín.</Label>
+                    <Label className="text-xs font-bold text-muted-foreground ml-4">Stock Mín.</Label>
                     <Input name="minStock" type="number" value={formData.minStock} onChange={handleInputChange} className="rounded-full h-12 bg-secondary/30 border-border/50 px-6 focus:ring-primary/20" />
                 </div>
             </div>
 
             <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-2">
-                    <Label className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground ml-4">Lote / ID</Label>
+                    <Label className="text-xs font-bold text-muted-foreground ml-4">Lote / ID</Label>
                     <Input name="lot" value={formData.lot} onChange={handleInputChange} className="rounded-full h-12 bg-secondary/30 border-border/50 px-6 focus:ring-primary/20" />
                 </div>
                 <div className="space-y-2">
-                    <Label className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground ml-4">Data Validade</Label>
+                    <Label className="text-xs font-bold text-muted-foreground ml-4">Data Validade</Label>
                     <Input name="expiry" type="date" value={formData.expiry} onChange={handleInputChange} className="rounded-full h-12 bg-secondary/30 border-border/50 px-6 focus:ring-primary/20" />
                 </div>
             </div>
@@ -111,14 +111,16 @@ const ProductForm = ({ onSave, onCancel, product, setNotifications }) => {
 
         <DialogFooter className="gap-2">
             <Button type="button" variant="ghost" onClick={onCancel} className="rounded-full px-8 h-12">Cancelar</Button>
-            <Button type="submit" className="rounded-full px-8 h-12 shadow-lg shadow-primary/20">Guardar Alterações</Button>
+            <Button type="submit" className="rounded-full px-8 h-12 shadow-sm">Guardar Alterações</Button>
         </DialogFooter>
     </form>
   )
 }
 
 const Stock = () => {
-  const { setNotifications } = useApp();
+  const { setNotifications, user } = useApp();
+  const isDemo = user?.role === 'demo';
+  const stockKey = isDemo ? 'crmStock_demo' : `crmStock_${user?.organization_id}`;
   const navigate = useNavigate();
   const { toast } = useToast();
   const [stock, setStock] = useState([]);
@@ -130,13 +132,18 @@ const Stock = () => {
   const [selectedProduct, setSelectedProduct] = useState(null);
   
   useEffect(() => {
-    const savedStock = localStorage.getItem('crmStock');
-    setStock(savedStock ? JSON.parse(savedStock) : initialStock);
-  }, []);
+    const saved = localStorage.getItem(stockKey);
+    if (saved) return setStock(JSON.parse(saved));
+    if (isDemo) return setStock(initialStock);
+    // Versões anteriores guardavam tudo em 'crmStock', com os exemplos misturados.
+    const legacy = JSON.parse(localStorage.getItem('crmStock') || '[]');
+    const untouchedSample = (p) => initialStock.some(s => JSON.stringify(s) === JSON.stringify(p));
+    setStock(legacy.filter(p => !untouchedSample(p)));
+  }, [stockKey, isDemo]);
 
   const updateStock = (newStock) => {
     setStock(newStock);
-    localStorage.setItem('crmStock', JSON.stringify(newStock));
+    localStorage.setItem(stockKey, JSON.stringify(newStock));
   };
   
   const handleSaveProduct = (productData) => {
@@ -178,9 +185,9 @@ const Stock = () => {
   return (
     <div className="space-y-8 pb-12">
       <Dialog open={showLowStock} onOpenChange={setShowLowStock}>
-        <DialogContent className="sm:max-w-lg rounded-[2.5rem] border-warning/20">
+        <DialogContent className="sm:max-w-lg rounded-2xl border-warning/20">
             <DialogHeader>
-                <DialogTitle className="flex items-center text-2xl font-extrabold font-montserrat">
+                <DialogTitle className="flex items-center text-2xl font-bold">
                   <AlertTriangle className="w-6 h-6 mr-3 text-warning"/>
                   Alerta de Reposição
                 </DialogTitle>
@@ -191,7 +198,7 @@ const Stock = () => {
                     <div key={item.id} className="p-4 bg-secondary/30 backdrop-blur-sm border border-border/50 rounded-3xl flex justify-between items-center group hover:bg-secondary/50 transition-colors">
                         <div>
                             <p className="font-bold text-foreground group-hover:text-primary transition-colors">{item.name}</p>
-                            <p className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground mt-1">
+                            <p className="text-xs font-bold text-muted-foreground mt-1">
                               Atual: <span className="text-warning">{item.quantity}</span> | Mínimo: {item.minStock}
                             </p>
                         </div>
@@ -201,7 +208,7 @@ const Stock = () => {
             </div>
             <DialogFooter className="gap-2">
                 <Button variant="ghost" className="rounded-full px-6" onClick={() => setShowLowStock(false)}>Fechar</Button>
-                <Button className="rounded-full px-8 shadow-lg shadow-primary/20" onClick={() => handleCreatePurchaseOrder(lowStockItems)}>
+                <Button className="rounded-full px-8 shadow-sm" onClick={() => handleCreatePurchaseOrder(lowStockItems)}>
                   <ShoppingCart className="w-4 h-4 mr-2"/>
                   Gerar Ordem de Compra
                 </Button>
@@ -211,7 +218,7 @@ const Stock = () => {
       
       <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="flex flex-col md:flex-row md:items-end justify-between gap-6">
         <div>
-          <h1 className="text-4xl font-extrabold tracking-[-0.05em] font-montserrat text-foreground">Gestão de Inventário</h1>
+          <h1 className="text-2xl font-bold tracking-tight text-foreground">Gestão de Inventário</h1>
           <p className="text-muted-foreground mt-2 text-lg font-medium">Monitorização e controlo de insumos clínicos.</p>
         </div>
         <div className="flex gap-3">
@@ -221,12 +228,12 @@ const Stock = () => {
           </Button>
           <Dialog open={isFormOpen} onOpenChange={(isOpen) => { setIsFormOpen(isOpen); if (!isOpen) setEditingProduct(null); }}>
             <DialogTrigger asChild>
-              <Button className="rounded-full px-8 h-12 shadow-xl shadow-primary/20 hover:scale-[1.02] transition-all">
+              <Button className="rounded-full px-8 h-12 shadow-sm hover:scale-[1.02] transition-all">
                 <Plus className="w-5 h-5 mr-2" />
                 Novo Produto
               </Button>
             </DialogTrigger>
-            <DialogContent className="sm:max-w-[600px] rounded-[2.5rem] border-primary/10">
+            <DialogContent className="sm:max-w-[600px] rounded-2xl border-primary/10">
               <ProductForm 
                   onSave={handleSaveProduct} 
                   onCancel={() => { setIsFormOpen(false); setEditingProduct(null); }} 
@@ -239,17 +246,17 @@ const Stock = () => {
       </motion.div>
       
       <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-        <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.1 }} className="bg-card/40 backdrop-blur-xl border border-border/40 rounded-[2.5rem] p-8 ring-1 ring-primary/5">
-            <h3 className="text-[11px] font-bold uppercase tracking-[0.2em] text-muted-foreground mb-4">Capital em Stock</h3>
-            <p className="text-4xl font-extrabold text-foreground font-montserrat tracking-tighter">€{totalValue.toLocaleString('pt-PT', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</p>
+        <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.1 }} className="bg-card border border-border/40 rounded-2xl p-6 ">
+            <h3 className="text-xs font-bold text-muted-foreground mb-4">Capital em Stock</h3>
+            <p className="text-2xl font-bold text-foreground tracking-tight">€{totalValue.toLocaleString('pt-PT', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</p>
             <div className="mt-4 h-1.5 w-full bg-secondary/50 rounded-full overflow-hidden">
                <div className="h-full bg-primary/40 w-[65%]" />
             </div>
         </motion.div>
 
-        <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.2 }} className="bg-card/40 backdrop-blur-xl border border-border/40 rounded-[2.5rem] p-8 ring-1 ring-primary/5">
-            <h3 className="text-[11px] font-bold uppercase tracking-[0.2em] text-muted-foreground mb-4">SKUs Registados</h3>
-            <p className="text-4xl font-extrabold text-foreground font-montserrat tracking-tighter">{stock.length}</p>
+        <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.2 }} className="bg-card border border-border/40 rounded-2xl p-6 ">
+            <h3 className="text-xs font-bold text-muted-foreground mb-4">SKUs Registados</h3>
+            <p className="text-2xl font-bold text-foreground tracking-tight">{stock.length}</p>
             <div className="mt-4 flex gap-1">
               {[1,2,3,4,5,6].map(i => <div key={i} className="h-1.5 flex-1 bg-primary/20 rounded-full" />)}
             </div>
@@ -259,19 +266,19 @@ const Stock = () => {
           initial={{ opacity: 0, scale: 0.95 }} 
           animate={{ opacity: 1, scale: 1 }} 
           transition={{ delay: 0.3 }} 
-          className={`bg-card/40 backdrop-blur-xl border-2 rounded-[2.5rem] p-8 cursor-pointer transition-all duration-500 hover:scale-[1.02] ${lowStockItems.length > 0 ? 'border-warning/30 ring-4 ring-warning/5 shadow-2xl shadow-warning/10' : 'border-border/40 ring-1 ring-primary/5'}`} 
+          className={`bg-card  border-2 rounded-2xl p-6 cursor-pointer transition-all duration-500 hover:scale-[1.02] ${lowStockItems.length > 0 ? 'border-warning/30 ring-4 ring-warning/5 shadow-sm shadow-warning/10' : 'border-border/40 ring-1 '}`} 
           onClick={() => lowStockItems.length > 0 && setShowLowStock(true)}
         >
-            <h3 className="text-[11px] font-bold uppercase tracking-[0.2em] text-muted-foreground mb-4 flex items-center">
+            <h3 className="text-xs font-bold text-muted-foreground mb-4 flex items-center">
                 <AlertTriangle className={`w-4 h-4 mr-2 ${lowStockItems.length > 0 ? 'text-warning animate-pulse' : ''}`} />
                 Rupturas Críticas
             </h3>
-            <p className={`text-4xl font-extrabold font-montserrat tracking-tighter ${lowStockItems.length > 0 ? 'text-warning' : 'text-foreground'}`}>{lowStockItems.length}</p>
+            <p className={`text-2xl font-bold  tracking-tight ${lowStockItems.length > 0 ? 'text-warning' : 'text-foreground'}`}>{lowStockItems.length}</p>
             <p className="text-xs text-muted-foreground mt-4 font-medium">Itens abaixo do stock de segurança</p>
         </motion.div>
       </div>
 
-      <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }} className="bg-card/30 backdrop-blur-md border border-border/50 rounded-full p-2 pl-6">
+      <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }} className="bg-card/30 border border-border/50 rounded-full p-2 pl-6">
         <div className="flex items-center gap-4">
           <div className="flex-1 relative">
             <Search className="absolute left-0 top-1/2 transform -translate-y-1/2 text-muted-foreground w-5 h-5 pointer-events-none" />
@@ -283,7 +290,7 @@ const Stock = () => {
               className="w-full pl-8 pr-4 py-2 bg-transparent border-none focus:ring-0 text-foreground placeholder:text-muted-foreground/40 text-sm"
             />
           </div>
-          <Button variant="ghost" className="rounded-full px-6 text-muted-foreground hover:text-foreground hover:bg-white/5 font-bold text-xs uppercase tracking-widest">
+          <Button variant="ghost" className="rounded-full px-6 text-muted-foreground hover:text-foreground hover:bg-white/5 font-bold text-xs">
             Exportar CSV
           </Button>
         </div>
@@ -291,47 +298,47 @@ const Stock = () => {
 
       {/* Modal de Detalhes do Produto */}
       <Dialog open={isInfoOpen} onOpenChange={(o) => { setIsInfoOpen(o); if (!o) setSelectedProduct(null); }}>
-        <DialogContent className="sm:max-w-lg rounded-[2.5rem] border-primary/10 p-8 shadow-2xl">
+        <DialogContent className="sm:max-w-lg rounded-2xl border-primary/10 p-6 shadow-sm">
           <DialogHeader>
-            <DialogTitle className="text-2xl font-extrabold font-montserrat">Ficha do Produto</DialogTitle>
+            <DialogTitle className="text-2xl font-bold">Ficha do Produto</DialogTitle>
             <DialogDescription>Análise técnica detalhada e gestão de inventário.</DialogDescription>
           </DialogHeader>
           {selectedProduct && (
             <div className="space-y-8 mt-6">
-              <div className="flex items-center gap-4 bg-secondary/20 p-6 rounded-[2rem] border border-border/30">
+              <div className="flex items-center gap-4 bg-secondary/20 p-6 rounded-xl border border-border/30">
                 <div className="w-16 h-16 bg-primary/10 rounded-2xl flex items-center justify-center">
                   <Package className="w-8 h-8 text-primary" />
                 </div>
                 <div>
-                  <h4 className="text-xl font-bold text-foreground font-montserrat">{selectedProduct.name}</h4>
-                  <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground mt-1">{selectedProduct.category}</p>
+                  <h4 className="text-xl font-bold text-foreground">{selectedProduct.name}</h4>
+                  <p className="text-xs font-bold text-muted-foreground mt-1">{selectedProduct.category}</p>
                 </div>
               </div>
 
               <div className="grid grid-cols-2 gap-8">
                 <div className="space-y-4">
                    <div>
-                    <p className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground mb-1">Fornecedor Principal</p>
+                    <p className="text-xs font-bold text-muted-foreground mb-1">Fornecedor Principal</p>
                     <p className="font-bold text-foreground">{selectedProduct.supplier || '—'}</p>
                   </div>
                   <div>
-                    <p className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground mb-1">Validade Clínica</p>
+                    <p className="text-xs font-bold text-muted-foreground mb-1">Validade Clínica</p>
                     {(() => {
                       const info = getExpiryStatus(selectedProduct.expiry);
-                      return <span className={`px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-widest ${info.bg} ${info.color}`}>{info.text}</span>;
+                      return <span className={`px-3 py-1 rounded-full text-xs font-bold   ${info.bg} ${info.color}`}>{info.text}</span>;
                     })()}
                   </div>
                 </div>
                 <div className="space-y-4">
                   <div>
-                    <p className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground mb-1">Nível de Stock</p>
+                    <p className="text-xs font-bold text-muted-foreground mb-1">Nível de Stock</p>
                     <div className="flex items-center gap-3">
-                      <span className="font-bold font-montserrat text-lg">{selectedProduct.quantity} / {selectedProduct.minStock}</span>
+                      <span className="font-bold text-lg">{selectedProduct.quantity} / {selectedProduct.minStock}</span>
                     </div>
                     <Progress value={(selectedProduct.quantity / (selectedProduct.minStock * 2)) * 100} className="h-2 w-32 mt-2" />
                   </div>
                   <div>
-                    <p className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground mb-1">Lote de Segurança</p>
+                    <p className="text-xs font-bold text-muted-foreground mb-1">Lote de Segurança</p>
                     <code className="text-xs font-bold font-mono bg-black/30 px-2 py-1 rounded-md border border-white/5">{selectedProduct.lot || 'N/A'}</code>
                   </div>
                 </div>
@@ -339,7 +346,7 @@ const Stock = () => {
 
               <div className="flex justify-end gap-3 pt-4">
                 <Button variant="ghost" className="rounded-full px-6" onClick={() => setIsInfoOpen(false)}>Fechar</Button>
-                <Button className="rounded-full px-8 shadow-lg shadow-primary/20" onClick={() => { setIsInfoOpen(false); setEditingProduct(selectedProduct); setIsFormOpen(true); }}>
+                <Button className="rounded-full px-8 shadow-sm" onClick={() => { setIsInfoOpen(false); setEditingProduct(selectedProduct); setIsFormOpen(true); }}>
                   Editar Produto
                 </Button>
               </div>
@@ -348,18 +355,19 @@ const Stock = () => {
         </DialogContent>
       </Dialog>
       
-      <div className="bg-card/20 backdrop-blur-xl border border-border/40 rounded-[2.5rem] overflow-hidden">
+      <div className="bg-card border border-border/40 rounded-2xl overflow-hidden">
         <table className="w-full text-left">
           <thead>
             <tr className="border-b border-border/40 bg-white/5">
-              <th className="p-6 text-[11px] font-bold uppercase tracking-[0.2em] text-muted-foreground">Produto / SKU</th>
-              <th className="p-6 text-[11px] font-bold uppercase tracking-[0.2em] text-muted-foreground">Fornecedor</th>
-              <th className="p-6 text-[11px] font-bold uppercase tracking-[0.2em] text-muted-foreground">Inventário</th>
-              <th className="p-6 text-[11px] font-bold uppercase tracking-[0.2em] text-muted-foreground">Validade</th>
-              <th className="p-6 text-[11px] font-bold uppercase tracking-[0.2em] text-muted-foreground text-right">Ações</th>
+              <th className="p-6 text-xs font-bold text-muted-foreground">Produto / SKU</th>
+              <th className="p-6 text-xs font-bold text-muted-foreground">Fornecedor</th>
+              <th className="p-6 text-xs font-bold text-muted-foreground">Inventário</th>
+              <th className="p-6 text-xs font-bold text-muted-foreground">Validade</th>
+              <th className="p-6 text-xs font-bold text-muted-foreground text-right">Ações</th>
             </tr>
           </thead>
           <tbody>
+            {filteredStock.length === 0 && <tr><td colSpan={5} className="p-6 text-sm text-muted-foreground text-center">{stock.length ? 'Nenhum produto corresponde à pesquisa.' : 'Ainda não há produtos no stock.'}</td></tr>}
             <AnimatePresence mode="popLayout">
               {filteredStock.map((product, index) => {
                   const stockPercentage = (product.quantity / (product.minStock * 2)) * 100;
@@ -380,8 +388,8 @@ const Stock = () => {
                         <Package className="w-5 h-5 text-primary/60 group-hover:text-primary transition-colors" />
                       </div>
                       <div>
-                        <p className="font-bold text-foreground font-montserrat">{product.name}</p>
-                        <p className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground">{product.category}</p>
+                        <p className="font-bold text-foreground">{product.name}</p>
+                        <p className="text-xs font-bold text-muted-foreground">{product.category}</p>
                       </div>
                     </div>
                   </td>
@@ -390,7 +398,7 @@ const Stock = () => {
                   </td>
                   <td className="p-6">
                     <div className="flex items-center gap-4 min-w-[140px]">
-                      <span className={`text-sm font-bold font-montserrat ${product.quantity <= product.minStock ? 'text-warning' : 'text-foreground'}`}>
+                      <span className={`text-sm font-bold  ${product.quantity <= product.minStock ? 'text-warning' : 'text-foreground'}`}>
                         {product.quantity} <span className="text-muted-foreground font-normal">/ {product.minStock}</span>
                       </span>
                       <div className="flex-1 h-1.5 bg-secondary/30 rounded-full overflow-hidden max-w-[100px]">
@@ -403,7 +411,7 @@ const Stock = () => {
                     </div>
                   </td>
                   <td className="p-6">
-                    <span className={`px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-widest ${expiryInfo.bg} ${expiryInfo.color}`}>
+                    <span className={`px-3 py-1 rounded-full text-xs font-bold   ${expiryInfo.bg} ${expiryInfo.color}`}>
                       {expiryInfo.text}
                     </span>
                   </td>

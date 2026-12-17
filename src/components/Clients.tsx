@@ -69,7 +69,7 @@ const Clients = () => {
         className="flex flex-col md:flex-row md:items-end justify-between gap-4"
       >
         <div>
-          <h1 className="text-4xl font-extrabold tracking-[-0.05em] text-foreground font-montserrat">
+          <h1 className="text-2xl font-bold tracking-tight text-foreground">
             Ecossistema de Clientes
           </h1>
           <p className="text-muted-foreground mt-2 text-lg">
@@ -78,12 +78,12 @@ const Clients = () => {
         </div>
         <Dialog open={isFormOpen} onOpenChange={setIsFormOpen}>
           <DialogTrigger asChild>
-             <Button className="rounded-full px-8 h-12 shadow-xl shadow-primary/20 transition-all hover:scale-[1.02] active:scale-[0.98]">
+             <Button className="rounded-full px-8 h-12 shadow-sm transition-all hover:scale-[1.02] active:scale-[0.98]">
                <Plus className="w-5 h-5 mr-2" /> 
                Adicionar Paciente
              </Button>
           </DialogTrigger>
-          <DialogContent className="sm:max-w-[600px] rounded-[2rem] border-primary/10">
+          <DialogContent className="sm:max-w-[600px] rounded-xl border-primary/10">
             <NewClientForm onSave={handleAddClient} onCancel={() => setIsFormOpen(false)} />
           </DialogContent>
         </Dialog>
@@ -94,7 +94,7 @@ const Clients = () => {
         initial={{ opacity: 0, y: 20 }} 
         animate={{ opacity: 1, y: 0 }} 
         transition={{ delay: 0.1 }} 
-        className="bg-card/30 backdrop-blur-md border border-border/50 rounded-full p-2 pl-6 flex flex-col md:flex-row items-center gap-4"
+        className="bg-card/30 border border-border/50 rounded-full p-2 pl-6 flex flex-col md:flex-row items-center gap-4"
       >
         <div className="flex-1 relative w-full">
           <Search className="absolute left-0 top-1/2 transform -translate-y-1/2 text-muted-foreground w-5 h-5 pointer-events-none" />
@@ -153,7 +153,7 @@ const Clients = () => {
                   initial={{ opacity: 0, x: -10 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: index * 0.03 }}
-                  className="bg-card/40 hover:bg-card border border-border/40 rounded-2xl p-4 transition-all duration-400 ease-framer ring-1 ring-primary/5 hover:ring-primary/20 cursor-pointer group flex items-center gap-6"
+                  className="bg-card hover:bg-card border border-border/40 rounded-2xl p-4 transition-all duration-400 ease-framer hover:ring-primary/20 cursor-pointer group flex items-center gap-6"
                   onClick={() => setSelectedClient(client)}
                 >
                   <div className="relative">
@@ -169,7 +169,7 @@ const Clients = () => {
                   </div>
 
                   <div className="hidden md:block w-32">
-                    <p className="text-[11px] uppercase tracking-widest text-muted-foreground font-bold mb-1">Satisfação</p>
+                    <p className="text-xs text-muted-foreground font-bold mb-1">Satisfação</p>
                     <div className="flex items-center gap-0.5">
                       {[...Array(5)].map((_, i) => (
                         <Star key={i} className={`w-3 h-3 ${i < client.satisfaction ? 'text-warning fill-warning' : 'text-muted-foreground'}`} />
@@ -178,12 +178,12 @@ const Clients = () => {
                   </div>
 
                   <div className="hidden lg:block w-40">
-                    <p className="text-[11px] uppercase tracking-widest text-muted-foreground font-bold mb-1">Última Visita</p>
+                    <p className="text-xs text-muted-foreground font-bold mb-1">Última Visita</p>
                     <p className="text-xs font-semibold tabular-nums">{client.lastVisit || 'Sem registo'}</p>
                   </div>
 
                   <div className="flex items-center gap-4">
-                    <span className={`px-4 py-1 rounded-full text-[11px] font-bold uppercase tracking-widest border ${
+                    <span className={`px-4 py-1 rounded-full text-xs font-bold   border ${
                       client.status === 'Ativo' 
                         ? 'bg-success/5 text-success border-success/10' 
                         : 'bg-muted/10 text-muted-foreground border-border/20'
@@ -211,7 +211,7 @@ const Clients = () => {
                   initial={{ opacity: 0, scale: 0.95 }}
                   animate={{ opacity: 1, scale: 1 }}
                   transition={{ delay: index * 0.03 }}
-                  className="bg-card/40 hover:bg-card border border-border/40 rounded-3xl p-6 transition-all duration-400 ease-framer ring-1 ring-primary/5 hover:ring-primary/20 cursor-pointer group relative overflow-hidden"
+                  className="bg-card hover:bg-card border border-border/40 rounded-3xl p-6 transition-all duration-400 ease-framer hover:ring-primary/20 cursor-pointer group relative overflow-hidden"
                   onClick={() => setSelectedClient(client)}
                 >
                   <div className="absolute top-0 right-0 p-4">
@@ -220,7 +220,7 @@ const Clients = () => {
                   
                   <div className="flex flex-col items-center text-center">
                     <div className="relative mb-4">
-                      <img src={client.avatar} className="w-20 h-20 rounded-full object-cover ring-4 ring-background shadow-xl group-hover:scale-105 transition-transform duration-500" alt="" />
+                      <img src={client.avatar} className="w-20 h-20 rounded-full object-cover ring-4 ring-background shadow-sm group-hover:scale-105 transition-transform duration-500" alt="" />
                     </div>
                     
                     <h3 className="text-lg font-bold text-foreground group-hover:text-primary transition-colors leading-tight mb-1">
@@ -230,11 +230,11 @@ const Clients = () => {
                     
                     <div className="grid grid-cols-2 w-full gap-2 mt-2">
                       <div className="bg-secondary/40 rounded-2xl p-3 border border-border/20">
-                        <p className="text-[11px] uppercase tracking-widest text-muted-foreground font-bold mb-1">Nível</p>
+                        <p className="text-xs text-muted-foreground font-bold mb-1">Nível</p>
                         <p className="text-xs font-bold text-primary">{client.loyalty?.level || 'Bronze'}</p>
                       </div>
                       <div className="bg-secondary/40 rounded-2xl p-3 border border-border/20">
-                        <p className="text-[11px] uppercase tracking-widest text-muted-foreground font-bold mb-1">Pontos</p>
+                        <p className="text-xs text-muted-foreground font-bold mb-1">Pontos</p>
                         <p className="text-xs font-bold text-foreground">{client.loyalty?.points || 0}</p>
                       </div>
                     </div>

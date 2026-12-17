@@ -5,6 +5,7 @@ colors:
   primary: "hsl(208 75% 29%)"
   foreground: "hsl(210 40% 18%)"
   background: "hsl(0 0% 98%)"
+  app-background: "hsl(216 24% 94%)"
   card: "hsl(0 0% 100%)"
   secondary: "hsl(210 20% 95%)"
   muted-foreground: "hsl(210 10% 40%)"
@@ -38,8 +39,8 @@ typography:
 rounded:
   control: "9999px"
   item: "0.75rem"
-  card: "2.5rem"
-  panel: "3rem"
+  card: "1rem"
+  panel: "1rem"
 components:
   button-primary:
     backgroundColor: "{colors.primary}"
@@ -62,9 +63,11 @@ O azul `primary` marca ações, seleção e foco. `foreground` é o texto princi
 
 ## Typography
 
-Montserrat nos títulos, Inter no texto. Texto nunca abaixo de 11px. Títulos em cor sólida.
+Montserrat nos títulos, Inter no texto e nos números. Texto nunca abaixo de 11px. Títulos em cor sólida.
 
 ## Layout
+
+Na aplicação, fundo cinza-gelo com cartões brancos; menu agrupado em Clínica, Gestão e Sistema. No dashboard, um indicador e o gráfico principal em azul sólido, agenda do dia e notificações na coluna direita.
 
 Largura máxima de 1440px. Na aplicação, menu lateral fixo a partir de 1024px e menu deslizante abaixo disso. Conteúdo largo (agenda semanal, abas, tabelas) desliza dentro do próprio contentor.
 
@@ -74,7 +77,7 @@ Bordas finas e sombras suaves. A sombra mais forte fica reservada ao que flutua:
 
 ## Shapes
 
-Botões e campos em pílula; cartões muito arredondados.
+Botões e campos em pílula; cartões com cantos de 1rem. Sem contornos nos cartões: a separação vem do fundo e de uma sombra leve.
 
 ## Components
 
@@ -85,5 +88,6 @@ Base em `src/components/ui`. Ícones `lucide-react`.
 - Mostrar o conteúdo por omissão; a animação não pode escondê-lo.
 - Não pôr etiquetas acima dos títulos.
 - Não usar gradiente no texto.
+- Na aplicação, não usar maiúsculas espaçadas nem pesos acima de `bold`.
 - Não mostrar números fixos a clínicas reais; dados de exemplo só no modo demo, identificados.
 - Escrever em português de Portugal.

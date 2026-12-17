@@ -79,41 +79,41 @@ const TreatmentForm = ({ onSave, onCancel, treatment }) => {
   return (
     <form onSubmit={handleSubmit} className="space-y-6">
       <DialogHeader>
-        <DialogTitle className="text-3xl font-extrabold tracking-tight font-montserrat">{treatment ? 'Editar Protocolo' : 'Novo Protocolo'}</DialogTitle>
+        <DialogTitle className="text-2xl font-bold tracking-tight">{treatment ? 'Editar Protocolo' : 'Novo Protocolo'}</DialogTitle>
         <DialogDescription>Configure os parâmetros técnicos e financeiros do tratamento.</DialogDescription>
       </DialogHeader>
       
       <div className="grid gap-6 py-2">
         <div className="space-y-2">
-          <Label className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground ml-4">Nome do Tratamento</Label>
+          <Label className="text-xs font-bold text-muted-foreground ml-4">Nome do Tratamento</Label>
           <Input name="name" value={formData.name} onChange={handleInputChange} required className="rounded-full h-12 bg-secondary/30 border-border/50 px-6 focus:ring-primary/20" />
         </div>
         
         <div className="grid grid-cols-2 gap-4">
           <div className="space-y-2">
-            <Label className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground ml-4">Categoria</Label>
+            <Label className="text-xs font-bold text-muted-foreground ml-4">Categoria</Label>
             <Input name="category" value={formData.category} onChange={handleInputChange} required className="rounded-full h-12 bg-secondary/30 border-border/50 px-6 focus:ring-primary/20" />
           </div>
           <div className="space-y-2">
-            <Label className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground ml-4">Duração</Label>
+            <Label className="text-xs font-bold text-muted-foreground ml-4">Duração</Label>
             <Input name="duration" value={formData.duration} onChange={handleInputChange} required placeholder="Ex: 60 min" className="rounded-full h-12 bg-secondary/30 border-border/50 px-6 focus:ring-primary/20" />
           </div>
         </div>
 
         <div className="space-y-2">
-          <Label className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground ml-4">Preço (€)</Label>
+          <Label className="text-xs font-bold text-muted-foreground ml-4">Preço (€)</Label>
           <Input type="number" name="price" value={formData.price} onChange={handleInputChange} required className="rounded-full h-12 bg-secondary/30 border-border/50 px-6 focus:ring-primary/20" />
         </div>
 
         <div className="space-y-2">
-          <Label className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground ml-4">Descrição Clínica</Label>
+          <Label className="text-xs font-bold text-muted-foreground ml-4">Descrição Clínica</Label>
           <Textarea name="description" value={formData.description} onChange={handleInputChange} rows={3} className="rounded-3xl bg-secondary/30 border-border/50 p-6 focus:ring-primary/20" />
         </div>
       </div>
 
       <DialogFooter className="gap-2">
         <Button type="button" variant="ghost" onClick={onCancel} className="rounded-full px-8 h-12">Cancelar</Button>
-        <Button type="submit" className="rounded-full px-8 h-12 shadow-lg shadow-primary/20">
+        <Button type="submit" className="rounded-full px-8 h-12 shadow-sm">
           <Save className="mr-2 h-4 w-4"/> Guardar Tratamento
         </Button>
       </DialogFooter>
@@ -190,7 +190,7 @@ const Treatments = () => {
         className="flex flex-col md:flex-row md:items-end justify-between gap-6"
       >
         <div>
-          <h1 className="text-4xl font-extrabold tracking-[-0.05em] font-montserrat text-foreground">
+          <h1 className="text-2xl font-bold tracking-tight text-foreground">
             Catálogo de Tratamentos
           </h1>
           <p className="text-muted-foreground mt-2 text-lg">
@@ -199,12 +199,12 @@ const Treatments = () => {
         </div>
         <Dialog open={isFormOpen} onOpenChange={(isOpen) => { setIsFormOpen(isOpen); if (!isOpen) setEditingTreatment(null); }}>
           <DialogTrigger asChild>
-            <Button className="rounded-full px-8 h-12 shadow-xl shadow-primary/20 hover:scale-[1.02] transition-all">
+            <Button className="rounded-full px-8 h-12 shadow-sm hover:scale-[1.02] transition-all">
               <Plus className="w-5 h-5 mr-2" />
               Novo Tratamento
             </Button>
           </DialogTrigger>
-          <DialogContent className="sm:max-w-[600px] rounded-[2.5rem] border-primary/10">
+          <DialogContent className="sm:max-w-[600px] rounded-2xl border-primary/10">
             <TreatmentForm onSave={handleSaveTreatment} onCancel={() => { setIsFormOpen(false); setEditingTreatment(null); }} treatment={editingTreatment} />
           </DialogContent>
         </Dialog>
@@ -214,7 +214,7 @@ const Treatments = () => {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.1 }}
-        className="bg-card/30 backdrop-blur-md border border-border/50 rounded-full p-2 pl-6 flex flex-col md:flex-row items-center gap-4"
+        className="bg-card/30 border border-border/50 rounded-full p-2 pl-6 flex flex-col md:flex-row items-center gap-4"
       >
         <div className="flex-1 relative w-full">
           <Search className="absolute left-0 top-1/2 transform -translate-y-1/2 text-muted-foreground w-5 h-5 pointer-events-none" />
@@ -234,14 +234,14 @@ const Treatments = () => {
               Filtros Avançados
             </Button>
           </DialogTrigger>
-          <DialogContent className="sm:max-w-[500px] rounded-[2.5rem] p-8 border-primary/10 shadow-2xl">
+          <DialogContent className="sm:max-w-[500px] rounded-2xl p-6 border-primary/10 shadow-sm">
             <DialogHeader>
-              <DialogTitle className="text-2xl font-extrabold font-montserrat">Filtros de Catálogo</DialogTitle>
+              <DialogTitle className="text-2xl font-bold">Filtros de Catálogo</DialogTitle>
               <DialogDescription>Refine a visualização dos tratamentos disponíveis.</DialogDescription>
             </DialogHeader>
             <div className="grid gap-6 py-6">
               <div className="space-y-3">
-                <Label className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground ml-4">Categorias</Label>
+                <Label className="text-xs font-bold text-muted-foreground ml-4">Categorias</Label>
                 <div className="flex flex-wrap gap-2 px-2">
                   {categoriesAll.map(cat => (
                     <Button 
@@ -263,22 +263,22 @@ const Treatments = () => {
 
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-2">
-                  <Label className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground ml-4">Preço Mín (€)</Label>
+                  <Label className="text-xs font-bold text-muted-foreground ml-4">Preço Mín (€)</Label>
                   <Input type="number" value={priceMin} onChange={(e) => setPriceMin(e.target.value)} className="rounded-full h-10 bg-secondary/30 border-border/40" />
                 </div>
                 <div className="space-y-2">
-                  <Label className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground ml-4">Preço Máx (€)</Label>
+                  <Label className="text-xs font-bold text-muted-foreground ml-4">Preço Máx (€)</Label>
                   <Input type="number" value={priceMax} onChange={(e) => setPriceMax(e.target.value)} className="rounded-full h-10 bg-secondary/30 border-border/40" />
                 </div>
               </div>
 
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-2">
-                  <Label className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground ml-4">Dur. Mín (min)</Label>
+                  <Label className="text-xs font-bold text-muted-foreground ml-4">Dur. Mín (min)</Label>
                   <Input type="number" value={durationMin} onChange={(e) => setDurationMin(e.target.value)} className="rounded-full h-10 bg-secondary/30 border-border/40" />
                 </div>
                 <div className="space-y-2">
-                  <Label className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground ml-4">Dur. Máx (min)</Label>
+                  <Label className="text-xs font-bold text-muted-foreground ml-4">Dur. Máx (min)</Label>
                   <Input type="number" value={durationMax} onChange={(e) => setDurationMax(e.target.value)} className="rounded-full h-10 bg-secondary/30 border-border/40" />
                 </div>
               </div>
@@ -301,12 +301,12 @@ const Treatments = () => {
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
               transition={{ delay: index * 0.05, duration: 0.4, ease: [0.23, 1, 0.32, 1] }}
-              className="bg-card/40 backdrop-blur-xl border border-border/40 rounded-[2.5rem] p-8 transition-all duration-400 ease-framer ring-1 ring-primary/5 hover:ring-primary/20 group relative overflow-hidden flex flex-col"
+              className="bg-card border border-border/40 rounded-2xl p-6 transition-all duration-400 ease-framer hover:ring-primary/20 group relative overflow-hidden flex flex-col"
             >
               <div className="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-full blur-2xl -mr-16 -mt-16 group-hover:bg-primary/10 transition-colors" />
               
               <div className="flex items-start justify-between mb-6 relative">
-                <div className="w-14 h-14 bg-primary/10 rounded-2xl flex items-center justify-center group-hover:scale-110 transition-transform duration-500">
+                <div className="w-14 h-11 bg-primary/10 rounded-2xl flex items-center justify-center group-hover:scale-110 transition-transform duration-500">
                   <Sparkles className="w-7 h-7 text-primary" />
                 </div>
                 
@@ -326,9 +326,9 @@ const Treatments = () => {
                         <Trash2 className="w-4 h-4" />
                       </Button>
                     </DialogTrigger>
-                    <DialogContent className="rounded-[2rem] border-destructive/20">
+                    <DialogContent className="rounded-xl border-destructive/20">
                       <DialogHeader>
-                        <DialogTitle className="text-2xl font-bold font-montserrat">Eliminar Tratamento</DialogTitle>
+                        <DialogTitle className="text-2xl font-bold">Eliminar Tratamento</DialogTitle>
                         <DialogDescription>
                           Deseja remover "{treatment.name}" do catálogo? Esta ação não pode ser desfeita.
                         </DialogDescription>
@@ -343,10 +343,10 @@ const Treatments = () => {
               </div>
 
               <div className="flex-grow">
-                <h3 className="text-2xl font-extrabold text-foreground group-hover:text-primary transition-colors font-montserrat tracking-tight mb-1">
+                <h3 className="text-2xl font-bold text-foreground group-hover:text-primary transition-colors tracking-tight mb-1">
                   {treatment.name}
                 </h3>
-                <span className="px-3 py-1 rounded-full bg-secondary/50 border border-border/20 text-[11px] font-bold uppercase tracking-widest text-muted-foreground inline-block mb-4">
+                <span className="px-3 py-1 rounded-full bg-secondary/50 border border-border/20 text-xs font-bold text-muted-foreground inline-block mb-4">
                   {treatment.category}
                 </span>
                 <p className="text-sm text-muted-foreground leading-relaxed mb-8">
@@ -356,15 +356,15 @@ const Treatments = () => {
               
               <div className="grid grid-cols-2 gap-4 border-t border-border/20 pt-6 mt-auto">
                 <div>
-                  <p className="text-[11px] uppercase tracking-widest text-muted-foreground font-bold mb-1">Duração</p>
-                  <p className="text-lg font-bold font-montserrat tracking-tight flex items-center gap-2">
+                  <p className="text-xs text-muted-foreground font-bold mb-1">Duração</p>
+                  <p className="text-lg font-bold tracking-tight flex items-center gap-2">
                     <Clock className="w-4 h-4 text-primary/60" />
                     {treatment.duration}
                   </p>
                 </div>
                 <div className="text-right">
-                  <p className="text-[11px] uppercase tracking-widest text-muted-foreground font-bold mb-1">Valor Médio</p>
-                  <p className="text-2xl font-extrabold text-primary font-montserrat tracking-tighter">
+                  <p className="text-xs text-muted-foreground font-bold mb-1">Valor Médio</p>
+                  <p className="text-2xl font-bold text-primary tracking-tight">
                     €{treatment.price}
                   </p>
                 </div>
@@ -378,7 +378,7 @@ const Treatments = () => {
         <motion.div
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
-          className="flex flex-col items-center justify-center py-24 text-center bg-card/10 border border-dashed border-border/40 rounded-[2.5rem]"
+          className="flex flex-col items-center justify-center py-24 text-center bg-card/10 border border-dashed border-border/40 rounded-2xl"
         >
           <div className="w-20 h-20 bg-secondary/50 rounded-full flex items-center justify-center mb-6">
             <Sparkles className="w-10 h-10 text-muted-foreground" />

@@ -1,3 +1,4 @@
+import { useApp } from '@/lib/context/AppContext';
 import React, { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
@@ -50,10 +51,10 @@ const SignaturePad = ({ onSave }) => {
     return (
         <div className="space-y-6">
             <DialogHeader>
-                <DialogTitle className="text-2xl font-extrabold font-montserrat">Assinatura Digital</DialogTitle>
+                <DialogTitle className="text-2xl font-bold">Assinatura Digital</DialogTitle>
                 <DialogDescription>Por favor, utilize o rato ou ecrã tátil para assinar.</DialogDescription>
             </DialogHeader>
-            <div className="border-2 border-dashed border-primary/20 bg-black/20 rounded-[2rem] overflow-hidden">
+            <div className="border-2 border-dashed border-primary/20 bg-black/20 rounded-xl overflow-hidden">
                 <SignatureCanvas
                     ref={sigCanvas}
                     penColor='hsl(var(--primary))'
@@ -63,7 +64,7 @@ const SignaturePad = ({ onSave }) => {
             <DialogFooter className="gap-2">
                 <Button variant="ghost" onClick={clear} className="rounded-full px-6">Limpar</Button>
                 <DialogClose asChild>
-                    <Button onClick={save} className="rounded-full px-8 shadow-lg shadow-primary/20"><FileSignature className="w-4 h-4 mr-2" /> Guardar</Button>
+                    <Button onClick={save} className="rounded-full px-8 shadow-sm"><FileSignature className="w-4 h-4 mr-2" /> Guardar</Button>
                 </DialogClose>
             </DialogFooter>
         </div>
@@ -80,23 +81,23 @@ const FormTemplateDialog = ({ template, onSave, onClose }) => {
     };
 
     return (
-        <DialogContent className="rounded-[2.5rem] border-primary/10">
+        <DialogContent className="rounded-2xl border-primary/10">
             <DialogHeader>
-                <DialogTitle className="text-2xl font-extrabold font-montserrat">{template ? 'Editar Modelo' : 'Novo Modelo'}</DialogTitle>
+                <DialogTitle className="text-2xl font-bold">{template ? 'Editar Modelo' : 'Novo Modelo'}</DialogTitle>
                 <DialogDescription>Defina a estrutura base do seu formulário digital.</DialogDescription>
             </DialogHeader>
             <form onSubmit={handleSubmit} className="space-y-6 py-4">
                 <div className="space-y-2">
-                    <Label className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground ml-4">Nome do Documento</Label>
+                    <Label className="text-xs font-bold text-muted-foreground ml-4">Nome do Documento</Label>
                     <Input value={name} onChange={e => setName(e.target.value)} required className="rounded-full h-12 bg-secondary/30" />
                 </div>
                 <div className="space-y-2">
-                    <Label className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground ml-4">Categoria Clínica</Label>
+                    <Label className="text-xs font-bold text-muted-foreground ml-4">Categoria Clínica</Label>
                     <Input value={category} onChange={e => setCategory(e.target.value)} required className="rounded-full h-12 bg-secondary/30" />
                 </div>
                 <DialogFooter>
                     <Button type="button" variant="ghost" onClick={onClose} className="rounded-full px-6">Cancelar</Button>
-                    <Button type="submit" className="rounded-full px-10 shadow-lg">Criar Modelo</Button>
+                    <Button type="submit" className="rounded-full px-6 shadow-sm">Criar Modelo</Button>
                 </DialogFooter>
             </form>
         </DialogContent>
@@ -105,9 +106,11 @@ const FormTemplateDialog = ({ template, onSave, onClose }) => {
 
 const Forms = () => {
   const { toast } = useToast();
+  const { user } = useApp();
+  const isDemo = user?.role === 'demo';
   const [signature, setSignature] = useState(null);
-  const [formTemplates, setFormTemplates] = useState(initialFormTemplatesData);
-  const [sentForms, setSentForms] = useState(initialSentFormsData);
+  const [formTemplates, setFormTemplates] = useState(isDemo ? initialFormTemplatesData : []);
+  const [sentForms, setSentForms] = useState(isDemo ? initialSentFormsData : []);
   const [isTemplateDialogOpen, setIsTemplateDialogOpen] = useState(false);
   const [editingTemplate, setEditingTemplate] = useState(null);
   const [isViewDialogOpen, setIsViewDialogOpen] = useState(false);
@@ -125,6 +128,10 @@ const Forms = () => {
   };
 
   const handleSendForm = (template) => {
+    if (!isDemo) {
+        toast({ title: 'Envio ainda não disponível', description: 'O envio de formulários a pacientes está em preparação.' });
+        return;
+    }
     const clientName = "Juliana Costa";
     const newSentForm = {
         id: Date.now(),
@@ -144,18 +151,18 @@ const Forms = () => {
   };
 
   return (
-    <div className="space-y-10 pb-12">
+    <div className="space-y-6 pb-12">
       <motion.div 
         initial={{ opacity: 0, y: 20 }} 
         animate={{ opacity: 1, y: 0 }}
         className="flex flex-col md:flex-row md:items-end justify-between gap-6"
       >
         <div>
-          <h1 className="text-4xl font-extrabold tracking-[-0.05em] font-montserrat text-foreground">Documentação Digital</h1>
+          <h1 className="text-2xl font-bold tracking-tight text-foreground">Documentação Digital</h1>
           <p className="text-muted-foreground mt-2 text-lg font-medium">Gestão de consentimentos e prontuários eletrónicos.</p>
         </div>
         
-        <Button onClick={() => setIsTemplateDialogOpen(true)} className="rounded-full h-12 px-8 shadow-xl shadow-primary/20 gap-2">
+        <Button onClick={() => setIsTemplateDialogOpen(true)} className="rounded-full h-12 px-8 shadow-sm gap-2">
           <Plus className="w-4 h-4" />
           Novo Modelo
         </Button>
@@ -166,19 +173,20 @@ const Forms = () => {
       </Dialog>
       
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        {formTemplates.length === 0 && <p className="text-sm text-muted-foreground col-span-full">Ainda não há modelos. Use “Novo Modelo” para criar o primeiro.</p>}
         {formTemplates.map((template, index) => (
           <motion.div
             key={template.id}
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ delay: index * 0.1 }}
-            className="bg-card/40 backdrop-blur-xl border border-border/40 rounded-[2.5rem] p-8 ring-1 ring-primary/5 group hover:border-primary/20 transition-all duration-500"
+            className="bg-card border border-border/40 rounded-2xl p-6 group hover:border-primary/20 transition-all duration-500"
           >
-            <div className="w-14 h-14 bg-primary/10 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+            <div className="w-14 h-11 bg-primary/10 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
               <template.icon className="w-7 h-7 text-primary" />
             </div>
-            <h3 className="text-lg font-bold text-foreground font-montserrat leading-tight mb-1">{template.name}</h3>
-            <p className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground">{template.category}</p>
+            <h3 className="text-lg font-bold text-foreground leading-tight mb-1">{template.name}</h3>
+            <p className="text-xs font-bold text-muted-foreground">{template.category}</p>
             
             <div className="mt-8 flex items-center justify-between">
                <div className="flex gap-1">
@@ -189,7 +197,7 @@ const Forms = () => {
                     <Trash2 className="w-4 h-4" />
                   </Button>
                </div>
-               <Button size="sm" onClick={() => handleSendForm(template)} className="rounded-full px-6 h-9 shadow-lg shadow-primary/10 gap-2">
+               <Button size="sm" onClick={() => handleSendForm(template)} className="rounded-full px-6 h-9 shadow-sm gap-2">
                   <Send className="w-3 h-3" />
                   Enviar
                </Button>
@@ -203,10 +211,10 @@ const Forms = () => {
           initial={{ opacity: 0, y: 20 }} 
           animate={{ opacity: 1, y: 0 }} 
           transition={{ delay: 0.4 }}
-          className="lg:col-span-2 bg-card/20 backdrop-blur-xl border border-border/40 rounded-[3rem] p-10 ring-1 ring-primary/5"
+          className="lg:col-span-2 bg-card border border-border/40 rounded-2xl p-6 "
         >
           <div className="flex items-center justify-between mb-8">
-            <h3 className="text-2xl font-extrabold text-foreground font-montserrat tracking-tight">Fluxo de Envio</h3>
+            <h3 className="text-2xl font-bold text-foreground tracking-tight">Fluxo de Envio</h3>
              <div className="flex gap-2">
                 <Button variant="ghost" size="icon" className="rounded-full h-10 w-10 bg-white/5">
                   <Search className="w-4 h-4" />
@@ -221,13 +229,14 @@ const Forms = () => {
             <table className="w-full text-left">
               <thead>
                 <tr className="border-b border-border/40 bg-white/5">
-                  <th className="p-6 text-[11px] font-bold uppercase tracking-[0.2em] text-muted-foreground">Documento / Paciente</th>
-                  <th className="p-6 text-[11px] font-bold uppercase tracking-[0.2em] text-muted-foreground">Estado</th>
-                  <th className="p-6 text-[11px] font-bold uppercase tracking-[0.2em] text-muted-foreground">Data</th>
-                  <th className="p-6 text-[11px] font-bold uppercase tracking-[0.2em] text-muted-foreground text-right">Ações</th>
+                  <th className="p-6 text-xs font-bold text-muted-foreground">Documento / Paciente</th>
+                  <th className="p-6 text-xs font-bold text-muted-foreground">Estado</th>
+                  <th className="p-6 text-xs font-bold text-muted-foreground">Data</th>
+                  <th className="p-6 text-xs font-bold text-muted-foreground text-right">Ações</th>
                 </tr>
               </thead>
               <tbody>
+                {sentForms.length === 0 && <tr><td colSpan={4} className="p-6 text-sm text-muted-foreground text-center">Ainda não há envios.</td></tr>}
                 <AnimatePresence mode="popLayout">
                   {sentForms.map((form, index) => (
                     <motion.tr 
@@ -240,12 +249,12 @@ const Forms = () => {
                     >
                       <td className="p-6">
                         <div>
-                          <p className="font-bold text-foreground font-montserrat">{form.formName}</p>
-                          <p className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground">{form.clientName}</p>
+                          <p className="font-bold text-foreground">{form.formName}</p>
+                          <p className="text-xs font-bold text-muted-foreground">{form.clientName}</p>
                         </div>
                       </td>
                       <td className="p-6">
-                        <span className={`px-4 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-widest border ${form.status === 'Preenchido' ? 'bg-emerald-500/10 text-emerald-500 border-emerald-500/20' : 'bg-amber-500/10 text-amber-500 border-amber-500/20'}`}>
+                        <span className={`px-4 py-1.5 rounded-full text-xs font-bold   border ${form.status === 'Preenchido' ? 'bg-emerald-500/10 text-emerald-500 border-emerald-500/20' : 'bg-amber-500/10 text-amber-500 border-amber-500/20'}`}>
                           {form.status}
                         </span>
                       </td>
@@ -260,15 +269,15 @@ const Forms = () => {
                             <DropdownMenuContent align="end" className="rounded-2xl p-2 border-primary/10">
                                <DropdownMenuItem className="rounded-xl p-3 gap-3">
                                   <Eye className="w-4 h-4 text-primary" />
-                                  <span className="font-bold text-xs uppercase tracking-widest">Visualizar</span>
+                                  <span className="font-bold text-xs">Visualizar</span>
                                </DropdownMenuItem>
                                <DropdownMenuItem className="rounded-xl p-3 gap-3">
                                   <Download className="w-4 h-4 text-primary" />
-                                  <span className="font-bold text-xs uppercase tracking-widest">Exportar PDF</span>
+                                  <span className="font-bold text-xs">Exportar PDF</span>
                                </DropdownMenuItem>
                                <DropdownMenuItem className="rounded-xl p-3 gap-3">
                                   <Share2 className="w-4 h-4 text-primary" />
-                                  <span className="font-bold text-xs uppercase tracking-widest">Reenviar Link</span>
+                                  <span className="font-bold text-xs">Reenviar Link</span>
                                </DropdownMenuItem>
                             </DropdownMenuContent>
                          </DropdownMenu>
@@ -285,20 +294,20 @@ const Forms = () => {
           initial={{ opacity: 0, y: 20 }} 
           animate={{ opacity: 1, y: 0 }} 
           transition={{ delay: 0.5 }}
-          className="bg-card/40 backdrop-blur-xl border border-border/40 rounded-[3rem] p-10 ring-1 ring-primary/5 flex flex-col"
+          className="bg-card border border-border/40 rounded-2xl p-6 flex flex-col"
         >
           <div className="mb-8">
-            <h3 className="text-2xl font-extrabold text-foreground font-montserrat tracking-tight flex items-center gap-3">
+            <h3 className="text-2xl font-bold text-foreground tracking-tight flex items-center gap-3">
               <FileSignature className="w-6 h-6 text-primary" />
               Assinatura Digital
             </h3>
             <p className="text-sm text-muted-foreground mt-1">Validação de documentos em tempo real.</p>
           </div>
           
-          <div className="flex-1 flex flex-col items-center justify-center p-8 border-2 border-dashed border-border/40 rounded-[2.5rem] bg-secondary/10">
+          <div className="flex-1 flex flex-col items-center justify-center p-6 border-2 border-dashed border-border/40 rounded-2xl bg-secondary/10">
             {signature ? (
               <div className="relative group">
-                <img src={signature} alt="Assinatura" className="h-24 bg-white rounded-xl shadow-lg ring-4 ring-primary/5 p-2" />
+                <img src={signature} alt="Assinatura" className="h-24 bg-white rounded-xl shadow-sm ring-4 p-2" />
                 <Button variant="destructive" size="icon" className="absolute -top-3 -right-3 rounded-full opacity-0 group-hover:opacity-100 transition-opacity" onClick={() => setSignature(null)}>
                   <Trash2 className="w-4 h-4" />
                 </Button>
@@ -311,9 +320,9 @@ const Forms = () => {
                 <p className="text-sm text-muted-foreground font-medium">Nenhuma assinatura capturada.</p>
                 <Dialog>
                   <DialogTrigger asChild>
-                    <Button className="rounded-full px-8 h-12 shadow-lg shadow-primary/10">Iniciar Captura</Button>
+                    <Button className="rounded-full px-8 h-12 shadow-sm">Iniciar Captura</Button>
                   </DialogTrigger>
-                  <DialogContent className="rounded-[3rem] border-primary/10 p-10">
+                  <DialogContent className="rounded-2xl border-primary/10 p-6">
                     <SignaturePad onSave={handleSaveSignature}/>
                   </DialogContent>
                 </Dialog>
@@ -321,12 +330,12 @@ const Forms = () => {
             )}
           </div>
           
-          <div className="mt-8 p-6 bg-primary/5 rounded-[2rem] border border-primary/10">
+          <div className="mt-8 p-6 bg-primary/5 rounded-xl border border-primary/10">
              <div className="flex items-center gap-3 mb-2">
                 <CheckCircle className="w-4 h-4 text-primary" />
-                <p className="text-xs font-bold uppercase tracking-widest text-primary">Conformidade Legal</p>
+                <p className="text-xs font-bold text-primary">Conformidade Legal</p>
              </div>
-             <p className="text-[11px] text-muted-foreground leading-relaxed">
+             <p className="text-xs text-muted-foreground leading-relaxed">
                As assinaturas capturadas neste módulo possuem validade jurídica em conformidade com o Regulamento (UE) nº 910/2014.
              </p>
           </div>

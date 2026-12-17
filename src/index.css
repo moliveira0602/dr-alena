@@ -75,6 +75,10 @@
 }
 
 @layer base {
+  /* Aplicação autenticada: fundo cinza-gelo para os cartões brancos se destacarem */
+  .app-shell {
+    --background: 216 24% 94%;
+  }
   * {
     @apply border-border;
   }
@@ -146,11 +150,11 @@
 }
 
 .card-hover:hover {
-  @apply transform -translate-y-1.5 shadow-[0_20px_40px_rgba(0,0,0,0.3)] border-primary/30 ring-1 ring-primary/20;
+  @apply shadow-md border-primary/30;
 }
 
 .metric-card {
-  @apply bg-card border border-border/50 rounded-[2.5rem] shadow-sm ring-1 ring-primary/5;
+  @apply bg-card rounded-2xl shadow-sm;
 }
 
 .frosted-glass {

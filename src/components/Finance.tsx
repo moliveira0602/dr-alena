@@ -38,7 +38,8 @@ const statusStyles = {
 
 const Finance = () => {
   const { toast } = useToast();
-  const { transactions, addTransaction } = useApp();
+  const { transactions, addTransaction, user } = useApp();
+  const isDemo = user?.role === 'demo';
   const [activeTab, setActiveTab] = useState('overview');
   const [filter, setFilter] = useState('all');
   
@@ -89,21 +90,21 @@ const Finance = () => {
     <motion.div 
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
-      className="bg-card/40 backdrop-blur-xl border border-border/40 rounded-[2.5rem] p-8 group hover:border-primary/20 transition-all duration-500 ring-1 ring-primary/5"
+      className="bg-card border border-border/40 rounded-2xl p-6 group hover:border-primary/20 transition-all duration-500 "
     >
       <div className="flex justify-between items-start mb-4">
         <div className="w-12 h-12 bg-primary/10 rounded-2xl flex items-center justify-center group-hover:scale-110 transition-transform">
           <Icon className="w-6 h-6 text-primary" />
         </div>
         {change && (
-          <div className={`flex items-center gap-1 px-2 py-1 rounded-full text-[11px] font-bold ${isNegative ? 'bg-rose-500/10 text-rose-500' : 'bg-emerald-500/10 text-emerald-500'}`}>
+          <div className={`flex items-center gap-1 px-2 py-1 rounded-full text-xs font-bold ${isNegative ? 'bg-rose-500/10 text-rose-500' : 'bg-emerald-500/10 text-emerald-500'}`}>
             {isNegative ? <ArrowDownRight className="w-3 h-3" /> : <ArrowUpRight className="w-3 h-3" />}
             {change}
           </div>
         )}
       </div>
-      <h3 className="text-[11px] font-bold uppercase tracking-[0.2em] text-muted-foreground mb-1">{title}</h3>
-      <p className="text-3xl font-extrabold text-foreground font-montserrat tracking-tighter">{value}</p>
+      <h3 className="text-xs font-bold text-muted-foreground mb-1">{title}</h3>
+      <p className="text-2xl font-bold text-foreground tracking-tight">{value}</p>
     </motion.div>
   );
 
@@ -132,26 +133,26 @@ const Finance = () => {
     return (
       <div className="space-y-8">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <KpiCard title="Receita Bruta" value={`€${totals.income.toLocaleString()}`} change="+12%" icon={TrendingUp} />
-          <KpiCard title="Lucro Líquido" value={`€${totals.profit.toLocaleString()}`} change="+8%" icon={DollarSign} />
+          <KpiCard title="Receita Bruta" value={`€${totals.income.toLocaleString()}`} change={isDemo ? "+12%" : undefined} icon={TrendingUp} />
+          <KpiCard title="Lucro Líquido" value={`€${totals.profit.toLocaleString()}`} change={isDemo ? "+8%" : undefined} icon={DollarSign} />
           <KpiCard title="Faturação Pendente" value={`€${totals.pending.toLocaleString()}`} isNegative icon={Clock} />
         </div>
         
         <div className="grid grid-cols-1 gap-6">
-          <div className="bg-card/40 backdrop-blur-xl border border-border/40 rounded-[2.5rem] p-8 ring-1 ring-primary/5">
+          <div className="bg-card border border-border/40 rounded-2xl p-6 ">
             <div className="flex items-center justify-between mb-8">
               <div>
-                <h3 className="text-xl font-extrabold font-montserrat text-foreground">Fluxo de Caixa</h3>
+                <h3 className="text-xl font-bold text-foreground">Fluxo de Caixa</h3>
                 <p className="text-sm text-muted-foreground">Comparativo mensal entre receitas e despesas.</p>
               </div>
               <div className="flex gap-4">
                 <div className="flex items-center gap-2">
                   <div className="w-3 h-3 rounded-full bg-primary" />
-                  <span className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground">Receita</span>
+                  <span className="text-xs font-bold text-muted-foreground">Receita</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <div className="w-3 h-3 rounded-full bg-primary/30" />
-                  <span className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground">Despesa</span>
+                  <span className="text-xs font-bold text-muted-foreground">Despesa</span>
                 </div>
               </div>
             </div>
@@ -193,7 +194,7 @@ const Finance = () => {
                   variant={filter === f ? 'secondary' : 'ghost'} 
                   size="sm"
                   onClick={() => setFilter(f)}
-                  className={`rounded-full px-6 text-[11px] font-bold uppercase tracking-widest ${filter === f ? 'bg-primary/20 text-primary hover:bg-primary/30' : 'text-muted-foreground'}`}
+                  className={`rounded-full px-6 text-xs font-bold   ${filter === f ? 'bg-primary/20 text-primary hover:bg-primary/30' : 'text-muted-foreground'}`}
                 >
                   {f === 'all' ? 'Todas' : f === 'paid' ? 'Pagas' : f === 'pending' ? 'Pendentes' : 'Canceladas'}
                 </Button>
@@ -202,21 +203,21 @@ const Finance = () => {
           <Button onClick={() => {
             setNewTransaction(prev => ({ ...prev, type }));
             setIsExpenseModalOpen(true);
-          }} className="rounded-full px-8 h-12 shadow-xl shadow-primary/20">
+          }} className="rounded-full px-8 h-12 shadow-sm">
             <Plus className="w-4 h-4 mr-2" />
             Nova {type === 'income' ? 'Receita' : 'Despesa'}
           </Button>
         </div>
 
-        <div className="bg-card/20 backdrop-blur-xl border border-border/40 rounded-[2.5rem] overflow-hidden">
+        <div className="bg-card border border-border/40 rounded-2xl overflow-hidden">
           <table className="w-full text-left">
             <thead>
               <tr className="border-b border-border/40 bg-white/5">
-                <th className="p-6 text-[11px] font-bold uppercase tracking-[0.2em] text-muted-foreground">Descrição / Categoria</th>
-                <th className="p-6 text-[11px] font-bold uppercase tracking-[0.2em] text-muted-foreground">Valor</th>
-                <th className="p-6 text-[11px] font-bold uppercase tracking-[0.2em] text-muted-foreground">Data</th>
-                <th className="p-6 text-[11px] font-bold uppercase tracking-[0.2em] text-muted-foreground text-center">Estado</th>
-                <th className="p-6 text-[11px] font-bold uppercase tracking-[0.2em] text-muted-foreground text-right">Ações</th>
+                <th className="p-6 text-xs font-bold text-muted-foreground">Descrição / Categoria</th>
+                <th className="p-6 text-xs font-bold text-muted-foreground">Valor</th>
+                <th className="p-6 text-xs font-bold text-muted-foreground">Data</th>
+                <th className="p-6 text-xs font-bold text-muted-foreground text-center">Estado</th>
+                <th className="p-6 text-xs font-bold text-muted-foreground text-right">Ações</th>
               </tr>
             </thead>
             <tbody>
@@ -232,12 +233,12 @@ const Finance = () => {
                   >
                     <td className="p-6">
                       <div>
-                        <p className="font-bold text-foreground font-montserrat">{t.description}</p>
-                        <p className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground">{t.category}</p>
+                        <p className="font-bold text-foreground">{t.description}</p>
+                        <p className="text-xs font-bold text-muted-foreground">{t.category}</p>
                       </div>
                     </td>
                     <td className="p-6">
-                      <p className="text-lg font-extrabold text-foreground font-montserrat">€{t.amount.toFixed(2)}</p>
+                      <p className="text-lg font-bold text-foreground">€{t.amount.toFixed(2)}</p>
                     </td>
                     <td className="p-6">
                       <div className="flex items-center gap-2 text-sm text-muted-foreground font-medium">
@@ -246,7 +247,7 @@ const Finance = () => {
                       </div>
                     </td>
                     <td className="p-6 text-center">
-                      <span className={`px-4 py-1.5 text-[11px] font-bold uppercase tracking-widest rounded-full border ${statusStyles[t.status]}`}>
+                      <span className={`px-4 py-1.5 text-xs font-bold   rounded-full border ${statusStyles[t.status]}`}>
                         {t.status === 'paid' ? 'Liquidado' : t.status === 'pending' ? 'Pendente' : 'Cancelado'}
                       </span>
                     </td>
@@ -260,7 +261,7 @@ const Finance = () => {
                         <DropdownMenuContent align="end" className="rounded-2xl p-2 border-primary/10">
                           <DropdownMenuItem className="rounded-xl p-3 gap-3">
                             <Printer className="w-4 h-4 text-primary" />
-                            <span className="font-bold text-xs uppercase tracking-widest">Recibo</span>
+                            <span className="font-bold text-xs">Recibo</span>
                           </DropdownMenuItem>
                         </DropdownMenuContent>
                       </DropdownMenu>
@@ -276,23 +277,23 @@ const Finance = () => {
   };
 
   return (
-    <div className="space-y-10 pb-12">
+    <div className="space-y-6 pb-12">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         className="flex flex-col md:flex-row md:items-end justify-between gap-6"
       >
         <div>
-          <h1 className="text-4xl font-extrabold tracking-[-0.05em] font-montserrat text-foreground">Gestão Financeira</h1>
+          <h1 className="text-2xl font-bold tracking-tight text-foreground">Gestão Financeira</h1>
           <p className="text-muted-foreground mt-2 text-lg font-medium">Controlo analítico de fluxo de caixa e rentabilidade.</p>
         </div>
         
-        <div className="bg-card/30 backdrop-blur-md border border-border/50 rounded-full p-1.5 flex gap-1 self-start max-w-full overflow-x-auto no-scrollbar">
+        <div className="bg-card/30 border border-border/50 rounded-full p-1.5 flex gap-1 self-start max-w-full overflow-x-auto no-scrollbar">
           {tabs.map(tab => (
             <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id)}
-              className={`flex items-center shrink-0 space-x-2 px-4 sm:px-6 py-2.5 rounded-full text-[11px] font-bold uppercase tracking-widest transition-all duration-300 ${activeTab === tab.id ? 'bg-primary text-primary-foreground shadow-lg shadow-primary/20 scale-[1.02]' : 'text-muted-foreground hover:text-foreground hover:bg-white/5'}`}
+              className={`flex items-center shrink-0 space-x-2 px-4 sm:px-6 py-2.5 rounded-full text-xs font-bold   transition-all duration-300 ${activeTab === tab.id ? 'bg-primary text-primary-foreground shadow-sm  scale-[1.02]' : 'text-muted-foreground hover:text-foreground hover:bg-white/5'}`}
             >
               <tab.icon className={`w-3.5 h-3.5 ${activeTab === tab.id ? 'text-primary-foreground' : 'text-primary/60'}`} />
               <span>{tab.label}</span>
@@ -316,33 +317,33 @@ const Finance = () => {
       </AnimatePresence>
 
       <Dialog open={isExpenseModalOpen} onOpenChange={setIsExpenseModalOpen}>
-        <DialogContent className="rounded-[2.5rem] border-primary/10 p-10">
+        <DialogContent className="rounded-2xl border-primary/10 p-6">
           <DialogHeader>
-            <DialogTitle className="text-2xl font-extrabold font-montserrat">Nova Transação</DialogTitle>
+            <DialogTitle className="text-2xl font-bold">Nova Transação</DialogTitle>
             <DialogDescription>Registo de {newTransaction.type === 'income' ? 'receita' : 'custo operacionale'}.</DialogDescription>
           </DialogHeader>
           <div className="grid gap-6 py-4">
             <div className="space-y-2">
-              <Label className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground ml-4">Descrição</Label>
+              <Label className="text-xs font-bold text-muted-foreground ml-4">Descrição</Label>
               <Input value={newTransaction.description} onChange={(e) => setNewTransaction(prev => ({ ...prev, description: e.target.value }))} className="rounded-full h-12 bg-secondary/30" />
             </div>
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-2">
-                <Label className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground ml-4">Categoria</Label>
+                <Label className="text-xs font-bold text-muted-foreground ml-4">Categoria</Label>
                 <Input value={newTransaction.category} onChange={(e) => setNewTransaction(prev => ({ ...prev, category: e.target.value }))} className="rounded-full h-12 bg-secondary/30" />
               </div>
               <div className="space-y-2">
-                <Label className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground ml-4">Valor (€)</Label>
+                <Label className="text-xs font-bold text-muted-foreground ml-4">Valor (€)</Label>
                 <Input type="number" value={newTransaction.amount} onChange={(e) => setNewTransaction(prev => ({ ...prev, amount: e.target.value }))} className="rounded-full h-12 bg-secondary/30" />
               </div>
             </div>
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-2">
-                <Label className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground ml-4">Data</Label>
+                <Label className="text-xs font-bold text-muted-foreground ml-4">Data</Label>
                 <Input type="date" value={newTransaction.date} onChange={(e) => setNewTransaction(prev => ({ ...prev, date: e.target.value }))} className="rounded-full h-12 bg-secondary/30" />
               </div>
               <div className="space-y-2">
-                <Label className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground ml-4">Estado</Label>
+                <Label className="text-xs font-bold text-muted-foreground ml-4">Estado</Label>
                 <Select value={newTransaction.status} onValueChange={(v) => setNewTransaction(prev => ({ ...prev, status: v }))}>
                   <SelectTrigger className="rounded-full h-12 bg-secondary/30">
                     <SelectValue />
@@ -357,7 +358,7 @@ const Finance = () => {
           </div>
           <DialogFooter>
             <Button variant="ghost" className="rounded-full px-6" onClick={() => setIsExpenseModalOpen(false)}>Cancelar</Button>
-            <Button onClick={handleSaveTransaction} className="rounded-full px-10 shadow-lg shadow-primary/20 font-bold">Salvar Registo</Button>
+            <Button onClick={handleSaveTransaction} className="rounded-full px-6 shadow-sm font-bold">Salvar Registo</Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>

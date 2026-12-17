@@ -5,7 +5,8 @@ import { Button } from '@/components/ui/button';
 import { useApp } from '@/lib/context/AppContext';
 
 const AIAssistant = () => {
-  const { clients, appointments, notifications } = useApp();
+  const { clients, appointments, notifications, user } = useApp();
+  const isDemo = user?.role === 'demo';
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState([
     { id: 1, role: 'assistant', content: 'Olá! Eu sou a Dr. Alena, a sua inteligência de gestão clínica. Em que métrica ou processo gostaria de focar hoje?' }
@@ -32,7 +33,19 @@ const AIAssistant = () => {
       let response = '';
       const query = input.toLowerCase();
 
-      if (query.includes('clientes') || query.includes('pacientes')) {
+      const todayCount = appointments.filter(a => new Date(a.date).toDateString() === new Date().toDateString()).length;
+
+      if (!isDemo) {
+        if (query.includes('clientes') || query.includes('pacientes')) {
+          response = `Pacientes registados: ${clients.length}.`;
+        } else if (query.includes('agenda') || query.includes('agendamentos')) {
+          response = `Registos na agenda: ${appointments.length}. Consultas hoje: ${todayCount}.`;
+        } else if (query.includes('notificações') || query.includes('alertas')) {
+          response = `Alertas por ler: ${notifications.filter(n => !n.read).length}.`;
+        } else {
+          response = 'Por agora só consigo indicar o número de pacientes, de consultas e de alertas por ler.';
+        }
+      } else if (query.includes('clientes') || query.includes('pacientes')) {
         response = `Identifiquei ${clients.length} pacientes ativos. Notei uma oportunidade de reativação para 12 pacientes que não realizam procedimentos há mais de 6 meses.`;
       } else if (query.includes('agendamentos') || query.includes('agenda')) {
         response = `A sua agenda tem ${appointments.length} registos. Para hoje, o fluxo está otimizado com ${appointments.filter(a => new Date(a.date).toDateString() === new Date().toDateString()).length} consultas, garantindo 85% de ocupação.`;
@@ -60,7 +73,7 @@ const AIAssistant = () => {
     <>
       {/* Botão Flutuante Premium */}
       <motion.button
-        className="fixed bottom-10 right-10 w-14 h-14 bg-primary rounded-2xl shadow-[0_15px_35px_rgba(var(--primary),0.3)] flex items-center justify-center text-primary-foreground z-[100] cursor-pointer ring-4 ring-primary/20 overflow-hidden group"
+        className="fixed bottom-10 right-10 w-14 h-11 bg-primary rounded-2xl shadow-[0_15px_35px_rgba(var(--primary),0.3)] flex items-center justify-center text-primary-foreground z-[100] cursor-pointer ring-4 ring-primary/20 overflow-hidden group"
         whileHover={{ scale: 1.05, rotate: [0, -5, 5, 0] }}
         whileTap={{ scale: 0.95 }}
         onClick={() => setIsOpen(true)}
@@ -86,20 +99,20 @@ const AIAssistant = () => {
             initial={{ opacity: 0, y: 50, scale: 0.95 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 50, scale: 0.95 }}
-            className="fixed bottom-36 right-10 w-[420px] h-[650px] bg-card/60 backdrop-blur-3xl border border-white/10 rounded-[3rem] shadow-[0_40px_100px_-20px_rgba(0,0,0,0.5)] z-[100] flex flex-col overflow-hidden ring-1 ring-white/10"
+            className="fixed bottom-36 right-10 w-[420px] h-[650px] bg-card/60 border border-white/10 rounded-2xl shadow-[0_40px_100px_-20px_rgba(0,0,0,0.5)] z-[100] flex flex-col overflow-hidden ring-1 ring-white/10"
           >
             {/* Header */}
-            <div className="p-6 bg-gradient-to-br from-primary/90 to-primary/40 backdrop-blur-md text-white flex items-center justify-between relative overflow-hidden border-b border-white/10">
+            <div className="p-6 bg-gradient-to-br from-primary/90 to-primary/40 text-white flex items-center justify-between relative overflow-hidden border-b border-white/10">
               <div className="absolute top-0 right-0 w-32 h-32 bg-white/20 rounded-full blur-3xl -mr-16 -mt-16 animate-pulse" />
               <div className="flex items-center gap-4 relative z-10">
-                <div className="w-12 h-12 bg-white/10 rounded-2xl flex items-center justify-center backdrop-blur-xl border border-white/20 shadow-lg">
+                <div className="w-12 h-12 bg-white/10 rounded-2xl flex items-center justify-center border border-white/20 shadow-sm">
                   <Bot className="w-6 h-6 text-white" />
                 </div>
                 <div>
-                  <h3 className="text-lg font-black font-montserrat tracking-tight leading-none mb-1">Dr. Alena AI</h3>
+                  <h3 className="text-lg font-bold tracking-tight leading-none mb-1">Dr. Alena AI</h3>
                   <div className="flex items-center gap-2">
                      <div className="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_10px_rgba(52,211,153,0.5)]" />
-                     <p className="text-[11px] font-black uppercase tracking-[0.2em] opacity-80">Sistemas Analíticos</p>
+                     <p className="text-xs font-bold opacity-80">Sistemas Analíticos</p>
                   </div>
                 </div>
               </div>
@@ -118,10 +131,10 @@ const AIAssistant = () => {
                   className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}
                 >
                   <div className={`flex gap-3 max-w-[85%] ${msg.role === 'user' ? 'flex-row-reverse' : ''}`}>
-                    <div className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 shadow-lg border ${msg.role === 'user' ? 'bg-secondary/50 border-white/5' : 'bg-primary border-primary/20'}`}>
+                    <div className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 shadow-sm border ${msg.role === 'user' ? 'bg-secondary/50 border-white/5' : 'bg-primary border-primary/20'}`}>
                       {msg.role === 'user' ? <User className="w-4 h-4 text-muted-foreground" /> : <Bot className="w-4 h-4 text-white" />}
                     </div>
-                    <div className={`p-4 rounded-[1.8rem] text-sm font-medium leading-relaxed shadow-2xl backdrop-blur-md ${msg.role === 'user' ? 'bg-primary text-primary-foreground rounded-tr-none' : 'bg-card/80 text-foreground rounded-tl-none border border-white/5'}`}>
+                    <div className={`p-4 rounded-xl text-sm font-medium leading-relaxed shadow-sm  ${msg.role === 'user' ? 'bg-primary text-primary-foreground rounded-tr-none' : 'bg-card/80 text-foreground rounded-tl-none border border-white/5'}`}>
                       {msg.content}
                     </div>
                   </div>
@@ -129,7 +142,7 @@ const AIAssistant = () => {
               ))}
               {isTyping && (
                 <div className="flex justify-start">
-                   <div className="bg-card/80 border border-white/5 p-4 rounded-[1.8rem] rounded-tl-none flex gap-1.5 shadow-xl">
+                   <div className="bg-card/80 border border-white/5 p-4 rounded-xl rounded-tl-none flex gap-1.5 shadow-sm">
                     <motion.div animate={{ opacity: [0.3, 1, 0.3] }} transition={{ duration: 1, repeat: Infinity }} className="w-1.5 h-1.5 bg-primary rounded-full" />
                     <motion.div animate={{ opacity: [0.3, 1, 0.3] }} transition={{ duration: 1, repeat: Infinity, delay: 0.2 }} className="w-1.5 h-1.5 bg-primary rounded-full" />
                     <motion.div animate={{ opacity: [0.3, 1, 0.3] }} transition={{ duration: 1, repeat: Infinity, delay: 0.4 }} className="w-1.5 h-1.5 bg-primary rounded-full" />
@@ -146,7 +159,7 @@ const AIAssistant = () => {
                    whileHover={{ scale: 1.05, y: -2, backgroundColor: 'rgba(var(--primary),0.1)' }}
                    whileTap={{ scale: 0.95 }}
                    onClick={() => setInput(action.label)}
-                   className="text-[11px] font-black uppercase tracking-[0.15em] bg-white/5 border border-white/5 px-4 py-2 rounded-full flex items-center gap-2 transition-all text-muted-foreground hover:text-primary hover:border-primary/30 shadow-sm"
+                   className="text-xs font-bold bg-white/5 border border-white/5 px-4 py-2 rounded-full flex items-center gap-2 transition-all text-muted-foreground hover:text-primary hover:border-primary/30 shadow-sm"
                  >
                    <action.icon className="w-3 h-3" />
                    {action.label}
@@ -156,7 +169,7 @@ const AIAssistant = () => {
 
             {/* Input Sleek */}
             <div className="p-6 pt-2 bg-black/10 border-t border-white/5">
-              <div className="flex items-center gap-2 bg-background/40 backdrop-blur-xl border border-white/10 rounded-[2.2rem] p-2 pl-5 focus-within:ring-2 focus-within:ring-primary/40 focus-within:bg-background/60 transition-all shadow-2xl">
+              <div className="flex items-center gap-2 bg-background/40 border border-white/10 rounded-2xl p-2 pl-5 focus-within:ring-2 focus-within:ring-primary/40 focus-within:bg-background/60 transition-all shadow-sm">
                 <input 
                   type="text" 
                   placeholder="Instrução analítica..." 
@@ -169,7 +182,7 @@ const AIAssistant = () => {
                    <Button variant="ghost" size="icon" className="rounded-full h-9 w-9 text-muted-foreground hover:text-primary transition-colors">
                       <Mic className="w-4 h-4" />
                    </Button>
-                   <Button size="icon" className="rounded-full h-11 w-11 shrink-0 shadow-xl shadow-primary/30" onClick={handleSend}>
+                   <Button size="icon" className="rounded-full h-11 w-11 shrink-0 shadow-sm" onClick={handleSend}>
                       <Send className="w-4 h-4" />
                    </Button>
                 </div>

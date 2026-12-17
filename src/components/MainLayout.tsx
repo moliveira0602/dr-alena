@@ -16,7 +16,7 @@ const MainLayout: React.FC = () => {
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
-    <div className="flex min-h-screen bg-background">
+    <div className="app-shell flex min-h-screen bg-background">
       <Sidebar />
       <Dialog open={menuOpen} onOpenChange={setMenuOpen}>
         <DialogContent className="left-0 top-0 h-[100dvh] w-72 max-w-[85vw] translate-x-0 translate-y-0 gap-0 rounded-none p-0 sm:rounded-none lg:hidden data-[state=open]:slide-in-from-left data-[state=closed]:slide-out-to-left data-[state=open]:slide-in-from-top-0 data-[state=closed]:slide-out-to-top-0 data-[state=open]:zoom-in-100 data-[state=closed]:zoom-out-100">
@@ -25,10 +25,10 @@ const MainLayout: React.FC = () => {
           <Sidebar mobile onNavigate={() => setMenuOpen(false)} />
         </DialogContent>
       </Dialog>
-      <div className="flex-1 min-w-0 lg:ml-80 flex flex-col h-[100dvh]">
+      <div className="flex-1 min-w-0 lg:ml-[17rem] flex flex-col h-[100dvh]">
         <Header onOpenMenu={() => setMenuOpen(true)} />
         <div className="flex-1 flex flex-col overflow-hidden">
-          <main className="flex-1 p-4 sm:p-8 lg:p-10 xl:p-12 overflow-y-auto overflow-x-hidden">
+          <main className="flex-1 p-4 sm:p-6 overflow-y-auto overflow-x-hidden">
             <div className="max-w-[1440px] mx-auto w-full min-h-full flex flex-col">
               <AnimatePresence mode="wait">
                 <motion.div
@@ -42,7 +42,7 @@ const MainLayout: React.FC = () => {
                   <Outlet />
                 </motion.div>
               </AnimatePresence>
-              <footer className="mt-12 pt-6 border-t border-border text-xs text-muted-foreground flex flex-col sm:flex-row items-center justify-between gap-2">
+              <footer className="mt-8 pt-4 border-t border-border text-xs text-muted-foreground flex flex-col sm:flex-row items-center justify-between gap-2">
                 <span>© {new Date().getFullYear()} Dr. Alena. Todos os direitos reservados.</span>
                 <span className="pr-16">
                   Desenvolvido por{' '}

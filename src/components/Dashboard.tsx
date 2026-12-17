@@ -1,25 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { 
-  Users, 
-  Calendar, 
-  AlertTriangle,
-  Smile,
-  Briefcase,
-  DollarSign,
-  Activity,
-  Info,
-  PartyPopper,
-  BarChart3,
-  ClipboardList
-} from 'lucide-react';
-import { useToast } from '@/components/ui/use-toast';
-import { isToday, format, getYear, isSameMonth, isSameDay, startOfWeek, addDays } from 'date-fns';
+import { Users, Calendar, AlertTriangle, Smile, Briefcase, DollarSign, Activity, Info, BarChart3 } from 'lucide-react';
+import { format, getYear, isSameMonth, isSameDay, startOfWeek, addDays } from 'date-fns';
 import { pt } from 'date-fns/locale';
 import { Button } from '@/components/ui/button';
 import { useNavigate } from 'react-router-dom';
 import { useApp } from '@/lib/context/AppContext';
-import WelcomeSection from './dashboard/WelcomeSection';
 import PerformanceCharts from './dashboard/PerformanceCharts';
 import AppointmentsList from './dashboard/AppointmentsList';
 import ActivityFeed from './dashboard/ActivityFeed';
@@ -120,11 +106,6 @@ const Dashboard = () => {
     }
   ];
 
-  const upcomingAppointments = appointments
-    .filter(app => isToday(app.date))
-    .slice(0, 3)
-    .map(app => ({...app, time: format(app.date, 'HH:mm')}));
-
   const sampleActivities = [
     {
       id: 1,
@@ -201,47 +182,54 @@ const Dashboard = () => {
     time: n.time,
   }));
 
+  const todayCount = appointments.filter(a => isSameDay(a.date, currentDate)).length;
+  const dateLabel = format(currentDate, "EEEE, d 'de' MMMM", { locale: pt });
+
   return (
-    <div className="space-y-10">
-      <WelcomeSection user={user} currentDate={currentDate} holidayName={holidayName} clients={clients} appointments={appointments} />
+    <div className="space-y-4">
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <h1 className="text-2xl font-bold text-foreground">Visão geral</h1>
+          <p className="text-sm text-muted-foreground mt-1">
+            Olá, {user?.name}. {dateLabel.charAt(0).toUpperCase() + dateLabel.slice(1)}
+            {holidayName && ` · ${holidayName}`} · {todayCount === 1 ? '1 consulta hoje' : `${todayCount} consultas hoje`}
+          </p>
+        </div>
+        <div className="flex gap-2">
+          <Button variant="outline" onClick={() => navigate('/reports')} className="rounded-full bg-card gap-2">
+            <BarChart3 className="w-4 h-4" /> Relatórios
+          </Button>
+          <Button onClick={() => navigate('/calendar')} className="rounded-full gap-2">
+            <Calendar className="w-4 h-4" /> Agendar paciente
+          </Button>
+        </div>
+      </div>
       {isDemo && <p className="text-sm text-muted-foreground">Modo demonstração: indicadores e gráficos com dados de exemplo.</p>}
 
-      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-8">
-         {kpis.map((kpi, index) => (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.1 + index * 0.1 }}
-            >
-              <KpiCard 
+      <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_20rem] items-start">
+        <div className="space-y-4 min-w-0">
+          <div className="grid grid-cols-2 2xl:grid-cols-4 gap-4">
+            {kpis.map((kpi, index) => (
+              <KpiCard
+                key={kpi.title}
                 title={kpi.title}
                 value={kpi.value}
                 goal={kpi.goal}
                 progress={kpi.progress}
                 icon={kpi.icon}
-                color={kpi.color}
                 tooltipText={kpi.tooltipText}
-                valueClass={
-                  kpi.target !== undefined
-                    ? (kpi.progress >= kpi.target
-                        ? 'text-success'
-                        : (kpi.progress >= kpi.target * 0.9
-                            ? 'text-warning'
-                            : 'text-destructive'))
-                    : 'text-foreground'
-                }
+                highlight={index === 0}
                 onClick={() => navigate('/reports')}
               />
-            </motion.div>
-         ))}
-      </div>
+            ))}
+          </div>
+          <PerformanceCharts revenueWeekly={revenueWeekly} occupancyWeekly={occupancyWeekly} isDemo={isDemo} />
+        </div>
 
-      <PerformanceCharts revenueWeekly={revenueWeekly} occupancyWeekly={occupancyWeekly} isDemo={isDemo} />
-      
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        <AppointmentsList appointments={upcomingAppointments} />
-        <ActivityFeed activities={activityFeedData} />
+        <div className="space-y-4 min-w-0">
+          <AppointmentsList appointments={appointments} today={currentDate} />
+          <ActivityFeed activities={activityFeedData} />
+        </div>
       </div>
     </div>
   );
