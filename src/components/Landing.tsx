@@ -836,7 +836,7 @@ export default function Landing() {
       <section id="problema" className="max-w-[1440px] mx-auto px-4 sm:px-6 md:px-8 py-20">
         <div className="text-center mb-12">
           <h2 className="text-3xl md:text-4xl font-bold gradient-text mb-4">
-            Médicos gastam 3 horas diárias em papelada.<br />Isso custa R$ 180.000/ano.
+            Médicos gastam 3 horas diárias em papelada.<br />Isso custa €180.000/ano.
           </h2>
           <p className="text-muted-foreground max-w-2xl mx-auto text-lg">
             Sistemas desconectados, dupla entrada de dados, erros de faturação e tempo perdido que poderia ser com pacientes.
